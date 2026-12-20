@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>라온스테이 서면 | 웨이팅 & 예약 맛집 14선 가이드</title>
   <meta name="description" content="서면역 4번 출구 라온스테이 투숙객을 위한 서면·전포 인기 웨이팅 및 사전 예약 맛집 14곳 도보 가이드" />
-  <!-- Google Fonts: Korean, English, Simplified Chinese, Japanese -->
+  <!-- Google Fonts: Korean, English, Simplified/Traditional Chinese, Japanese -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Noto+Sans+KR:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Noto+Sans+KR:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-cream: #FAF7F2;
@@ -33,7 +33,7 @@
       --radius-sm: 8px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -41,7 +41,7 @@
     }
 
     body {
-      font-family: 'Pretendard', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', 'Nanum Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Pretendard', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans TC', 'Noto Sans SC', 'Nanum Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-cream);
       color: var(--text-navy);
       line-height: 1.55;
@@ -50,8 +50,8 @@
 
     .lang-bar {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
       margin-bottom: 10px;
       padding: 4px;
       border-radius: var(--radius-md);
@@ -63,13 +63,15 @@
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-navy);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
-      padding: 7px 6px;
+      padding: 7px 4px;
       border-radius: 9px;
       cursor: pointer;
       text-align: center;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       transition: all 0.15s ease;
     }
 
@@ -1207,11 +1209,12 @@
   <!-- Sticky Header -->
   <header class="app-header">
     <div class="header-inner">
-      <!-- Dedicated Top 4-Language Switcher Bar -->
-      <div class="lang-bar" role="group" aria-label="언어 선택 / Language / 选择语言 / 言語選択">
+      <!-- Dedicated Top 5-Language Switcher Bar -->
+      <div class="lang-bar" role="group" aria-label="언어 선택 / Language / 选择语言 / 選擇語言 / 言語選択">
         <button type="button" class="lang-btn active" data-lang="ko" onclick="setLanguage('ko')">🇰🇷 한국어</button>
-        <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇺🇸 English</button>
-        <button type="button" class="lang-btn" data-lang="zh-CN" onclick="setLanguage('zh-CN')">🇨🇳 简体中文</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇺🇸 EN</button>
+        <button type="button" class="lang-btn" data-lang="zh-CN" onclick="setLanguage('zh-CN')">🇨🇳 简体</button>
+        <button type="button" class="lang-btn" data-lang="zh-TW" onclick="setLanguage('zh-TW')">🇹🇼 繁體</button>
         <button type="button" class="lang-btn" data-lang="ja" onclick="setLanguage('ja')">🇯🇵 日本語</button>
       </div>
 
@@ -1290,7 +1293,6 @@
             </filter>
           </defs>
 
-          <!-- Background Grid & Main Avenues -->
           <rect width="680" height="340" fill="url(#mapGrid)" />
           <path d="M 110 0 L 110 340" stroke="#EAE4D7" stroke-width="24" />
           <path d="M 110 170 L 680 170" stroke="#EAE4D7" stroke-width="18" />
@@ -1299,17 +1301,11 @@
           <text x="110" y="18" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9A9080" data-svg="roadJungang">중앙대로</text>
           <text x="305" y="174" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9A9080" data-svg="roadSeojeon">서전로 라인</text>
 
-          <!-- Animated Dotted Walking Routes from Raonstay Hub -->
-          <!-- Route 1: Top-Center -> 서면역 4번 출구 초근접 (도보 2~4분) -->
           <path d="M 162 135 Q 205 58 265 54" fill="none" stroke="#D95338" stroke-width="2.8" stroke-linecap="round" class="route-dash" />
-          <!-- Route 2: Top-Right -> 부전동·서면1번가 (도보 5~7분) -->
           <path d="M 178 152 Q 325 118 465 92" fill="none" stroke="#3D6B5E" stroke-width="2.8" stroke-linecap="round" class="route-dash" />
-          <!-- Route 3: Bottom-Right -> 전포 카페거리 (도보 6~9분) -->
           <path d="M 178 192 Q 325 224 465 246" fill="none" stroke="#4338CA" stroke-width="2.8" stroke-linecap="round" class="route-dash" />
-          <!-- Route 4: Bottom-Center -> 서면 중심·심야거리 (도보 7~10분) -->
           <path d="M 162 212 Q 205 286 265 288" fill="none" stroke="#1E2D3D" stroke-width="2.8" stroke-linecap="round" class="route-dash" />
 
-          <!-- Starting Hub: 서면역 4번 출구 · 라온스테이 -->
           <g transform="translate(18, 114)" filter="url(#softShadow)">
             <rect x="0" y="0" width="156" height="46" rx="12" fill="#1E2D3D" />
             <circle cx="22" cy="23" r="12" fill="#FBBF24" />
@@ -1325,7 +1321,6 @@
             <text x="78" y="98" text-anchor="middle" font-size="10" font-weight="600" fill="#FDECE8" data-svg="hubSub">출발 기준점 (BASECAMP)</text>
           </g>
 
-          <!-- Zone 1: 서면역 4번 출구 초근접 (도보 2~4분) -->
           <g id="svgZone-nearExit" class="svg-zone-group" onclick="selectZone('nearExit')" transform="translate(265, 16)" filter="url(#softShadow)">
             <rect class="zone-box" x="0" y="0" width="188" height="78" rx="14" fill="#FFFFFF" stroke="#E6DFD5" stroke-width="1.5" />
             <rect x="10" y="10" width="66" height="19" rx="9.5" fill="#FDF0EC" />
@@ -1335,7 +1330,6 @@
             <text x="12" y="63" font-size="9.5" fill="#64748B" data-svg="z1Subs">설야멱 · 안민 · 융캉찌에 · 야스마루</text>
           </g>
 
-          <!-- Zone 2: 부전동·서면1번가 (도보 5~7분) -->
           <g id="svgZone-bujeon" class="svg-zone-group" onclick="selectZone('bujeon')" transform="translate(468, 46)" filter="url(#softShadow)">
             <rect class="zone-box" x="0" y="0" width="194" height="82" rx="14" fill="#FFFFFF" stroke="#E6DFD5" stroke-width="1.5" />
             <rect x="10" y="10" width="66" height="19" rx="9.5" fill="#EAF3F0" />
@@ -1345,7 +1339,6 @@
             <text x="12" y="64" font-size="9.5" fill="#64748B" data-svg="z2Subs">복순쪽갈비 · 고짚 · 이재모(중앙)</text>
           </g>
 
-          <!-- Zone 3: 전포 카페거리 (도보 6~9분) -->
           <g id="svgZone-jeonpo" class="svg-zone-group" onclick="selectZone('jeonpo')" transform="translate(468, 206)" filter="url(#softShadow)">
             <rect class="zone-box" x="0" y="0" width="194" height="82" rx="14" fill="#FFFFFF" stroke="#E6DFD5" stroke-width="1.5" />
             <rect x="10" y="10" width="66" height="19" rx="9.5" fill="#EEF2FF" />
@@ -1355,7 +1348,6 @@
             <text x="12" y="64" font-size="9.5" fill="#64748B" data-svg="z3Subs">두루미 · 칸다소바 · 바오하우스 외 2</text>
           </g>
 
-          <!-- Zone 4: 서면 중심·심야거리 (도보 7~10분) -->
           <g id="svgZone-nightlife" class="svg-zone-group" onclick="selectZone('nightlife')" transform="translate(265, 246)" filter="url(#softShadow)">
             <rect class="zone-box" x="0" y="0" width="188" height="78" rx="14" fill="#FFFFFF" stroke="#E6DFD5" stroke-width="1.5" />
             <rect x="10" y="10" width="72" height="19" rx="9.5" fill="#F1F5F9" />
@@ -1465,7 +1457,7 @@
 
   <script>
     const LANG_STORAGE_KEY = 'raonstay_guide_lang';
-    const SUPPORTED_LANGS = ['ko', 'en', 'zh-CN', 'ja'];
+    const SUPPORTED_LANGS = ['ko', 'en', 'zh-CN', 'zh-TW', 'ja'];
 
     const RESTAURANTS = [
       {
@@ -2122,6 +2114,111 @@
           z4Subs: '李宰模(田浦) · 公仁酒'
         }
       },
+      'zh-TW': {
+        htmlLang: 'zh-TW',
+        pageTitle: '來安居西面 | 14家 CatchTable 排隊與預約美食指南',
+        brandBadge: '📍 RAONSTAY SEOMYEON · EXIT 4',
+        appTitle: '來安居排隊與預約美食 14 選',
+        appSubtitle: '西面站 4 號口出發 · CatchTable 遠端排隊與在地熱門指南',
+        savedBtn: '我的路線',
+        searchPlaceholder: '搜尋店名、餐點（豬排、披薩、拌麵、牛肉麵、義大利麵）...',
+        catAll: '全部 (14)',
+        catMeat: '燒肉與正餐 (5)',
+        catSignature: '人氣招牌餐 (5)',
+        catPasta: '義大利麵與深夜食堂 (4)',
+        quickLabel: '快速篩選:',
+        filterUnder5: '⚡ 步行5分鐘內',
+        filterNoBreak: '⏱️ 無午休',
+        filterLateNight: '🌙 深夜營業',
+        filterLunchOpen: '☀️ 午市營業',
+        filterSundayOpen: '📅 週日營業',
+        resetBtn: '重設',
+        mapTitle: '從民宿出發 · 4大排隊商圈步行地圖',
+        mapHint: '點擊區域篩選',
+        zoneBtnNearTitle: '4號口超近商圈',
+        zoneBtnNearSub: '步行2~4分鐘 · 4家',
+        zoneBtnBujeonTitle: '釜田·西面一番街',
+        zoneBtnBujeonSub: '步行5~7分鐘 · 3家',
+        zoneBtnJeonpoTitle: '田浦咖啡街',
+        zoneBtnJeonpoSub: '步行6~9分鐘 · 5家',
+        zoneBtnNightTitle: '中心與深夜商圈',
+        zoneBtnNightSub: '步行7~10分鐘 · 2家',
+        statusPrefix: '推薦排隊美食',
+        statusSuffix: '家',
+        emptyTitle: '沒有符合條件的餐廳',
+        emptyDesc: '請重設篩選條件或搜尋字詞，查看全部 14 家熱門餐廳。',
+        emptyReset: '查看全部 14 家',
+        footerName: '來安居西面 (Raonstay Seomyeon)',
+        footerAddr: '釜山鎮區中央大路 722-2 附近 · 西面站 4 號口步行 1 分鐘',
+        footerNote: '※ 排隊狀況與休息時間可能因門市調整而變動，出發前請確認 CatchTable 或地圖。',
+        floatingPrefix: '我的排隊路線',
+        floatingSuffix: '家已選',
+        floatingPreviewEmpty: '點擊卡片右側「收藏」按鈕，建立專屬美食路線！',
+        floatingOpen: '查看路線',
+        modalTitle: '❤️ 我的排隊與預約路線',
+        modalSub: '來安居西面出發 · 支援複製分享行程',
+        copyItinerary: '📋 複製可分享行程文字',
+        clearAll: '清空全部',
+        reasonLabel: '✨ 民宿禮賓推薦理由',
+        copyAddrBtn: '複製地址',
+        savedLabel: '已收藏',
+        saveLabel: '收藏',
+        catchtableBtn: '🍽️ CatchTable',
+        naverBtn: 'N Naver 導航',
+        googleBtn: '🗺️ Google 地圖',
+        walkPrefix: '步行 ',
+        walkUnit: '分鐘',
+        emptyModalTitle: '還沒有收藏的排隊餐廳',
+        emptyModalDesc: '點擊餐廳卡片右上角的「收藏」按鈕，<br/>規劃入住來安居期間的美食行程吧！',
+        delBtn: '刪除',
+        toastAdded: (name) => `已將「${name}」加入路線！`,
+        toastRemoved: (name) => `已從路線移除「${name}」。`,
+        toastCleared: '已清空所有收藏。',
+        toastCopyFail: '複製失敗，請手動複製。',
+        toastAddrCopied: (name) => `已複製 [${name}] 地址！`,
+        toastNeedSave: '請先收藏至少一家餐廳！',
+        toastCourseCopied: '已複製行程文字到剪貼簿！',
+        shareHeader: '🏠 [來安居西面] 西面·田浦排隊美食路線',
+        shareStart: '出發：西面站 4 號口 來安居',
+        shareAddr: '地址',
+        shareHours: '營業',
+        zones: {
+          all: '查看全部商圈',
+          nearExit: '4號口超近商圈 (步行2~4分鐘)',
+          bujeon: '釜田·西面一番街 (步行5~7分鐘)',
+          jeonpo: '田浦咖啡街 (步行6~9分鐘)',
+          nightlife: '中心與深夜商圈 (步行7~10分鐘)'
+        },
+        categories: {
+          meat: '1. 燒肉與正餐（建議提前預約及排隊）',
+          signature: '2. 西面·田浦人氣招牌餐',
+          pasta: '3. 義大利麵與深夜食堂'
+        },
+        svg: {
+          roadJungang: '中央大路',
+          roadSeojeon: '西田路方向',
+          exit4Title: '西面站 4 號口',
+          exit4Sub: '中央大路 722-2 附近',
+          hubTitle: '🏠 來安居西面',
+          hubSub: '出發點 (BASECAMP)',
+          z1Badge: '步行2~4分',
+          z1Count: '4家',
+          z1Title: '4號口超近商圈',
+          z1Subs: '雪夜覓 · 安民 · 永康街 · 安丸',
+          z2Badge: '步行5~7分',
+          z2Count: '3家',
+          z2Title: '釜田·西面一番街',
+          z2Subs: '福順豬排 · 高集 · 李宰模(總店)',
+          z3Badge: '步行6~9分',
+          z3Count: '5家',
+          z3Title: '田浦咖啡街商圈',
+          z3Subs: '鶴 · 坎達蕎麥 · 刈包屋 等2家',
+          z4Badge: '步行7~10分',
+          z4Count: '2家',
+          z4Title: '中心與深夜商圈',
+          z4Subs: '李宰模(田浦) · 公仁酒'
+        }
+      },
       ja: {
         htmlLang: 'ja',
         pageTitle: 'ラオンステイ西面 | CatchTableウェイティング＆予約グルメ14選',
@@ -2233,71 +2330,85 @@
       1: {
         en: { name: 'Seolyamyeok Busan Seomyeon', type: 'Korean Beef Grill', address: '2F, 27 Seojeon-ro, Busanjin-gu (Near Exit 4)', hours: 'Mon–Fri 16:00–00:30 / Sat–Sun 11:30–00:30', closedDay: '', reason: 'Frequent dinner and weekend queues with tableside grilling and upscale ambiance. The shortest walk from Raonstay for a premium evening meal.', badges: ['Booking Recommended', 'Tableside Grill', 'Ultra-Close'] },
         'zh-CN': { name: '雪夜觅 釜山西面', type: '韩式炭火烤牛肉', address: '釜山镇区西田路 27 2层（4号口附近）', hours: '周一–周五 16:00–00:30 / 周六–周日 11:30–00:30', closedDay: '', reason: '氛围高端且全程代烤，晚餐高峰和周末常需排队。距离民宿步行路线最短的高品质晚餐选择。', badges: ['建议预约', '专人代烤', '极近民宿'] },
+        'zh-TW': { name: '雪夜覓 釜山西面', type: '韓式炭火烤牛肉', address: '釜山鎮區西田路 27 2樓（4號口附近）', hours: '週一–週五 16:00–00:30 / 週六–週日 11:30–00:30', closedDay: '', reason: '氛圍高端且全程代烤，晚餐尖峰與週末常需排隊。距離民宿步行路線最短的高品質晚餐選擇。', badges: ['建議預約', '專人代烤', '極近民宿'] },
         ja: { name: 'ソリャミョク 釜山西面', type: '韓国牛炭火焼肉', address: '釜山鎮区西田路27 2階（4番出口付近）', hours: '月〜金 16:00〜00:30 / 土〜日 11:30〜00:30', closedDay: '', reason: '上質な雰囲気とスタッフによる焼き上げで夕食時や週末は行列必至。宿から最短動線のディナーにおすすめです。', badges: ['予約推奨', '焼き上げ対応', '駅チカ'] }
       },
       2: {
         en: { name: 'Boksun Ribs Seomyeon Direct', type: 'Korean BBQ · Pork Ribs', address: '1F, 5 Jungang-daero 691beonga-gil, Busanjin-gu', hours: 'Mon–Fri 16:00–00:30 / Sat 15:30–01:00 / Sun 15:30–24:00', closedDay: '', reason: 'Pre-grilled pork ribs draw long queues right after opening. Great to join the remote waitlist early for international guests.', badges: ['CatchTable Queue', 'Opening Rush'] },
         'zh-CN': { name: '福顺猪排 西面直营店', type: '韩式烤猪排', address: '釜山镇区中央大路691番街路 5 1层', hours: '周一–周五 16:00–00:30 / 周六 15:30–01:00 / 周日 15:30–24:00', closedDay: '', reason: '初烤猪排风味浓郁，开门后远程排队很快满号，适合提前用 App 取号体验韩式烤肉。', badges: ['CatchTable排队', '开门即满'] },
+        'zh-TW': { name: '福順豬排 西面直營店', type: '韓式烤豬排', address: '釜山鎮區中央大路691番街路 5 1樓', hours: '週一–週五 16:00–00:30 / 週六 15:30–01:00 / 週日 15:30–24:00', closedDay: '', reason: '初烤豬排風味濃郁，開門後遠端排隊很快滿號，適合提前用 App 取號體驗韓式烤肉。', badges: ['CatchTable排隊', '開門即滿'] },
         ja: { name: 'ポクスンカルビ 西面直営店', type: '韓国スペアリブ', address: '釜山鎮区中央大路691番街キル5 1階', hours: '月〜金 16:00〜00:30 / 土 15:30〜01:00 / 日 15:30〜24:00', closedDay: '', reason: '下焼きスペアリブで開店直後から行列ができる人気店。早めのアプリ受付を案内しやすい一軒です。', badges: ['CatchTable待ち', '開店待ち人気'] }
       },
       3: {
         en: { name: 'Gojip Seomyeon Main', type: 'Straw-Fired BBQ', address: '64 Bujeon-ro, Busanjin-gu', hours: 'Mon–Fri 16:00–23:00 / Sat–Sun 12:00–23:00', closedDay: '', reason: 'Aged pork seared with straw aroma keeps weekend lunch-to-dinner queues steady. High satisfaction for guests wanting a sure bet.', badges: ['CatchTable Queue', 'Weekend Lunch'] },
         'zh-CN': { name: '高集 西面总店', type: '稻草炙烤肉类', address: '釜山镇区釜田路 64', hours: '周一–周五 16:00–23:00 / 周六–周日 12:00–23:00', closedDay: '', reason: '稻草熏香熟成猪肉从周末午餐到晚餐排队不断，口碑稳定，适合想稳妥吃一顿的住客。', badges: ['CatchTable排队', '周末午市'] },
+        'zh-TW': { name: '高集 西面總店', type: '稻草炙烤肉類', address: '釜山鎮區釜田路 64', hours: '週一–週五 16:00–23:00 / 週六–週日 12:00–23:00', closedDay: '', reason: '稻草燻香熟成豬肉從週末午餐到晚餐排隊不斷，口碑穩定，適合想穩妥吃一頓的住客。', badges: ['CatchTable排隊', '週末午市'] },
         ja: { name: 'コジプ 西面本店', type: '藁焼きBBQ', address: '釜山鎮区釜田路64', hours: '月〜金 16:00〜23:00 / 土〜日 12:00〜23:00', closedDay: '', reason: '藁の香りをつけた熟成豚肉で週末の昼から夜まで賑わう実力派。失敗しない一食を求めるゲストに最適。', badges: ['CatchTable待ち', '週末ランチ可'] }
       },
       4: {
         en: { name: 'Durumi', type: 'Korean Grill · Fusion Hotpot', address: '20 Dongcheon-ro 132beon-gil, Busanjin-gu', hours: 'Daily 16:00–24:00', closedDay: '', reason: 'Known for 100+ team waitlists in Jeonpo with creative Korean fusion grills and stews. Registering before check-in is recommended.', badges: ['CatchTable Queue', '100+ Team Buzz'] },
         'zh-CN': { name: '鹤 (Durumi)', type: '韩式烤肉 · 融合锅物', address: '釜山镇区东川路132番街路 20', hours: '每天 16:00–24:00', closedDay: '', reason: '田浦洞创意韩式烤肉与锅物人气极高，曾创下百组排队纪录，建议入住前后提前取号。', badges: ['CatchTable排队', '百组热门'] },
+        'zh-TW': { name: '鶴 (Durumi)', type: '韓式烤肉 · 融合鍋物', address: '釜山鎮區東川路132番街路 20', hours: '每天 16:00–24:00', closedDay: '', reason: '田浦洞創意韓式烤肉與鍋物人氣極高，曾創下百組排隊紀錄，建議入住前後提前取號。', badges: ['CatchTable排隊', '百組熱門'] },
         ja: { name: 'トゥルミ', type: '韓国グリル · フュージョン鍋', address: '釜山鎮区東川路132番街キル20', hours: '毎日 16:00〜24:00', closedDay: '', reason: '田浦エリアで100組待ちの実績もある話題店。チェックイン前後の早め受付がおすすめです。', badges: ['CatchTable待ち', '行列トレンド'] }
       },
       5: {
-        en: { name: 'Anmin Busan', type: 'Asian Dining Pub & Grill', address: '112-3 Bujeon-dong, Busanjin-gu', hours: 'Mon–Thu 16:00–24:00 / Fri–Sun 12:00–24:00', closedDay: '', tucked: true, reason: 'Tucked in a quiet alley north of Exit 4, ideal for couples or small groups preferring an intimate reservation-focused meal.', badges: ['Booking Required', 'Fri–Sun Noon Open'] },
+        en: { name: 'Anmin Busan', type: 'Asian Dining Pub & Grill', address: '112-3 Bujeon-dong, Busanjin-gu', hours: 'Mon–Thu 16:00–24:00 / Fri–Sun 12:00–24:00', closedDay: '', reason: 'Tucked in a quiet alley north of Exit 4, ideal for couples or small groups preferring an intimate reservation-focused meal.', badges: ['Booking Required', 'Fri–Sun Noon Open'] },
         'zh-CN': { name: '安民 釜山', type: '亚洲餐酒馆 · 烧烤', address: '釜山镇区釜田洞 112-3', hours: '周一–周四 16:00–24:00 / 周五–周日 12:00–24:00', closedDay: '', reason: '藏在 4 号口北侧安静小巷中，适合偏好私密氛围的情侣或小团体提前预约。', badges: ['需提前预约', '周五至周日午市'] },
+        'zh-TW': { name: '安民 釜山', type: '亞洲餐酒館 · 燒烤', address: '釜山鎮區釜田洞 112-3', hours: '週一–週四 16:00–24:00 / 週五–週日 12:00–24:00', closedDay: '', reason: '藏在 4 號口北側安靜小巷中，適合偏好私密氛圍的情侶或小團體提前預約。', badges: ['需提前預約', '週五至週日午市'] },
         ja: { name: 'アンミン 釜山', type: 'アジアンダイニング＆グリル', address: '釜山鎮区釜田洞112-3', hours: '月〜木 16:00〜24:00 / 金〜日 12:00〜24:00', closedDay: '', reason: '4番出口北側の路地奥にあり、落ち着いた空間で食事したいカップルや少人数ゲストの事前予約にぴったり。', badges: ['事前予約必須', '金〜日12時開店'] }
       },
       6: {
         en: { name: 'Leejaemo Pizza Seomyeon Jungang', type: 'Pizza Specialist', address: '1F–2F, 5 Jungang-daero 691beonga-gil, Busanjin-gu', hours: 'Mon–Sat 10:00–21:10', closedDay: 'Closed Sundays', reason: 'Iconic Busan pizza brand with queues from opening. Great for remote queuing right after 11:00 checkout.', badges: ['CatchTable Queue', 'No Break Time', 'Checkout Lunch'] },
         'zh-CN': { name: '李宰模披萨 西面中央店', type: '披萨专门店', address: '釜山镇区中央大路691番街路 5 1–2层', hours: '周一–周六 10:00–21:10', closedDay: '周日休息', reason: '釜山代表性披萨品牌，开门前就有远程排队，适合 11 点退房后线上取号吃午餐。', badges: ['CatchTable排队', '无午休', '退房午餐'] },
+        'zh-TW': { name: '李宰模披薩 西面中央店', type: '披薩專門店', address: '釜山鎮區中央大路691番街路 5 1–2樓', hours: '週一–週六 10:00–21:10', closedDay: '週日休息', reason: '釜山代表性披薩品牌，開門前就有遠端排隊，適合 11 點退房後線上取號吃午餐。', badges: ['CatchTable排隊', '無午休', '退房午餐'] },
         ja: { name: 'イジェモピザ 西面中央店', type: 'ピザ専門店', address: '釜山鎮区中央大路691番街キル5 1〜2階', hours: '月〜土 10:00〜21:10', closedDay: '日曜定休', reason: '釜山を代表するローカルピザ。11時チェックアウト後のランチ遠隔受付に使いやすい動線です。', badges: ['CatchTable待ち', '中休みなし', 'チェックアウト昼食'] }
       },
       7: {
         en: { name: 'Leejaemo Pizza Seomyeon Jeonpo', type: 'Pizza Specialist', address: '1–2F, 207 Jeonpo-daero, Busanjin-gu', hours: 'Mon–Sat 10:00–21:10', closedDay: 'Closed Sundays', reason: 'Conveniently on Jeonpo-daero to pair with cafe hopping; useful backup branch to compare wait times against Jungang.', badges: ['CatchTable Queue', 'No Break Time', 'Backup Branch'] },
         'zh-CN': { name: '李宰模披萨 西面田浦店', type: '披萨专门店', address: '釜山镇区田浦大路 207 1–2层', hours: '周一–周六 10:00–21:10', closedDay: '周日休息', reason: '位于田浦大路沿线，便于串联咖啡街；可与中央店对比排队人数作为备选。', badges: ['CatchTable排队', '无午休', '备选分店'] },
+        'zh-TW': { name: '李宰模披薩 西面田浦店', type: '披薩專門店', address: '釜山鎮區田浦大路 207 1–2樓', hours: '週一–週六 10:00–21:10', closedDay: '週日休息', reason: '位於田浦大路沿線，便於串聯咖啡街；可與中央店對比排隊人數作為備選。', badges: ['CatchTable排隊', '無午休', '備選分店'] },
         ja: { name: 'イジェモピザ 西面田浦店', type: 'ピザ専門店', address: '釜山鎮区田浦大路207 1〜2階', hours: '月〜土 10:00〜21:10', closedDay: '日曜定休', reason: '田浦大路沿いでカフェ巡りと合わせやすく、中央店と待ち時間を比較できる代替候補になります。', badges: ['CatchTable待ち', '中休みなし', '代替店舗'] }
       },
       8: {
         en: { name: 'Kandasoba Busan Seomyeon', type: 'Noodles · Mazesoba', address: '105 Dongcheon-ro, Busanjin-gu', hours: 'Daily 11:30–15:00 / 17:00–21:30', closedDay: '', reason: 'Rich Nagoya-style mazesoba draws lines at lunch and dinner. Fast turnover and easy for solo or pair travelers.', badges: ['Solo Friendly', 'Fast Turnover', 'Lunch & Dinner Queue'] },
         'zh-CN': { name: '坎达荞麦面 釜山西面店', type: '面食 · 拌面', address: '釜山镇区东川路 105', hours: '每天 11:30–15:00 / 17:00–21:30', closedDay: '', reason: '浓郁名古屋风拌面每逢饭点排队，翻台较快，单人或双人逛田浦洞前后都很合适。', badges: ['适合单人', '翻台较快', '午晚市排队'] },
+        'zh-TW': { name: '坎達蕎麥麵 釜山西面店', type: '麵食 · 拌麵', address: '釜山鎮區東川路 105', hours: '每天 11:30–15:00 / 17:00–21:30', closedDay: '', reason: '濃郁名古屋風拌麵每逢飯點排隊，翻桌較快，單人或雙人逛田浦洞前後都很合適。', badges: ['適合單人', '翻桌較快', '午晚市排隊'] },
         ja: { name: 'カンダソバ 釜山西面店', type: '麺料理 · まぜそば', address: '釜山鎮区東川路105', hours: '毎日 11:30〜15:00 / 17:00〜21:30', closedDay: '', reason: '濃厚な名古屋系まぜそばで昼夜行列。回転が比較的早く、一人旅や二人旅にも使いやすいです。', badges: ['おひとり様可', '回転早め', '昼夜行列'] }
       },
       9: {
         en: { name: 'Bao House', type: 'Taiwanese Restaurant', address: '62-9 Seojeon-ro 38beon-gil, Busanjin-gu', hours: 'Mon–Fri 11:00–15:00, 17:00–20:00 / Sat–Sun 11:20–20:00', closedDay: '', reason: 'Taiwanese braised pork bao and beef noodles with steady queues and cozy Jeonpo alley vibes for lunch.', badges: ['Jeonpo Core', 'Bao & Beef Noodles'] },
         'zh-CN': { name: '刈包屋 (Bao House)', type: '台式餐厅', address: '釜山镇区西田路38番街路 62-9', hours: '周一–周五 11:00–15:00, 17:00–20:00 / 周六–周日 11:20–20:00', closedDay: '', reason: '台式控肉刈包与牛肉面人气稳定，兼具田浦小巷氛围，适合逛街午餐。', badges: ['田浦核心', '刈包·牛肉面'] },
+        'zh-TW': { name: '刈包屋 (Bao House)', type: '台式餐廳', address: '釜山鎮區西田路38番街路 62-9', hours: '週一–週五 11:00–15:00, 17:00–20:00 / 週六–週日 11:20–20:00', closedDay: '', reason: '台式控肉刈包與牛肉麵人氣穩定，兼具田浦小巷氛圍，適合逛街午餐。', badges: ['田浦核心', '刈包·牛肉麵'] },
         ja: { name: 'バオハウス', type: '台湾料理', address: '釜山鎮区西田路38番街キル62-9', hours: '月〜金 11:00〜15:00, 17:00〜20:00 / 土〜日 11:20〜20:00', closedDay: '', reason: '台湾風角煮バオや牛肉麺が好評で路地感も魅力。田浦散策のランチに人気です。', badges: ['田浦エリア', 'バオ＆牛肉麺'] }
       },
       10: {
         en: { name: 'Yongkang Street Seomyeon Direct', type: 'Taiwanese Restaurant', address: '60 Seojeon-ro 9beon-gil, Busanjin-gu', hours: 'Daily 11:00–21:30', closedDay: '', reason: 'No break time makes it easy to eat during off-peak afternoon check-in hours near Exit 4.', badges: ['No Break Time', 'Afternoon Check-In', 'Ultra-Close'] },
         'zh-CN': { name: '永康街 西面直营店', type: '台式餐厅', address: '釜山镇区西田路9番街路 60', hours: '每天 11:00–21:30', closedDay: '', reason: '无午休，靠近 4 号口，适合下午办理入住后错峰用餐，减少排队压力。', badges: ['无午休', '下午入住推荐', '极近民宿'] },
+        'zh-TW': { name: '永康街 西面直營店', type: '台式餐廳', address: '釜山鎮區西田路9番街路 60', hours: '每天 11:00–21:30', closedDay: '', reason: '無午休，靠近 4 號口，適合下午辦理入住後錯峰用餐，減少排隊壓力。', badges: ['無午休', '下午入住推薦', '極近民宿'] },
         ja: { name: 'ユンカンジェ 西面直営店', type: '台湾料理', address: '釜山鎮区西田路9番街キル60', hours: '毎日 11:00〜21:30', closedDay: '', reason: '中休みなしで4番出口近く。チェックイン後の半端な時間帯でも食事しやすいです。', badges: ['中休みなし', 'チェックイン後に', '駅チカ'] }
       },
       11: {
         en: { name: 'Cor Pasta Bar', type: 'Italian · Pasta Bar', address: '2F, 13 Dongseong-ro 25beon-gil, Busanjin-gu', hours: 'Tue–Sun 12:00–14:30 / 17:00–21:00', closedDay: 'Closed Mondays', reason: 'Limited seating makes advance reservations essential; great for anniversaries or atmospheric dinners.', badges: ['Booking Essential', 'Fresh Pasta & Wine'] },
         'zh-CN': { name: 'Cor 意面吧', type: '意式餐厅 · 意面吧', address: '釜山镇区东城路25番街路 13 2层', hours: '周二–周日 12:00–14:30 / 17:00–21:00', closedDay: '周一休息', reason: '座位有限需提前预约，适合纪念日或想体验氛围感晚餐的住客。', badges: ['必须预约', '手工意面与自然酒'] },
+        'zh-TW': { name: 'Cor 義大利麵吧', type: '義式餐廳 · 義大利麵吧', address: '釜山鎮區東城路25番街路 13 2樓', hours: '週二–週日 12:00–14:30 / 17:00–21:00', closedDay: '週一休息', reason: '座位有限需提前預約，適合紀念日或想體驗氛圍感晚餐的住客。', badges: ['必須預約', '手工義大利麵與自然酒'] },
         ja: { name: 'コル パスタバー', type: 'イタリアン · パスタバー', address: '釜山鎮区東城路25番街キル13 2階', hours: '火〜日 12:00〜14:30 / 17:00〜21:00', closedDay: '月曜定休', reason: '席数が限られるため事前予約必須。記念日や雰囲気重視のディナーにおすすめ。', badges: ['予約必須', '生パスタ＆ワイン'] }
       },
       12: {
         en: { name: 'Panna', type: 'Italian Restaurant', address: '62 Seojeon-ro 38beon-gil, Busanjin-gu', hours: 'Tue–Sat 11:30–15:00, 17:00–22:00 / Sun 11:30–15:00, 17:00–21:30', closedDay: 'Closed Mondays', reason: 'Right next to Bao House in central Jeonpo, popular for handmade gnocchi and pasta bookings.', badges: ['Booking & Queue', 'Gnocchi & Pasta'] },
         'zh-CN': { name: 'Panna', type: '意式餐厅', address: '釜山镇区西田路38番街路 62', hours: '周二–周六 11:30–15:00, 17:00–22:00 / 周日 11:30–15:00, 17:00–21:30', closedDay: '周一休息', reason: '紧邻刈包屋，位于田浦核心巷弄，手工面疙瘩与意面预约热度高。', badges: ['预约与排队', '手工意面疙瘩'] },
+        'zh-TW': { name: 'Panna', type: '義式餐廳', address: '釜山鎮區西田路38番街路 62', hours: '週二–週六 11:30–15:00, 17:00–22:00 / 週日 11:30–15:00, 17:00–21:30', closedDay: '週一休息', reason: '緊鄰刈包屋，位於田浦核心巷弄，手工麵疙瘩與義大利麵預約熱度高。', badges: ['預約與排隊', '手工麵疙瘩'] },
         ja: { name: 'パンナ', type: 'イタリアン', address: '釜山鎮区西田路38番街キル62', hours: '火〜土 11:30〜15:00, 17:00〜22:00 / 日 11:30〜15:00, 17:00〜21:30', closedDay: '月曜定休', reason: 'バオハウスすぐ隣で田浦の中心エリア。自家製ニョッキやパスタの予約人気店。', badges: ['予約＆待ち人気', 'ニョッキ＆パスタ'] }
       },
       13: {
         en: { name: 'Gonginju', type: 'Korean Fusion Dining Pub', address: '1F, 80-20 Jungang-daero 680beonga-gil, Busanjin-gu', hours: 'Sun–Thu 17:00–02:00 / Fri–Sat 17:00–03:00', closedDay: '', reason: 'Remote queues run into late night with refined pairings; ideal for second rounds or late-night drinks.', badges: ['CatchTable Queue', 'Late Night 2–3 AM'] },
         'zh-CN': { name: '公仁酒', type: '韩式融合餐酒馆', address: '釜山镇区中央大路680番街路 80-20 1层', hours: '周日–周四 17:00–02:00 / 周五–周六 17:00–03:00', closedDay: '', reason: '营业至凌晨，餐酒搭配讲究，适合晚餐续摊或深夜小酌。', badges: ['CatchTable排队', '营业至凌晨2–3点'] },
+        'zh-TW': { name: '公仁酒', type: '韓式融合餐酒館', address: '釜山鎮區中央大路680番街路 80-20 1樓', hours: '週日–週四 17:00–02:00 / 週五–週六 17:00–03:00', closedDay: '', reason: '營業至凌晨，餐酒搭配講究，適合晚餐續攤或深夜小酌。', badges: ['CatchTable排隊', '營業至凌晨2–3點'] },
         ja: { name: 'コンインジュ', type: '韓国フュージョン居酒屋', address: '釜山鎮区中央大路680番街キル80-20 1階', hours: '日〜木 17:00〜02:00 / 金〜土 17:00〜03:00', closedDay: '', reason: '深夜まで営業しペアリングも好評。二次会や遅めの晩酌にぴったりです。', badges: ['CatchTable待ち', '深夜2〜3時まで'] }
       },
       14: {
         en: { name: 'Yasumaru Shokudo', type: 'Japanese · Late-Night Eatery', address: '24 Jungang-daero 756beon-gil, Busanjin-gu', hours: 'Mon–Sat 12:00–22:00', closedDay: 'Closed Sundays', reason: 'In the block right by Raonstay for effortless walking; great satisfaction for distinctive Japanese dining.', badges: ['No Break Time', 'Adjacent Block'] },
         'zh-CN': { name: '安丸食堂', type: '日式 · 深夜食堂', address: '釜山镇区中央大路756番街路 24', hours: '周一–周六 12:00–22:00', closedDay: '周日休息', reason: '就在民宿相邻街区，步行极方便，适合想体验特色日式料理的住客。', badges: ['无午休', '相邻街区'] },
+        'zh-TW': { name: '安丸食堂', type: '日式 · 深夜食堂', address: '釜山鎮區中央大路756番街路 24', hours: '週一–週六 12:00–22:00', closedDay: '週日休息', reason: '就在民宿相鄰街區，步行極方便，適合想體驗特色日式料理的住客。', badges: ['無午休', '相鄰街區'] },
         ja: { name: 'ヤスマル食堂', type: '和食 · 深夜食堂', address: '釜山鎮区中央大路756番街キル24', hours: '月〜土 12:00〜22:00', closedDay: '日曜定休', reason: 'ラオンステイ隣ブロックで徒歩移動が楽。個性的な和食を楽しみたいゲストに好評。', badges: ['中休みなし', 'すぐ隣ブロック'] }
       }
     };
@@ -2309,6 +2420,7 @@
       for (const raw of navLangs) {
         const l = String(raw).toLowerCase();
         if (l.startsWith('ko')) return 'ko';
+        if (l.startsWith('zh-tw') || l.startsWith('zh-hk') || l.startsWith('zh-mo') || l.includes('hant')) return 'zh-TW';
         if (l.startsWith('zh')) return 'zh-CN';
         if (l.startsWith('ja')) return 'ja';
         if (l.startsWith('en')) return 'en';
@@ -2540,23 +2652,19 @@
     function renderApp() {
       const dict = t();
 
-      // 1. Sync Category Tabs
       document.querySelectorAll('.cat-tab').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.cat === state.category);
       });
 
-      // 2. Sync Quick Filter Pills
       document.querySelectorAll('.quick-pill').forEach((btn) => {
         const key = btn.dataset.filter;
         btn.classList.toggle('active', !!state.quick[key]);
       });
 
-      // 3. Sync Reset Button Visibility
       const hasQuick = Object.values(state.quick).some(Boolean);
       const isFiltered = state.category !== 'all' || state.zone !== 'all' || hasQuick || state.search.length > 0;
       document.getElementById('resetAllBtn').classList.toggle('visible', isFiltered);
 
-      // 4. Sync Map Zone Highlights
       ['nearExit', 'bujeon', 'jeonpo', 'nightlife'].forEach((zk) => {
         const active = state.zone === zk;
         const svgEl = document.getElementById(`svgZone-${zk}`);
@@ -2567,7 +2675,6 @@
 
       document.getElementById('activeZoneLabel').textContent = dict.zones[state.zone] || dict.zones.all;
 
-      // 5. Render Filtered Cards
       const filtered = getFilteredList();
       document.getElementById('visibleCount').textContent = filtered.length;
 
@@ -2606,7 +2713,6 @@
           .join('');
       }
 
-      // 6. Sync Saved Course Counts
       updateSavedStatus();
     }
 
@@ -2621,7 +2727,7 @@
       const badgesHtml = view.badges
         .map((b) => {
           let cls = 'tip-tag';
-          if (b.includes('캐치테이블') || b.includes('예약') || b.includes('CatchTable') || b.includes('Booking') || b.includes('预约') || b.includes('予約')) cls += ' highlight';
+          if (b.includes('캐치테이블') || b.includes('예약') || b.includes('CatchTable') || b.includes('Booking') || b.includes('预约') || b.includes('預約') || b.includes('予約')) cls += ' highlight';
           else if (b.includes('브레이크타임') || b.includes('초근접') || b.includes('Break') || b.includes('Close') || b.includes('午休') || b.includes('中休み')) cls += ' sage';
           return `<span class="${cls}">#${b}</span>`;
         })
@@ -2739,37 +2845,35 @@
       }
 
       listEl.innerHTML = items
-        .map(
-          (item, index) => {
-            const zoneShort = dict.zones[item.zoneKey]?.split(' (')[0] || item.zoneName;
-            return `
-          <div class="saved-item-card">
-            <div class="saved-item-left">
-              <span class="order-num">${index + 1}</span>
-              <div class="saved-item-info">
-                <div class="saved-item-zone">${zoneShort} · ${dict.walkPrefix}${item.walkMin}${dict.walkUnit}</div>
-                <div class="saved-item-name">${item.name}</div>
-                <div class="saved-item-addr">${item.address}</div>
+        .map((item, index) => {
+          const zoneShort = dict.zones[item.zoneKey]?.split(' (')[0] || item.zoneName;
+          return `
+            <div class="saved-item-card">
+              <div class="saved-item-left">
+                <span class="order-num">${index + 1}</span>
+                <div class="saved-item-info">
+                  <div class="saved-item-zone">${zoneShort} · ${dict.walkPrefix}${item.walkMin}${dict.walkUnit}</div>
+                  <div class="saved-item-name">${item.name}</div>
+                  <div class="saved-item-addr">${item.address}</div>
+                </div>
+              </div>
+              <div class="saved-item-actions">
+                <button
+                  class="mini-icon-btn"
+                  onclick="copySingleAddress('${item.copyAddress.replace(/'/g, "\\'")}', '${item.name.replace(/'/g, "\\'")}')"
+                >
+                  ${dict.copyAddrBtn}
+                </button>
+                <button
+                  class="mini-icon-btn del"
+                  onclick="toggleSave(${item.id}); renderModalList();"
+                >
+                  ${dict.delBtn}
+                </button>
               </div>
             </div>
-            <div class="saved-item-actions">
-              <button
-                class="mini-icon-btn"
-                onclick="copySingleAddress('${item.copyAddress.replace(/'/g, "\\'")}', '${item.name.replace(/'/g, "\\'")}')"
-              >
-                ${dict.copyAddrBtn}
-              </button>
-              <button
-                class="mini-icon-btn del"
-                onclick="toggleSave(${item.id}); renderModalList();"
-              >
-                ${dict.delBtn}
-              </button>
-            </div>
-          </div>
-        `;
-          }
-        )
+          `;
+        })
         .join('');
     }
   </script>
