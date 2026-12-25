@@ -175,18 +175,26 @@
     }
     .hours-line strong { font-weight: 800; }
     .desc { font-size: 12.5px; color: #334155; background: var(--bg); padding: 9px 11px; border-radius: 10px; }
-    .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: auto; }
+    .actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: auto; }
+    @media (min-width: 480px) { .actions { grid-template-columns: repeat(4, 1fr); } }
     .btn {
       text-align: center;
       text-decoration: none;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--navy);
-      padding: 7px 6px;
+      padding: 7px 5px;
       border-radius: 8px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn-copy-q {
+      background: var(--bg);
+      color: var(--slate);
     }
     .save-btn {
       border: 1px solid var(--border);
@@ -242,6 +250,8 @@
       pointer-events: none;
       transition: opacity 0.2s;
       z-index: 99;
+      max-width: calc(100% - 28px);
+      text-align: center;
     }
     .toast.show { opacity: 1; }
   </style>
@@ -261,7 +271,7 @@
       <h1 id="uiTitle">부산 2026 미쉐린 &amp; 캐치테이블 웨이팅 가이드</h1>
       <p class="sub" id="uiSub">라온스테이 서면(서면역 4번 출구) 기준 · 서면 권역 &amp; 서면 외 부산 권역 통합 안내</p>
       <div class="notice" id="uiNotice">
-        ※ 아래 구글 리뷰 건수, 소요 시간, 영업시간·휴무일은 참고용 기준입니다. 실제 방문 전 지도 링크를 눌러 최신 정보와 실시간 대기 현황을 확인해 주세요.
+        ※ 모바일에서 네이버지도 앱 실행을 먼저 시도하고 미설치 시 웹 검색으로 자동 전환됩니다. 검색어 복사 버튼으로 앱 내 직접 붙여넣기도 가능합니다.
       </div>
     </header>
 
@@ -287,6 +297,7 @@
   <script>
     const LANG_KEY = 'LAONSTAY_2026_michelin_lang';
     const SUPPORTED_LANGS = ['ko', 'en', 'zh-CN', 'zh-TW', 'ja'];
+    const NAVER_APP_NAME = 'laonstaykorea.github.io';
 
     const I18N = {
       ko: {
@@ -294,7 +305,7 @@
         pageTitle: '라온스테이 부산 | 2026 미쉐린 & 캐치테이블 웨이팅 가이드',
         title: '부산 2026 미쉐린 & 캐치테이블 웨이팅 가이드',
         sub: '라온스테이 서면(서면역 4번 출구) 기준 · 서면 권역 & 서면 외 부산 권역 통합 안내',
-        notice: '※ 아래 구글 리뷰 건수, 소요 시간, 영업시간·휴무일은 참고용 기준입니다. 실제 방문 전 지도 링크를 눌러 최신 정보와 실시간 대기 현황을 확인해 주세요.',
+        notice: '※ 모바일에서 네이버지도 앱 실행을 먼저 시도하고 미설치 시 웹 검색으로 자동 전환됩니다. 검색어 복사 버튼으로 앱 내 직접 붙여넣기도 가능합니다.',
         tabAll: '전체',
         tabSeomyeon: '서면·전포 권역',
         tabOutside: '서면 외 부산 권역',
@@ -314,11 +325,14 @@
         savedBtn: '♥ 찜됨',
         btnCatch: '캐치테이블',
         btnNaver: '네이버지도',
+        btnCopyQuery: '검색어 복사',
         btnGoogle: '구글지도',
         savedSummary: (n) => `찜한 코스: ${n}곳`,
         copyBtn: '일정 복사',
         toastEmpty: '먼저 코스에 식당을 담아주세요.',
         toastCopied: '일정이 복사되었습니다.',
+        toastQueryCopied: (q) => `검색어 복사됨: ${q}`,
+        toastNaverFallback: '네이버지도 앱 미감지 · 웹 검색으로 전환합니다.',
         shareTitle: '[라온스테이 2026 부산 맛집 코스]',
         shareReview: (n) => `구글리뷰 ${n.toLocaleString()}건`
       },
@@ -327,7 +341,7 @@
         pageTitle: 'LAONSTAY Busan | 2026 Michelin & CatchTable Waiting Guide',
         title: 'Busan 2026 Michelin & CatchTable Waiting Guide',
         sub: 'From LAONSTAY Seomyeon (Exit 4) · Seomyeon & Greater Busan Guide',
-        notice: '※ Review counts, travel times, hours, and closed days are reference estimates. Verify live schedules and CatchTable waitlists via the map links before visiting.',
+        notice: '※ Mobile tries the Naver Map app first and falls back to web search if uninstalled. Use Copy Query to paste directly into the app.',
         tabAll: 'All',
         tabSeomyeon: 'Seomyeon & Jeonpo',
         tabOutside: 'Outside Seomyeon',
@@ -347,11 +361,14 @@
         savedBtn: '♥ Saved',
         btnCatch: 'CatchTable',
         btnNaver: 'Naver Map',
+        btnCopyQuery: 'Copy Query',
         btnGoogle: 'Google Map',
         savedSummary: (n) => `Saved Course: ${n}`,
         copyBtn: 'Copy Route',
         toastEmpty: 'Save at least one restaurant first.',
         toastCopied: 'Itinerary copied to clipboard.',
+        toastQueryCopied: (q) => `Copied query: ${q}`,
+        toastNaverFallback: 'Naver Map app not detected · opening web search.',
         shareTitle: '[LAONSTAY 2026 Busan Food Course]',
         shareReview: (n) => `${n.toLocaleString()} Google reviews`
       },
@@ -360,7 +377,7 @@
         pageTitle: '来安居釜山 | 2026 米其林与 CatchTable 排队美食指南',
         title: '釜山 2026 米其林 & CatchTable 排队美食指南',
         sub: '来安居西面（西面站 4 号口）出发 · 西面商圈 & 釜山其他热门商圈汇总',
-        notice: '※ 以下评论数、耗时、营业时间与公休日均为参考基准，出发前请点击地图确认最新营业安排与排队情况。',
+        notice: '※ 移动端会先尝试唤醒 Naver 地图 App，未安装则自动跳转网页搜索；也可点击“复制检索词”手动粘贴。',
         tabAll: '全部',
         tabSeomyeon: '西面·田浦商圈',
         tabOutside: '西面以外釜山商圈',
@@ -380,11 +397,14 @@
         savedBtn: '♥ 已收藏',
         btnCatch: 'CatchTable',
         btnNaver: 'Naver 地图',
+        btnCopyQuery: '复制检索词',
         btnGoogle: 'Google 地图',
         savedSummary: (n) => `已选路线：${n} 家`,
         copyBtn: '复制行程',
         toastEmpty: '请先将餐厅加入路线。',
         toastCopied: '行程已复制到剪贴板。',
+        toastQueryCopied: (q) => `已复制检索词：${q}`,
+        toastNaverFallback: '未检测到 Naver 地图 App · 正在跳转网页搜索。',
         shareTitle: '[来安居 2026 釜山美食路线]',
         shareReview: (n) => `Google 评论 ${n.toLocaleString()} 条`
       },
@@ -393,7 +413,7 @@
         pageTitle: '來安居釜山 | 2026 米其林與 CatchTable 排隊美食指南',
         title: '釜山 2026 米其林 & CatchTable 排隊美食指南',
         sub: '來安居西面（西面站 4 號口）出發 · 西面商圈 & 釜山其他熱門商圈彙整',
-        notice: '※ 以下評論數、耗時、營業時間與公休日均為參考基準，出發前請點擊地圖確認最新營業安排與排隊狀況。',
+        notice: '※ 行動端會先嘗試喚醒 Naver 地圖 App，未安裝則自動跳轉網頁搜尋；也可點擊「複製檢索詞」手動貼上。',
         tabAll: '全部',
         tabSeomyeon: '西面·田浦商圈',
         tabOutside: '西面以外釜山商圈',
@@ -413,11 +433,14 @@
         savedBtn: '♥ 已收藏',
         btnCatch: 'CatchTable',
         btnNaver: 'Naver 地圖',
+        btnCopyQuery: '複製檢索詞',
         btnGoogle: 'Google 地圖',
         savedSummary: (n) => `已選路線：${n} 家`,
         copyBtn: '複製行程',
         toastEmpty: '請先將餐廳加入路線。',
         toastCopied: '行程已複製到剪貼簿。',
+        toastQueryCopied: (q) => `已複製檢索詞：${q}`,
+        toastNaverFallback: '未偵測到 Naver 地圖 App · 正在跳轉網頁搜尋。',
         shareTitle: '[來安居 2026 釜山美食路線]',
         shareReview: (n) => `Google 評論 ${n.toLocaleString()} 則`
       },
@@ -426,7 +449,7 @@
         pageTitle: 'ラオンステイ釜山 | 2026 ミシュラン＆CatchTable ウェイティングガイド',
         title: '釜山 2026 ミシュラン＆CatchTable ウェイティングガイド',
         sub: 'ラオンステイ西面（西面駅4番出口）基準 · 西面エリア＆釜山全域グルメ案内',
-        notice: '※ クチコミ件数・所要時間・営業時間・定休日は参考目安です。訪問前に地図リンクで最新情報と待ち状況をご確認ください。',
+        notice: '※ モバイルではNaverマップアプリの起動を先に試し、未検出時はWeb検索へ切り替えます。「検索語コピー」で直接貼り付けも可能です。',
         tabAll: 'すべて',
         tabSeomyeon: '西面・田浦エリア',
         tabOutside: '西面以外の釜山エリア',
@@ -446,54 +469,57 @@
         savedBtn: '♥ 保存済',
         btnCatch: 'CatchTable',
         btnNaver: 'Naverマップ',
+        btnCopyQuery: '検索語コピー',
         btnGoogle: 'Googleマップ',
         savedSummary: (n) => `保存コース：${n}店`,
         copyBtn: '日程コピー',
         toastEmpty: '先にコースへお店を追加してください。',
         toastCopied: '日程をコピーしました。',
+        toastQueryCopied: (q) => `検索語をコピーしました: ${q}`,
+        toastNaverFallback: 'Naverマップアプリ未検出 · Web検索へ移動します。',
         shareTitle: '[ラオンステイ 2026 釜山グルメコース]',
         shareReview: (n) => `Googleクチコミ ${n.toLocaleString()}件`
       }
     };
 
     const SPOTS = [
-      { id: 1, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 9분', hours: '17:30–23:30 (일 17:00–22:00)', closed: '월요일 정기휴무', name: '코르 파스타바', michelin: '2026 미쉐린 선정', wait: true, googleReviews: 140, category: '이탈리안·파스타바', addr: '부산진구 동성로25번길 13 2층', note: '전포 권역 2026 미쉐린 셀렉티드 등재, 좌석 적어 사전 예약 권장.' },
-      { id: 2, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 7분', hours: '11:30–21:30 (B/T 15:00–17:00)', closed: '연중무휴(변동 공지 확인)', name: '바오하우스', michelin: '2026 미쉐린 선정', wait: true, googleReviews: 620, category: '대만음식', addr: '부산진구 서전로38번길 62-9', note: '전포 권역 2026 미쉐린 셀렉티드 등재, 우육면·바오 대기 잦음.' },
-      { id: 3, region: 'seomyeon', area: '부전·서면', travelTime: '도보 약 4분', hours: '17:00–24:00', closed: '일요일 정기휴무', name: '야키토리 온정', michelin: '2026 미쉐린 빕 구르망', wait: true, googleReviews: 95, category: '야키토리', addr: '부산진구 부전동 일대', note: '2026 미쉐린 빕 구르망 등재, 저녁 시간대 예약·대기 확인 필요.' },
-      { id: 4, region: 'seomyeon', area: '서면', travelTime: '도보 약 6분', hours: '11:00–21:30', closed: '연중무휴(명절 확인)', name: '이재모피자 서면중앙점', michelin: '', wait: true, googleReviews: 1850, category: '피자', addr: '부산진구 중앙대로691번길 5', note: '캐치테이블 웨이팅 상위권 단골 언급 매장, 서면 1차 후보.' },
-      { id: 5, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 6분', hours: '16:00–24:00', closed: '연중무휴(변동 공지 확인)', name: '고짚 서면본점', michelin: '', wait: true, googleReviews: 310, category: '숯불구이', addr: '부산진구 부전로 64', note: '원격줄서기 수요가 높은 서면 숯불구이 매장.' },
+      { id: 1, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 9분', hours: '17:30–23:30 (일 17:00–22:00)', closed: '월요일 정기휴무', name: '코르 파스타바', naverQuery: '코르 파스타바 부산', catchQuery: '코르 파스타바', michelin: '2026 미쉐린 선정', wait: true, googleReviews: 140, category: '이탈리안·파스타바', addr: '부산진구 동성로25번길 13', note: '전포 권역 2026 미쉐린 셀렉티드 등재, 좌석 적어 사전 예약 권장.' },
+      { id: 2, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 7분', hours: '11:30–21:30 (B/T 15:00–17:00)', closed: '연중무휴(변동 공지 확인)', name: '바오하우스', naverQuery: '바오하우스 전포', catchQuery: '바오하우스', michelin: '2026 미쉐린 선정', wait: true, googleReviews: 620, category: '대만음식', addr: '부산진구 서전로38번길 62-9', note: '전포 권역 2026 미쉐린 셀렉티드 등재, 우육면·바오 대기 잦음.' },
+      { id: 3, region: 'seomyeon', area: '부전·서면', travelTime: '도보 약 4분', hours: '17:00–24:00', closed: '일요일 정기휴무', name: '야키토리 온정', naverQuery: '야키토리 온정 부산', catchQuery: '야키토리 온정', michelin: '2026 미쉐린 빕 구르망', wait: true, googleReviews: 95, category: '야키토리', addr: '부산진구 부전동', note: '2026 미쉐린 빕 구르망 등재, 저녁 시간대 예약·대기 확인 필요.' },
+      { id: 4, region: 'seomyeon', area: '서면', travelTime: '도보 약 6분', hours: '11:00–21:30', closed: '연중무휴(명절 확인)', name: '이재모피자 서면중앙점', naverQuery: '이재모피자 서면중앙점', catchQuery: '이재모피자 서면중앙점', michelin: '', wait: true, googleReviews: 1850, category: '피자', addr: '부산진구 중앙대로691번길 5', note: '캐치테이블 웨이팅 상위권 단골 언급 매장, 서면 1차 후보.' },
+      { id: 5, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 6분', hours: '16:00–24:00', closed: '연중무휴(변동 공지 확인)', name: '고짚 서면본점', naverQuery: '고짚 서면본점', catchQuery: '고짚 서면본점', michelin: '', wait: true, googleReviews: 310, category: '숯불구이', addr: '부산진구 부전로 64', note: '원격줄서기 수요가 높은 서면 숯불구이 매장.' },
 
-      { id: 18, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 3분', hours: '16:00–23:00', closed: '연중무휴(변동 공지 확인)', name: '설야멱 부산서면', michelin: '', wait: true, googleReviews: 480, category: '한식 고기구이', addr: '부산진구 서전로 27 2층', note: '서면역 4번 출구 초근접, 직원 그릴링과 저녁 피크타임 예약·웨이팅 인기 매장.' },
-      { id: 19, region: 'seomyeon', area: '부전·서면', travelTime: '도보 약 6분', hours: '12:00–23:00 (B/T 15:00–17:00)', closed: '연중무휴(변동 공지 확인)', name: '복순쪽갈비 서면직영점', michelin: '', wait: true, googleReviews: 540, category: '쪽갈비 전문', addr: '부산진구 중앙대로691번가길 5 1층', note: '오픈 직후 캐치테이블 원격줄서기 대기가 빠르게 차는 서면 대표 쪽갈비집.' },
-      { id: 20, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 8분', hours: '16:30–23:30', closed: '연중무휴(변동 공지 확인)', name: '두루미', michelin: '', wait: true, googleReviews: 390, category: '한식 고기구이·퓨전전골', addr: '부산진구 동천로132번길 20', note: '전포 권역 피크타임 100팀 안팎 대기로 유명한 트렌디 한식 구이·전골 매장.' },
-      { id: 21, region: 'seomyeon', area: '부전·서면', travelTime: '도보 약 4분', hours: '17:00–01:00', closed: '수요일 정기휴무', name: '안민 부산', michelin: '', wait: true, googleReviews: 210, category: '아시아 다이닝 펍·구이', addr: '부산진구 부전동 112-3', note: '라온스테이 인근 골목의 차분한 분위기 다이닝, 사전 예약 방문 권장.' },
-      { id: 22, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 7분', hours: '11:00–21:30', closed: '연중무휴(명절 확인)', name: '이재모피자 서면전포점', michelin: '', wait: true, googleReviews: 1420, category: '피자', addr: '부산진구 전포대로 207 1-2층', note: '서면중앙점과 원격줄서기 대기 팀 수를 비교해 선택하기 좋은 전포대로 지점.' },
-      { id: 23, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 6분', hours: '11:00–21:00 (B/T 15:30–17:00)', closed: '연중무휴(변동 공지 확인)', name: '칸다소바 부산서면점', michelin: '', wait: true, googleReviews: 890, category: '마제소바·국수', addr: '부산진구 동천로 105', note: '점심·저녁 줄 서는 마제소바 전문점, 회전율이 빨라 1~2인 방문에 적합.' },
-      { id: 24, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 3분', hours: '11:30–22:00 (브레이크타임 없음)', closed: '연중무휴(변동 공지 확인)', name: '융캉찌에 서면직영점', michelin: '', wait: true, googleReviews: 340, category: '대만음식·우육면', addr: '부산진구 서전로9번길 60', note: '브레이크타임 없이 운영되어 오후 체크인 직후 식사 코스로 활용하기 좋음.' },
-      { id: 25, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 7분', hours: '12:00–22:00 (B/T 15:00–17:00)', closed: '화요일 정기휴무', name: '판나', michelin: '', wait: true, googleReviews: 260, category: '이탈리안·파스타', addr: '부산진구 서전로38번길 62', note: '전포 카페거리 핵심 골목의 수제 뇨끼·파스타 인기 매장, 예약 및 웨이팅 잦음.' },
-      { id: 26, region: 'seomyeon', area: '서면 중심', travelTime: '도보 약 9분', hours: '18:00–03:00', closed: '연중무휴(변동 공지 확인)', name: '공인주', michelin: '', wait: true, googleReviews: 320, category: '한식·퓨전 요리주점', addr: '부산진구 중앙대로680번가길 80-20 1층', note: '새벽 2~3시까지 운영하는 심야 웨이팅 주점, 저녁 2차 및 야식 코스로 인기.' },
-      { id: 27, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 7분', hours: '09:00–22:00 (브레이크타임 없음)', closed: '연중무휴(변동 공지 확인)', name: '안목 서면점', michelin: '', wait: true, googleReviews: 680, category: '돼지국밥 전문', addr: '부산진구 서면로 10 1층', note: '브레이크타임 없는 깔끔한 국밥 맛집, 캐치테이블 원격줄서기 지원.' },
+      { id: 18, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 3분', hours: '16:00–23:00', closed: '연중무휴(변동 공지 확인)', name: '설야멱 부산서면', naverQuery: '설야멱 부산서면', catchQuery: '설야멱 부산서면', michelin: '', wait: true, googleReviews: 480, category: '한식 고기구이', addr: '부산진구 서전로 27', note: '서면역 4번 출구 초근접, 직원 그릴링과 저녁 피크타임 예약·웨이팅 인기 매장.' },
+      { id: 19, region: 'seomyeon', area: '부전·서면', travelTime: '도보 약 6분', hours: '12:00–23:00 (B/T 15:00–17:00)', closed: '연중무휴(변동 공지 확인)', name: '복순쪽갈비 서면직영점', naverQuery: '복순쪽갈비 서면', catchQuery: '복순쪽갈비 서면', michelin: '', wait: true, googleReviews: 540, category: '쪽갈비 전문', addr: '부산진구 중앙대로691번가길 5', note: '오픈 직후 캐치테이블 원격줄서기 대기가 빠르게 차는 서면 대표 쪽갈비집.' },
+      { id: 20, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 8분', hours: '16:30–23:30', closed: '연중무휴(변동 공지 확인)', name: '두루미', naverQuery: '두루미 전포', catchQuery: '두루미', michelin: '', wait: true, googleReviews: 390, category: '한식 고기구이·퓨전전골', addr: '부산진구 동천로132번길 20', note: '전포 권역 피크타임 100팀 안팎 대기로 유명한 트렌디 한식 구이·전골 매장.' },
+      { id: 21, region: 'seomyeon', area: '부전·서면', travelTime: '도보 약 4분', hours: '17:00–01:00', closed: '수요일 정기휴무', name: '안민 부산', naverQuery: '안민 부산', catchQuery: '안민 부산', michelin: '', wait: true, googleReviews: 210, category: '아시아 다이닝 펍·구이', addr: '부산진구 부전동 112-3', note: '라온스테이 인근 골목의 차분한 분위기 다이닝, 사전 예약 방문 권장.' },
+      { id: 22, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 7분', hours: '11:00–21:30', closed: '연중무휴(명절 확인)', name: '이재모피자 서면전포점', naverQuery: '이재모피자 서면전포점', catchQuery: '이재모피자 서면전포점', michelin: '', wait: true, googleReviews: 1420, category: '피자', addr: '부산진구 전포대로 207', note: '서면중앙점과 원격줄서기 대기 팀 수를 비교해 선택하기 좋은 전포대로 지점.' },
+      { id: 23, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 6분', hours: '11:00–21:00 (B/T 15:30–17:00)', closed: '연중무휴(변동 공지 확인)', name: '칸다소바 부산서면점', naverQuery: '칸다소바 부산서면점', catchQuery: '칸다소바 부산서면점', michelin: '', wait: true, googleReviews: 890, category: '마제소바·국수', addr: '부산진구 동천로 105', note: '점심·저녁 줄 서는 마제소바 전문점, 회전율이 빨라 1~2인 방문에 적합.' },
+      { id: 24, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 3분', hours: '11:30–22:00 (브레이크타임 없음)', closed: '연중무휴(변동 공지 확인)', name: '융캉찌에 서면직영점', naverQuery: '융캉찌에 서면', catchQuery: '융캉찌에 서면', michelin: '', wait: true, googleReviews: 340, category: '대만음식·우육면', addr: '부산진구 서전로9번길 60', note: '브레이크타임 없이 운영되어 오후 체크인 직후 식사 코스로 활용하기 좋음.' },
+      { id: 25, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 7분', hours: '12:00–22:00 (B/T 15:00–17:00)', closed: '화요일 정기휴무', name: '판나', naverQuery: '판나 전포', catchQuery: '판나', michelin: '', wait: true, googleReviews: 260, category: '이탈리안·파스타', addr: '부산진구 서전로38번길 62', note: '전포 카페거리 핵심 골목의 수제 뇨끼·파스타 인기 매장, 예약 및 웨이팅 잦음.' },
+      { id: 26, region: 'seomyeon', area: '서면 중심', travelTime: '도보 약 9분', hours: '18:00–03:00', closed: '연중무휴(변동 공지 확인)', name: '공인주', naverQuery: '공인주 서면', catchQuery: '공인주', michelin: '', wait: true, googleReviews: 320, category: '한식·퓨전 요리주점', addr: '부산진구 중앙대로680번가길 80-20', note: '새벽 2~3시까지 운영하는 심야 웨이팅 주점, 저녁 2차 및 야식 코스로 인기.' },
+      { id: 27, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 7분', hours: '09:00–22:00 (브레이크타임 없음)', closed: '연중무휴(변동 공지 확인)', name: '안목 서면점', naverQuery: '안목 서면점', catchQuery: '안목 서면', michelin: '', wait: true, googleReviews: 680, category: '돼지국밥 전문', addr: '부산진구 서면로 10', note: '브레이크타임 없는 깔끔한 국밥 맛집, 캐치테이블 원격줄서기 지원.' },
 
-      { id: 6, region: 'outside', area: '해운대 달맞이', travelTime: '지하철+버스 약 45분 (택시 약 30분)', hours: '12:00–22:00 (B/T 15:00–17:30)', closed: '수요일 정기휴무', name: '피오또 (Fiotto)', michelin: '2026 미쉐린 1스타·그린스타', wait: true, googleReviews: 230, category: '이탈리안', addr: '해운대구 달맞이길', note: '2026 부산 1스타 및 유일 그린스타, 사전 예약 필수.' },
-      { id: 7, region: 'outside', area: '수영·광안', travelTime: '지하철 2호선+도보 약 25분', hours: '12:00–22:00 (B/T 15:00–18:00)', closed: '월·화요일 정기휴무', name: '르도레 (Le DORER)', michelin: '2026 미쉐린 1스타', wait: true, googleReviews: 165, category: '컨템포러리', addr: '수영구 광안리 일대', note: '2026 신규 1스타 승급 레스토랑, 캐치테이블 예약 확인.' },
-      { id: 8, region: 'outside', area: '해운대 중동', travelTime: '지하철 2호선+도보 약 40분', hours: '17:30–22:30 (예약제)', closed: '일·월요일 정기휴무', name: '모리 (Mori)', michelin: '2026 미쉐린 1스타', wait: true, googleReviews: 290, category: '일식 테이스팅', addr: '해운대구 중동', note: '2026 미쉐린 1스타 유지, 코스 예약 위주.' },
-      { id: 9, region: 'outside', area: '해운대 달맞이', travelTime: '지하철+버스 약 45분 (택시 약 30분)', hours: '12:00–22:00 (B/T 15:00–18:00)', closed: '화요일 정기휴무', name: '팔레트 (Palette)', michelin: '2026 미쉐린 1스타', wait: true, googleReviews: 240, category: '프렌치 컨템포러리', addr: '해운대구 달맞이길', note: '2026 미쉐린 1스타 유지, 전망·코스 예약 권장.' },
-      { id: 10, region: 'outside', area: '수영·광안', travelTime: '지하철 2호선+도보 약 22분', hours: '08:30–21:30', closed: '연중무휴(변동 공지 확인)', name: '안목 (광안)', michelin: '2026 미쉐린 빕 구르망', wait: true, googleReviews: 1120, category: '돼지국밥', addr: '수영구 광안동', note: '2026 빕 구르망 등재 국밥집, 식사 피크 웨이팅 주의.' },
-      { id: 11, region: 'outside', area: '남구 용호동', travelTime: '지하철+버스 약 35분 (택시 약 20분)', hours: '09:00–21:00', closed: '월요일 정기휴무', name: '합천국밥집', michelin: '2026 미쉐린 빕 구르망', wait: true, googleReviews: 980, category: '돼지국밥', addr: '남구 용호동', note: '2026 빕 구르망 등재, 가성비 로컬 국밥.' },
-      { id: 12, region: 'outside', area: '사하구 하단', travelTime: '지하철 1호선+도보 약 32분', hours: '09:30–20:30', closed: '일요일 정기휴무', name: '정짓간', michelin: '2026 미쉐린 빕 구르망', wait: true, googleReviews: 410, category: '돼지국밥', addr: '사하구 하단동', note: '2026 빕 구르망 등재 국밥집.' },
-      { id: 13, region: 'outside', area: '수영·광안', travelTime: '지하철 2호선+도보 약 22분', hours: '10:00–20:30', closed: '수요일 정기휴무', name: '한월관', michelin: '2026 미쉐린 빕 구르망', wait: false, googleReviews: 210, category: '곰탕', addr: '수영구 광안동', note: '2026 빕 구르망 등재 곰탕 전문점.' },
-      { id: 14, region: 'outside', area: '해운대', travelTime: '지하철 2호선+도보 약 38분', hours: '11:00–22:00 (B/T 15:30–17:00)', closed: '연중무휴(변동 공지 확인)', name: '해목', michelin: '2026 미쉐린 빕 구르망', wait: true, googleReviews: 3400, category: '장어덮밥', addr: '해운대구', note: '2026 빕 구르망 등재, 웨이팅이 잦은 대표 매장.' },
-      { id: 15, region: 'outside', area: '수영·광안', travelTime: '지하철 2호선+도보 약 25분', hours: '11:30–21:30 (B/T 15:00–17:00)', closed: '화요일 정기휴무', name: '도쿄밥상', michelin: '2026 미쉐린 빕 구르망', wait: true, googleReviews: 530, category: '장어덮밥', addr: '수영구 광안리', note: '2026 빕 구르망 등재 일식당.' },
-      { id: 16, region: 'outside', area: '영도', travelTime: '지하철 1호선+버스 약 35분 (택시 약 22분)', hours: '11:30–21:00 (B/T 15:00–17:30)', closed: '월·화요일 정기휴무', name: 'ARP', michelin: '2026 미쉐린 빕 구르망', wait: false, googleReviews: 185, category: '비건', addr: '영도구', note: '2026 빕 구르망 등재 비건 레스토랑.' },
-      { id: 17, region: 'outside', area: '동구·초량', travelTime: '지하철 1호선+도보 약 18분', hours: '10:30–21:30', closed: '연중무휴(명절 확인)', name: '이재모피자 부산역점', michelin: '', wait: true, googleReviews: 2650, category: '피자', addr: '동구 중앙대로', note: '캐치테이블 웨이팅 상위권 언급 지점.' }
+      { id: 6, region: 'outside', area: '해운대 달맞이', travelTime: '지하철+버스 약 45분 (택시 약 30분)', hours: '12:00–22:00 (B/T 15:00–17:30)', closed: '수요일 정기휴무', name: '피오또 (Fiotto)', naverQuery: '피오또 해운대', catchQuery: '피오또', michelin: '2026 미쉐린 1스타·그린스타', wait: true, googleReviews: 230, category: '이탈리안', addr: '해운대구 달맞이길', note: '2026 부산 1스타 및 유일 그린스타, 사전 예약 필수.' },
+      { id: 7, region: 'outside', area: '수영·광안', travelTime: '지하철 2호선+도보 약 25분', hours: '12:00–22:00 (B/T 15:00–18:00)', closed: '월·화요일 정기휴무', name: '르도레 (Le DORER)', naverQuery: '르도레 부산', catchQuery: '르도레', michelin: '2026 미쉐린 1스타', wait: true, googleReviews: 165, category: '컨템포러리', addr: '수영구 광안리', note: '2026 신규 1스타 승급 레스토랑, 캐치테이블 예약 확인.' },
+      { id: 8, region: 'outside', area: '해운대 중동', travelTime: '지하철 2호선+도보 약 40분', hours: '17:30–22:30 (예약제)', closed: '일·월요일 정기휴무', name: '모리 (Mori)', naverQuery: '모리 해운대', catchQuery: '모리', michelin: '2026 미쉐린 1스타', wait: true, googleReviews: 290, category: '일식 테이스팅', addr: '해운대구 중동', note: '2026 미쉐린 1스타 유지, 코스 예약 위주.' },
+      { id: 9, region: 'outside', area: '해운대 달맞이', travelTime: '지하철+버스 약 45분 (택시 약 30분)', hours: '12:00–22:00 (B/T 15:00–18:00)', closed: '화요일 정기휴무', name: '팔레트 (Palette)', naverQuery: '팔레트 달맞이', catchQuery: '팔레트', michelin: '2026 미쉐린 1스타', wait: true, googleReviews: 240, category: '프렌치 컨템포러리', addr: '해운대구 달맞이길', note: '2026 미쉐린 1스타 유지, 전망·코스 예약 권장.' },
+      { id: 10, region: 'outside', area: '수영·광안', travelTime: '지하철 2호선+도보 약 22분', hours: '08:30–21:30', closed: '연중무휴(변동 공지 확인)', name: '안목 (광안)', naverQuery: '안목 광안', catchQuery: '안목 광안', michelin: '2026 미쉐린 빕 구르망', wait: true, googleReviews: 1120, category: '돼지국밥', addr: '수영구 광안동', note: '2026 빕 구르망 등재 국밥집, 식사 피크 웨이팅 주의.' },
+      { id: 11, region: 'outside', area: '남구 용호동', travelTime: '지하철+버스 약 35분 (택시 약 20분)', hours: '09:00–21:00', closed: '월요일 정기휴무', name: '합천국밥집', naverQuery: '합천국밥집 용호동', catchQuery: '합천국밥집', michelin: '2026 미쉐린 빕 구르망', wait: true, googleReviews: 980, category: '돼지국밥', addr: '남구 용호동', note: '2026 빕 구르망 등재, 가성비 로컬 국밥.' },
+      { id: 12, region: 'outside', area: '사하구 하단', travelTime: '지하철 1호선+도보 약 32분', hours: '09:30–20:30', closed: '일요일 정기휴무', name: '정짓간', naverQuery: '정짓간 하단', catchQuery: '정짓간', michelin: '2026 미쉐린 빕 구르망', wait: true, googleReviews: 410, category: '돼지국밥', addr: '사하구 하단동', note: '2026 빕 구르망 등재 국밥집.' },
+      { id: 13, region: 'outside', area: '수영·광안', travelTime: '지하철 2호선+도보 약 22분', hours: '10:00–20:30', closed: '수요일 정기휴무', name: '한월관', naverQuery: '한월관 광안', catchQuery: '한월관', michelin: '2026 미쉐린 빕 구르망', wait: false, googleReviews: 210, category: '곰탕', addr: '수영구 광안동', note: '2026 빕 구르망 등재 곰탕 전문점.' },
+      { id: 14, region: 'outside', area: '해운대', travelTime: '지하철 2호선+도보 약 38분', hours: '11:00–22:00 (B/T 15:30–17:00)', closed: '연중무휴(변동 공지 확인)', name: '해목', naverQuery: '해목 해운대', catchQuery: '해목', michelin: '2026 미쉐린 빕 구르망', wait: true, googleReviews: 3400, category: '장어덮밥', addr: '해운대구', note: '2026 빕 구르망 등재, 웨이팅이 잦은 대표 매장.' },
+      { id: 15, region: 'outside', area: '수영·광안', travelTime: '지하철 2호선+도보 약 25분', hours: '11:30–21:30 (B/T 15:00–17:00)', closed: '화요일 정기휴무', name: '도쿄밥상', naverQuery: '도쿄밥상 광안', catchQuery: '도쿄밥상', michelin: '2026 미쉐린 빕 구르망', wait: true, googleReviews: 530, category: '장어덮밥', addr: '수영구 광안리', note: '2026 빕 구르망 등재 일식당.' },
+      { id: 16, region: 'outside', area: '영도', travelTime: '지하철 1호선+버스 약 35분 (택시 약 22분)', hours: '11:30–21:00 (B/T 15:00–17:30)', closed: '월·화요일 정기휴무', name: 'ARP', naverQuery: 'ARP 영도', catchQuery: 'ARP', michelin: '2026 미쉐린 빕 구르망', wait: false, googleReviews: 185, category: '비건', addr: '영도구', note: '2026 빕 구르망 등재 비건 레스토랑.' },
+      { id: 17, region: 'outside', area: '동구·초량', travelTime: '지하철 1호선+도보 약 18분', hours: '10:30–21:30', closed: '연중무휴(명절 확인)', name: '이재모피자 부산역점', naverQuery: '이재모피자 부산역점', catchQuery: '이재모피자 부산역점', michelin: '', wait: true, googleReviews: 2650, category: '피자', addr: '동구 중앙대로', note: '캐치테이블 웨이팅 상위권 언급 지점.' }
     ];
 
     const SPOT_TR = {
       1: {
-        en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~9 min', hours: '17:30–23:30 (Sun 17:00–22:00)', closed: 'Closed Mondays', name: 'Cor Pasta Bar', michelin: '2026 Michelin Selected', category: 'Italian · Pasta Bar', addr: '2F, 13 Dongseong-ro 25beon-gil, Busanjin-gu', note: '2026 Michelin Selected in Jeonpo; limited seats, advance reservation advised.' },
-        'zh-CN': { area: '西面·田浦', travelTime: '步行约 9 分钟', hours: '17:30–23:30（周日 17:00–22:00）', closed: '周一公休', name: 'Cor 意面吧', michelin: '2026 米其林入选', category: '意式·意面吧', addr: '釜山镇区东城路25番街路 13 2层', note: '田浦商圈 2026 米其林入选餐厅，座位较少建议提前预约。' },
-        'zh-TW': { area: '西面·田浦', travelTime: '步行約 9 分鐘', hours: '17:30–23:30（週日 17:00–22:00）', closed: '週一公休', name: 'Cor 義大利麵吧', michelin: '2026 米其林入選', category: '義式·義大利麵吧', addr: '釜山鎮區東城路25番街路 13 2樓', note: '田浦商圈 2026 米其林入選餐廳，座位較少建議提前預約。' },
-        ja: { area: '西面・田浦', travelTime: '徒歩約9分', hours: '17:30〜23:30（日 17:00〜22:00）', closed: '月曜定休', name: 'コル パスタバー', michelin: '2026 ミシュラン掲載', category: 'イタリアン・パスタバー', addr: '釜山鎮区東城路25番街キル13 2階', note: '田浦エリアの2026ミシュラン掲載店。席数が少ないため事前予約推奨。' }
+        en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~9 min', hours: '17:30–23:30 (Sun 17:00–22:00)', closed: 'Closed Mondays', name: 'Cor Pasta Bar', michelin: '2026 Michelin Selected', category: 'Italian · Pasta Bar', addr: '13 Dongseong-ro 25beon-gil, Busanjin-gu', note: '2026 Michelin Selected in Jeonpo; limited seats, advance reservation advised.' },
+        'zh-CN': { area: '西面·田浦', travelTime: '步行约 9 分钟', hours: '17:30–23:30（周日 17:00–22:00）', closed: '周一公休', name: 'Cor 意面吧', michelin: '2026 米其林入选', category: '意式·意面吧', addr: '釜山镇区东城路25番街路 13', note: '田浦商圈 2026 米其林入选餐厅，座位较少建议提前预约。' },
+        'zh-TW': { area: '西面·田浦', travelTime: '步行約 9 分鐘', hours: '17:30–23:30（週日 17:00–22:00）', closed: '週一公休', name: 'Cor 義大利麵吧', michelin: '2026 米其林入選', category: '義式·義大利麵吧', addr: '釜山鎮區東城路25番街路 13', note: '田浦商圈 2026 米其林入選餐廳，座位較少建議提前預約。' },
+        ja: { area: '西面・田浦', travelTime: '徒歩約9分', hours: '17:30〜23:30（日 17:00〜22:00）', closed: '月曜定休', name: 'コル パスタバー', michelin: '2026 ミシュラン掲載', category: 'イタリアン・パスタバー', addr: '釜山鎮区東城路25番街キル13', note: '田浦エリアの2026ミシュラン掲載店。席数が少ないため事前予約推奨。' }
       },
       2: {
         en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~7 min', hours: '11:30–21:30 (Break 15:00–17:00)', closed: 'Open daily (check notices)', name: 'Bao House', michelin: '2026 Michelin Selected', category: 'Taiwanese', addr: '62-9 Seojeon-ro 38beon-gil, Busanjin-gu', note: '2026 Michelin Selected in Jeonpo; frequent queues for braised pork bao & beef noodles.' },
@@ -502,10 +528,10 @@
         ja: { area: '西面・田浦', travelTime: '徒歩約7分', hours: '11:30〜21:30（中休み 15:00〜17:00）', closed: '無休（告知要確認）', name: 'バオハウス', michelin: '2026 ミシュラン掲載', category: '台湾料理', addr: '釜山鎮区西田路38番街キル62-9', note: '田浦エリアの2026ミシュラン掲載店。角煮バオや牛肉麺で行列必至。' }
       },
       3: {
-        en: { area: 'Bujeon·Seomyeon', travelTime: 'Walk ~4 min', hours: '17:00–24:00', closed: 'Closed Sundays', name: 'Yakitori Onjeong', michelin: '2026 Michelin Bib Gourmand', category: 'Yakitori', addr: 'Bujeon-dong area, Busanjin-gu', note: '2026 Michelin Bib Gourmand; check evening reservations and queues.' },
-        'zh-CN': { area: '釜田·西面', travelTime: '步行约 4 分钟', hours: '17:00–24:00', closed: '周日公休', name: '烧鸟温情 (Yakitori Onjeong)', michelin: '2026 米其林必比登', category: '日式烧鸟', addr: '釜山镇区釜田洞一带', note: '2026 米其林必比登推介，晚间时段需提前确认预约与排队。' },
-        'zh-TW': { area: '釜田·西面', travelTime: '步行約 4 分鐘', hours: '17:00–24:00', closed: '週日公休', name: '燒鳥溫情 (Yakitori Onjeong)', michelin: '2026 米其林必比登', category: '日式燒鳥', addr: '釜山鎮區釜田洞一帶', note: '2026 米其林必比登推介，晚間時段需提前確認預約與排隊。' },
-        ja: { area: '釜田・西面', travelTime: '徒歩約4分', hours: '17:00〜24:00', closed: '日曜定休', name: '焼鳥 温情', michelin: '2026 ミシュラン ビブグルマン', category: '焼鳥', addr: '釜山鎮区釜田洞エリア', note: '2026ビブグルマン掲載。夜の時間帯は予約・待ち状況の事前確認推奨。' }
+        en: { area: 'Bujeon·Seomyeon', travelTime: 'Walk ~4 min', hours: '17:00–24:00', closed: 'Closed Sundays', name: 'Yakitori Onjeong', michelin: '2026 Michelin Bib Gourmand', category: 'Yakitori', addr: 'Bujeon-dong, Busanjin-gu', note: '2026 Michelin Bib Gourmand; check evening reservations and queues.' },
+        'zh-CN': { area: '釜田·西面', travelTime: '步行约 4 分钟', hours: '17:00–24:00', closed: '周日公休', name: '烧鸟温情 (Yakitori Onjeong)', michelin: '2026 米其林必比登', category: '日式烧鸟', addr: '釜山镇区釜田洞', note: '2026 米其林必比登推介，晚间时段需提前确认预约与排队。' },
+        'zh-TW': { area: '釜田·西面', travelTime: '步行約 4 分鐘', hours: '17:00–24:00', closed: '週日公休', name: '燒鳥溫情 (Yakitori Onjeong)', michelin: '2026 米其林必比登', category: '日式燒鳥', addr: '釜山鎮區釜田洞', note: '2026 米其林必比登推介，晚間時段需提前確認預約與排隊。' },
+        ja: { area: '釜田・西面', travelTime: '徒歩約4分', hours: '17:00〜24:00', closed: '日曜定休', name: '焼鳥 温情', michelin: '2026 ミシュラン ビブグルマン', category: '焼鳥', addr: '釜山鎮区釜田洞', note: '2026ビブグルマン掲載。夜の時間帯は予約・待ち状況の事前確認推奨。' }
       },
       4: {
         en: { area: 'Seomyeon', travelTime: 'Walk ~6 min', hours: '11:00–21:30', closed: 'Open daily (holidays vary)', name: 'Leejaemo Pizza Seomyeon Jungang', michelin: '', category: 'Pizza', addr: '5 Jungang-daero 691beonga-gil, Busanjin-gu', note: 'Top CatchTable waitlist staple in central Seomyeon.' },
@@ -520,16 +546,16 @@
         ja: { area: '西面・田浦', travelTime: '徒歩約6分', hours: '16:00〜24:00', closed: '無休（告知要確認）', name: 'コジプ 西面本店', michelin: '', category: '炭火焼肉', addr: '釜山鎮区釜田路64', note: '遠隔順番待ち需要が高い西面の人気炭火焼肉店。' }
       },
       18: {
-        en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~3 min', hours: '16:00–23:00', closed: 'Open daily (check notices)', name: 'Seolyamyeok Busan Seomyeon', michelin: '', category: 'Korean Beef Grill', addr: '2F, 27 Seojeon-ro, Busanjin-gu', note: 'Steps from Exit 4; upscale tableside grilling with heavy dinner & weekend queues.' },
-        'zh-CN': { area: '西面·田浦', travelTime: '步行约 3 分钟', hours: '16:00–23:00', closed: '全年无休（以公告为准）', name: '雪夜觅 釜山西面', michelin: '', category: '韩式炭火烤肉', addr: '釜山镇区西田路 27 2层', note: '紧邻西面站4号口，全程专人代烤，晚餐高峰及周末人气极高。' },
-        'zh-TW': { area: '西面·田浦', travelTime: '步行約 3 分鐘', hours: '16:00–23:00', closed: '全年無休（以公告為準）', name: '雪夜覓 釜山西面', michelin: '', category: '韓式炭火烤肉', addr: '釜山鎮區西田路 27 2樓', note: '緊鄰西面站4號口，全程專人代烤，晚餐尖峰及週末人氣極高。' },
-        ja: { area: '西面・田浦', travelTime: '徒歩約3分', hours: '16:00〜23:00', closed: '無休（告知要確認）', name: 'ソリャミョク 釜山西面', michelin: '', category: '韓国牛炭火焼肉', addr: '釜山鎮区西田路27 2階', note: '西面駅4番出口すぐ。スタッフによる焼き上げで夕食時や週末は行列必至。' }
+        en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~3 min', hours: '16:00–23:00', closed: 'Open daily (check notices)', name: 'Seolyamyeok Busan Seomyeon', michelin: '', category: 'Korean Beef Grill', addr: '27 Seojeon-ro, Busanjin-gu', note: 'Steps from Exit 4; upscale tableside grilling with heavy dinner & weekend queues.' },
+        'zh-CN': { area: '西面·田浦', travelTime: '步行约 3 分钟', hours: '16:00–23:00', closed: '全年无休（以公告为准）', name: '雪夜觅 釜山西面', michelin: '', category: '韩式炭火烤肉', addr: '釜山镇区西田路 27', note: '紧邻西面站4号口，全程专人代烤，晚餐高峰及周末人气极高。' },
+        'zh-TW': { area: '西面·田浦', travelTime: '步行約 3 分鐘', hours: '16:00–23:00', closed: '全年無休（以公告為準）', name: '雪夜覓 釜山西面', michelin: '', category: '韓式炭火烤肉', addr: '釜山鎮區西田路 27', note: '緊鄰西面站4號口，全程專人代烤，晚餐尖峰及週末人氣極高。' },
+        ja: { area: '西面・田浦', travelTime: '徒歩約3分', hours: '16:00〜23:00', closed: '無休（告知要確認）', name: 'ソリャミョク 釜山西面', michelin: '', category: '韓国牛炭火焼肉', addr: '釜山鎮区西田路27', note: '西面駅4番出口すぐ。スタッフによる焼き上げで夕食時や週末は行列必至。' }
       },
       19: {
-        en: { area: 'Bujeon·Seomyeon', travelTime: 'Walk ~6 min', hours: '12:00–23:00 (Break 15:00–17:00)', closed: 'Open daily (check notices)', name: 'Boksun Ribs Seomyeon Direct', michelin: '', category: 'Pork Ribs BBQ', addr: '1F, 5 Jungang-daero 691beonga-gil, Busanjin-gu', note: 'Remote waitlist fills rapidly right after opening; top spot for Korean pork ribs.' },
-        'zh-CN': { area: '釜田·西面', travelTime: '步行约 6 分钟', hours: '12:00–23:00（午休 15:00–17:00）', closed: '全年无休（以公告为准）', name: '福顺猪排 西面直营店', michelin: '', category: '烤猪排专门店', addr: '釜山镇区中央大路691番街路 5 1层', note: '开门后 CatchTable 远程排队迅速满号，西面代表性烤猪排店。' },
-        'zh-TW': { area: '釜田·西面', travelTime: '步行約 6 分鐘', hours: '12:00–23:00（午休 15:00–17:00）', closed: '全年無休（以公告為準）', name: '福順豬排 西面直營店', michelin: '', category: '烤豬排專門店', addr: '釜山鎮區中央大路691番街路 5 1樓', note: '開門後 CatchTable 遠端排隊迅速滿號，西面代表性烤豬排店。' },
-        ja: { area: '釜田・西面', travelTime: '徒歩約6分', hours: '12:00〜23:00（中休み 15:00〜17:00）', closed: '無休（告知要確認）', name: 'ポクスンカルビ 西面直営店', michelin: '', category: 'スペアリブ専門店', addr: '釜山鎮区中央大路691番街キル5 1階', note: '開店直後から遠隔順番待ちが埋まる西面を代表するスペアリブ人気店。' }
+        en: { area: 'Bujeon·Seomyeon', travelTime: 'Walk ~6 min', hours: '12:00–23:00 (Break 15:00–17:00)', closed: 'Open daily (check notices)', name: 'Boksun Ribs Seomyeon Direct', michelin: '', category: 'Pork Ribs BBQ', addr: '5 Jungang-daero 691beonga-gil, Busanjin-gu', note: 'Remote waitlist fills rapidly right after opening; top spot for Korean pork ribs.' },
+        'zh-CN': { area: '釜田·西面', travelTime: '步行约 6 分钟', hours: '12:00–23:00（午休 15:00–17:00）', closed: '全年无休（以公告为准）', name: '福顺猪排 西面直营店', michelin: '', category: '烤猪排专门店', addr: '釜山镇区中央大路691番街路 5', note: '开门后 CatchTable 远程排队迅速满号，西面代表性烤猪排店。' },
+        'zh-TW': { area: '釜田·西面', travelTime: '步行約 6 分鐘', hours: '12:00–23:00（午休 15:00–17:00）', closed: '全年無休（以公告為準）', name: '福順豬排 西面直營店', michelin: '', category: '烤豬排專門店', addr: '釜山鎮區中央大路691番街路 5', note: '開門後 CatchTable 遠端排隊迅速滿號，西面代表性烤豬排店。' },
+        ja: { area: '釜田・西面', travelTime: '徒歩約6分', hours: '12:00〜23:00（中休み 15:00〜17:00）', closed: '無休（告知要確認）', name: 'ポクスンカルビ 西面直営店', michelin: '', category: 'スペアリブ専門店', addr: '釜山鎮区中央大路691番街キル5', note: '開店直後から遠隔順番待ちが埋まる西面を代表するスペアリブ人気店。' }
       },
       20: {
         en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~8 min', hours: '16:30–23:30', closed: 'Open daily (check notices)', name: 'Durumi', michelin: '', category: 'Korean Grill · Fusion Hotpot', addr: '20 Dongcheon-ro 132beon-gil, Busanjin-gu', note: 'Famous in Jeonpo for 100+ team waitlists with trendy Korean grills and stews.' },
@@ -544,10 +570,10 @@
         ja: { area: '釜田・西面', travelTime: '徒歩約4分', hours: '17:00〜翌01:00', closed: '水曜定休', name: 'アンミン 釜山', michelin: '', category: 'アジアンダイニング＆グリル', addr: '釜山鎮区釜田洞112-3', note: '宿近くの路地にある落ち着いたダイニング。事前予約での訪問がおすすめ。' }
       },
       22: {
-        en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~7 min', hours: '11:00–21:30', closed: 'Open daily (holidays vary)', name: 'Leejaemo Pizza Seomyeon Jeonpo', michelin: '', category: 'Pizza', addr: '1–2F, 207 Jeonpo-daero, Busanjin-gu', note: 'Jeonpo-daero branch; compare remote waitlist numbers with the Jungang branch.' },
-        'zh-CN': { area: '西面·田浦', travelTime: '步行约 7 分钟', hours: '11:00–21:30', closed: '全年无休（节假日另行通知）', name: '李宰模披萨 西面田浦店', michelin: '', category: '披萨', addr: '釜山镇区田浦大路 207 1-2层', note: '位于田浦大路，可与西面中央店对比远程排队组数后选择较快的一家。' },
-        'zh-TW': { area: '西面·田浦', travelTime: '步行約 7 分鐘', hours: '11:00–21:30', closed: '全年無休（節假日另行通知）', name: '李宰模披薩 西面田浦店', michelin: '', category: '披薩', addr: '釜山鎮區田浦大路 207 1-2樓', note: '位於田浦大路，可與西面中央店對比遠端排隊組數後選擇較快的一家。' },
-        ja: { area: '西面・田浦', travelTime: '徒歩約7分', hours: '11:00〜21:30', closed: '無休（祝日要確認）', name: 'イジェモピザ 西面田浦店', michelin: '', category: 'ピザ', addr: '釜山鎮区田浦大路207 1〜2階', note: '田浦大路沿いの店舗。西面中央店と遠隔待ち組数を比較して選べます。' }
+        en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~7 min', hours: '11:00–21:30', closed: 'Open daily (holidays vary)', name: 'Leejaemo Pizza Seomyeon Jeonpo', michelin: '', category: 'Pizza', addr: '207 Jeonpo-daero, Busanjin-gu', note: 'Jeonpo-daero branch; compare remote waitlist numbers with the Jungang branch.' },
+        'zh-CN': { area: '西面·田浦', travelTime: '步行约 7 分钟', hours: '11:00–21:30', closed: '全年无休（节假日另行通知）', name: '李宰模披萨 西面田浦店', michelin: '', category: '披萨', addr: '釜山镇区田浦大路 207', note: '位于田浦大路，可与西面中央店对比远程排队组数后选择较快的一家。' },
+        'zh-TW': { area: '西面·田浦', travelTime: '步行約 7 分鐘', hours: '11:00–21:30', closed: '全年無休（節假日另行通知）', name: '李宰模披薩 西面田浦店', michelin: '', category: '披薩', addr: '釜山鎮區田浦大路 207', note: '位於田浦大路，可與西面中央店對比遠端排隊組數後選擇較快的一家。' },
+        ja: { area: '西面・田浦', travelTime: '徒歩約7分', hours: '11:00〜21:30', closed: '無休（祝日要確認）', name: 'イジェモピザ 西面田浦店', michelin: '', category: 'ピザ', addr: '釜山鎮区田浦大路207', note: '田浦大路沿いの店舗。西面中央店と遠隔待ち組数を比較して選べます。' }
       },
       23: {
         en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~6 min', hours: '11:00–21:00 (Break 15:30–17:00)', closed: 'Open daily (check notices)', name: 'Kandasoba Busan Seomyeon', michelin: '', category: 'Mazesoba · Noodles', addr: '105 Dongcheon-ro, Busanjin-gu', note: 'Popular mazesoba spot with queues at lunch and dinner; fast turnover for 1–2 guests.' },
@@ -568,16 +594,16 @@
         ja: { area: '西面・田浦', travelTime: '徒歩約7分', hours: '12:00〜22:00（中休み 15:00〜17:00）', closed: '火曜定休', name: 'パンナ', michelin: '', category: 'イタリアン・パスタ', addr: '釜山鎮区西田路38番街キル62', note: '田浦カフェ通り中心部の自家製ニョッキ＆パスタ人気店。予約・待ち必至。' }
       },
       26: {
-        en: { area: 'Central Seomyeon', travelTime: 'Walk ~9 min', hours: '18:00–03:00', closed: 'Open daily (check notices)', name: 'Gonginju', michelin: '', category: 'Korean Fusion Dining Pub', addr: '1F, 80-20 Jungang-daero 680beonga-gil, Busanjin-gu', note: 'Open until 2–3 AM; popular late-night waitlist spot for drinks and fusion dishes.' },
-        'zh-CN': { area: '西面中心', travelTime: '步行约 9 分钟', hours: '18:00–03:00', closed: '全年无休（以公告为准）', name: '公仁酒', michelin: '', category: '韩式融合料理酒馆', addr: '釜山镇区中央大路680番街路 80-20 1层', note: '营业至凌晨2~3点的深夜排队餐酒馆，适合晚餐续摊或宵夜小酌。' },
-        'zh-TW': { area: '西面中心', travelTime: '步行約 9 分鐘', hours: '18:00–03:00', closed: '全年無休（以公告為準）', name: '公仁酒', michelin: '', category: '韓式融合料理酒館', addr: '釜山鎮區中央大路680番街路 80-20 1樓', note: '營業至凌晨2~3點的深夜排隊餐酒館，適合晚餐續攤或宵夜小酌。' },
-        ja: { area: '西面中心', travelTime: '徒歩約9分', hours: '18:00〜翌03:00', closed: '無休（告知要確認）', name: 'コンインジュ', michelin: '', category: '韓国フュージョン居酒屋', addr: '釜山鎮区中央大路680番街キル80-20 1階', note: '深夜2〜3時まで営業の行列居酒屋。夕食後の2軒目や夜食コースに人気。' }
+        en: { area: 'Central Seomyeon', travelTime: 'Walk ~9 min', hours: '18:00–03:00', closed: 'Open daily (check notices)', name: 'Gonginju', michelin: '', category: 'Korean Fusion Dining Pub', addr: '80-20 Jungang-daero 680beonga-gil, Busanjin-gu', note: 'Open until 2–3 AM; popular late-night waitlist spot for drinks and fusion dishes.' },
+        'zh-CN': { area: '西面中心', travelTime: '步行约 9 分钟', hours: '18:00–03:00', closed: '全年无休（以公告为准）', name: '公仁酒', michelin: '', category: '韩式融合料理酒馆', addr: '釜山镇区中央大路680番街路 80-20', note: '营业至凌晨2~3点的深夜排队餐酒馆，适合晚餐续摊或宵夜小酌。' },
+        'zh-TW': { area: '西面中心', travelTime: '步行約 9 分鐘', hours: '18:00–03:00', closed: '全年無休（以公告為準）', name: '公仁酒', michelin: '', category: '韓式融合料理酒館', addr: '釜山鎮區中央大路680番街路 80-20', note: '營業至凌晨2~3點的深夜排隊餐酒館，適合晚餐續攤或宵夜小酌。' },
+        ja: { area: '西面中心', travelTime: '徒歩約9分', hours: '18:00〜翌03:00', closed: '無休（告知要確認）', name: 'コンインジュ', michelin: '', category: '韓国フュージョン居酒屋', addr: '釜山鎮区中央大路680番街キル80-20', note: '深夜2〜3時まで営業の行列居酒屋。夕食後の2軒目や夜食コースに人気。' }
       },
       27: {
-        en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~7 min', hours: '09:00–22:00 (No break)', closed: 'Open daily (check notices)', name: 'ANMOK Seomyeon', michelin: '', category: 'Pork Rice Soup', addr: '1F, 10 Seomyeon-ro, Busanjin-gu', note: 'Clean pork rice soup with no break time; supports CatchTable remote queuing.' },
-        'zh-CN': { area: '西面·田浦', travelTime: '步行约 7 分钟', hours: '09:00–22:00（无午休）', closed: '全年无休（以公告为准）', name: '安木 西面店', michelin: '', category: '猪肉汤饭专门店', addr: '釜山镇区西面路 10 1层', note: '无午休的清爽系猪肉汤饭名店，支持 CatchTable 远程排队。' },
-        'zh-TW': { area: '西面·田浦', travelTime: '步行約 7 分鐘', hours: '09:00–22:00（無午休）', closed: '全年無休（以公告為準）', name: '安木 西面店', michelin: '', category: '豬肉湯飯專門店', addr: '釜山鎮區西面路 10 1樓', note: '無午休的清爽系豬肉湯飯名店，支援 CatchTable 遠端排隊。' },
-        ja: { area: '西面・田浦', travelTime: '徒歩約7分', hours: '09:00〜22:00（中休みなし）', closed: '無休（告知要確認）', name: 'アンモク 西面店', michelin: '', category: 'デジクッパ専門店', addr: '釜山鎮区西面路10 1階', note: '中休みなしで楽しめる上品なデジクッパ店。CatchTable遠隔順番待ち対応。' }
+        en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~7 min', hours: '09:00–22:00 (No break)', closed: 'Open daily (check notices)', name: 'ANMOK Seomyeon', michelin: '', category: 'Pork Rice Soup', addr: '10 Seomyeon-ro, Busanjin-gu', note: 'Clean pork rice soup with no break time; supports CatchTable remote queuing.' },
+        'zh-CN': { area: '西面·田浦', travelTime: '步行约 7 分钟', hours: '09:00–22:00（无午休）', closed: '全年无休（以公告为准）', name: '安木 西面店', michelin: '', category: '猪肉汤饭专门店', addr: '釜山镇区西面路 10', note: '无午休的清爽系猪肉汤饭名店，支持 CatchTable 远程排队。' },
+        'zh-TW': { area: '西面·田浦', travelTime: '步行約 7 分鐘', hours: '09:00–22:00（無午休）', closed: '全年無休（以公告為準）', name: '安木 西面店', michelin: '', category: '豬肉湯飯專門店', addr: '釜山鎮區西面路 10', note: '無午休的清爽系豬肉湯飯名店，支援 CatchTable 遠端排隊。' },
+        ja: { area: '西面・田浦', travelTime: '徒歩約7分', hours: '09:00〜22:00（中休みなし）', closed: '無休（告知要確認）', name: 'アンモク 西面店', michelin: '', category: 'デジクッパ専門店', addr: '釜山鎮区西面路10', note: '中休みなしで楽しめる上品なデジクッパ店。CatchTable遠隔順番待ち対応。' }
       },
       6: {
         en: { area: 'Haeundae Dalmaji', travelTime: 'Subway+Bus ~45 min (Taxi ~30 min)', hours: '12:00–22:00 (Break 15:00–17:30)', closed: 'Closed Wednesdays', name: 'Fiotto', michelin: '2026 Michelin 1-Star · Green Star', category: 'Italian', addr: 'Dalmaji-gil, Haeundae-gu', note: '2026 Busan 1-Star & sole Green Star; advance booking essential.' },
@@ -586,10 +612,10 @@
         ja: { area: '海雲台タルマジ', travelTime: '地下鉄+バス約45分（タクシー約30分）', hours: '12:00〜22:00（中休み 15:00〜17:30）', closed: '水曜定休', name: 'フィオット (Fiotto)', michelin: '2026 ミシュラン1つ星・グリーンスター', category: 'イタリアン', addr: '海雲台区タルマジキル', note: '2026釜山1つ星＆唯一のグリーンスター店。事前予約必須。' }
       },
       7: {
-        en: { area: 'Suyeong·Gwangalli', travelTime: 'Subway Line 2 + Walk ~25 min', hours: '12:00–22:00 (Break 15:00–18:00)', closed: 'Closed Mon & Tue', name: 'Le DORER', michelin: '2026 Michelin 1-Star', category: 'Contemporary', addr: 'Gwangalli area, Suyeong-gu', note: 'Newly promoted 2026 1-Star restaurant; check CatchTable reservations.' },
-        'zh-CN': { area: '水营·广安里', travelTime: '地铁2号线+步行约 25 分钟', hours: '12:00–22:00（午休 15:00–18:00）', closed: '周一、周二公休', name: 'Le DORER', michelin: '2026 米其林一星', category: '当代料理', addr: '水营区广安里一带', note: '2026 新晋米其林一星餐厅，建议通过 CatchTable 预约。' },
-        'zh-TW': { area: '水營·廣安里', travelTime: '地鐵2號線+步行約 25 分鐘', hours: '12:00–22:00（午休 15:00–18:00）', closed: '週一、週二公休', name: 'Le DORER', michelin: '2026 米其林一星', category: '當代料理', addr: '水營區廣安里一帶', note: '2026 新晉米其林一星餐廳，建議透過 CatchTable 預約。' },
-        ja: { area: '水営・広安里', travelTime: '地下鉄2号線+徒歩約25分', hours: '12:00〜22:00（中休み 15:00〜18:00）', closed: '月・火曜定休', name: 'ルドレ (Le DORER)', michelin: '2026 ミシュラン1つ星', category: 'コンテンポラリー', addr: '水営区広安里エリア', note: '2026新規1つ星昇格レストラン。CatchTable予約要確認。' }
+        en: { area: 'Suyeong·Gwangalli', travelTime: 'Subway Line 2 + Walk ~25 min', hours: '12:00–22:00 (Break 15:00–18:00)', closed: 'Closed Mon & Tue', name: 'Le DORER', michelin: '2026 Michelin 1-Star', category: 'Contemporary', addr: 'Gwangalli, Suyeong-gu', note: 'Newly promoted 2026 1-Star restaurant; check CatchTable reservations.' },
+        'zh-CN': { area: '水营·广安里', travelTime: '地铁2号线+步行约 25 分钟', hours: '12:00–22:00（午休 15:00–18:00）', closed: '周一、周二公休', name: 'Le DORER', michelin: '2026 米其林一星', category: '当代料理', addr: '水营区广安里', note: '2026 新晋米其林一星餐厅，建议通过 CatchTable 预约。' },
+        'zh-TW': { area: '水營·廣安里', travelTime: '地鐵2號線+步行約 25 分鐘', hours: '12:00–22:00（午休 15:00–18:00）', closed: '週一、週二公休', name: 'Le DORER', michelin: '2026 米其林一星', category: '當代料理', addr: '水營區廣安里', note: '2026 新晉米其林一星餐廳，建議透過 CatchTable 預約。' },
+        ja: { area: '水営・広安里', travelTime: '地下鉄2号線+徒歩約25分', hours: '12:00〜22:00（中休み 15:00〜18:00）', closed: '月・火曜定休', name: 'ルドレ (Le DORER)', michelin: '2026 ミシュラン1つ星', category: 'コンテンポラリー', addr: '水営区広安里', note: '2026新規1つ星昇格レストラン。CatchTable予約要確認。' }
       },
       8: {
         en: { area: 'Haeundae Jung-dong', travelTime: 'Subway Line 2 + Walk ~40 min', hours: '17:30–22:30 (Reservation only)', closed: 'Closed Sun & Mon', name: 'Mori', michelin: '2026 Michelin 1-Star', category: 'Japanese Tasting', addr: 'Jung-dong, Haeundae-gu', note: 'Retained 2026 Michelin 1-Star; reservation-only tasting course.' },
@@ -659,6 +685,7 @@
     let onlyReview100 = true;
     let sortByReviews = false;
     let saved = JSON.parse(localStorage.getItem('laon_2026_saved') || '[]');
+    let toastTimer = null;
 
     function detectInitialLang() {
       const savedLang = localStorage.getItem(LANG_KEY);
@@ -683,6 +710,86 @@
       if (lang === 'ko') return s;
       const tr = SPOT_TR[s.id]?.[lang];
       return tr ? { ...s, ...tr } : s;
+    }
+
+    function getNaverQuery(raw) {
+      return (raw?.naverQuery || raw?.name || '').trim();
+    }
+
+    function getNaverWebUrl(raw) {
+      return `https://map.naver.com/p/search/${encodeURIComponent(getNaverQuery(raw))}`;
+    }
+
+    function getNaverAppUrl(raw) {
+      return `nmap://search?query=${encodeURIComponent(getNaverQuery(raw))}&appname=${encodeURIComponent(NAVER_APP_NAME)}`;
+    }
+
+    function isMobileDevice() {
+      return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+      }
+      return Promise.resolve(fallbackCopyText(text));
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function openNaverMap(id, event) {
+      const raw = SPOTS.find(x => x.id === id);
+      if (!raw) return;
+      const webUrl = getNaverWebUrl(raw);
+      const appUrl = getNaverAppUrl(raw);
+
+      if (!isMobileDevice()) {
+        if (event) event.preventDefault();
+        window.open(webUrl, '_blank', 'noopener');
+        return;
+      }
+
+      if (event) event.preventDefault();
+      let didHide = false;
+      const onVisibilityChange = () => {
+        if (document.hidden) didHide = true;
+      };
+      document.addEventListener('visibilitychange', onVisibilityChange, { once: true });
+
+      const fallbackTimer = setTimeout(() => {
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+        if (!didHide) {
+          showToast(t().toastNaverFallback);
+          window.location.href = webUrl;
+        }
+      }, 1150);
+
+      window.addEventListener('pagehide', () => {
+        didHide = true;
+        clearTimeout(fallbackTimer);
+      }, { once: true });
+
+      window.location.href = appUrl;
+    }
+
+    function copyNaverQuery(id) {
+      const raw = SPOTS.find(x => x.id === id);
+      if (!raw) return;
+      const q = getNaverQuery(raw);
+      copyText(q);
+      showToast(t().toastQueryCopied(q));
     }
 
     function applyStaticUI() {
@@ -744,7 +851,8 @@
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 1800);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
     }
     function copyCourse() {
       const d = t();
@@ -755,15 +863,18 @@
         const s = getSpotView(raw);
         return `${i + 1}. ${s.name} (${s.area} · ${s.travelTime} · ${d.hoursLabel}: ${s.hours} · ${d.closedLabel}: ${s.closed} · ${d.shareReview(s.googleReviews)}) - ${s.addr}`;
       }).filter(Boolean).join('\n');
-      navigator.clipboard?.writeText(`${d.shareTitle}\n${list}`);
+      copyText(`${d.shareTitle}\n${list}`);
       showToast(d.toastCopied);
     }
     function cardHtml(raw) {
       const d = t();
       const s = getSpotView(raw);
       const isSaved = saved.includes(raw.id);
-      const q = encodeURIComponent(`${raw.name} ${raw.addr}`);
+      const catchQ = encodeURIComponent(raw.catchQuery || raw.name);
+      const naverWebUrl = getNaverWebUrl(raw);
+      const googleQ = encodeURIComponent(`${raw.name} ${raw.addr}`);
       const isOver100 = raw.googleReviews >= 100;
+      const queryTitle = getNaverQuery(raw);
       return `
         <article class="card ${isSaved ? 'saved' : ''}">
           <div class="row">
@@ -784,9 +895,10 @@
           </div>
           <div class="desc">${s.note}</div>
           <div class="actions">
-            <a class="btn" target="_blank" rel="noopener" href="https://app.catchtable.co.kr/ct/search/total?keyword=${encodeURIComponent(raw.name)}">${d.btnCatch}</a>
-            <a class="btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">${d.btnNaver}</a>
-            <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">${d.btnGoogle}</a>
+            <a class="btn" target="_blank" rel="noopener" href="https://app.catchtable.co.kr/ct/search/total?keyword=${catchQ}">${d.btnCatch}</a>
+            <a class="btn" target="_blank" rel="noopener" href="${naverWebUrl}" onclick="openNaverMap(${raw.id}, event)">${d.btnNaver}</a>
+            <button type="button" class="btn btn-copy-q" title="${queryTitle}" onclick="copyNaverQuery(${raw.id})">${d.btnCopyQuery}</button>
+            <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${googleQ}">${d.btnGoogle}</a>
           </div>
         </article>`;
     }
@@ -799,7 +911,7 @@
         if (onlyReview100 && raw.googleReviews < 100) return false;
         if (q) {
           const v = getSpotView(raw);
-          const hay = `${raw.name} ${v.name} ${raw.area} ${v.area} ${raw.travelTime} ${v.travelTime} ${raw.hours} ${v.hours} ${raw.closed} ${v.closed} ${raw.category} ${v.category} ${raw.addr} ${v.addr} ${raw.michelin} ${v.michelin}`.toLowerCase();
+          const hay = `${raw.name} ${raw.naverQuery || ''} ${v.name} ${v.area} ${v.travelTime} ${v.hours} ${v.closed} ${v.category} ${v.addr} ${v.michelin}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
