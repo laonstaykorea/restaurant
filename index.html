@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>라온스테이 서면 | 웨이팅 & 예약 맛집 14선 가이드</title>
-  <meta name="description" content="서면역 4번 출구 라온스테이 투숙객을 위한 서면·전포 인기 웨이팅 및 사전 예약 맛집 14곳 도보 가이드" />
+  <title>라온스테이 서면 | 웨이팅 &amp; 예약 맛집 15선 가이드</title>
+  <meta name="description" content="서면역 4번 출구 라온스테이 투숙객을 위한 서면·전포 인기 웨이팅 및 사전 예약 맛집 15곳 도보 가이드" />
   <!-- Google Fonts: Korean, English, Simplified/Traditional Chinese, Japanese -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Noto+Sans+KR:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -94,7 +94,6 @@
       color: inherit;
     }
 
-    /* Sticky Top Header */
     .app-header {
       position: sticky;
       top: 0;
@@ -176,7 +175,6 @@
       font-weight: 800;
     }
 
-    /* Search Input */
     .search-wrap {
       position: relative;
       margin-top: 12px;
@@ -232,7 +230,6 @@
       display: flex;
     }
 
-    /* Category Tabs & Quick Filter Pills */
     .scroll-row {
       display: flex;
       align-items: center;
@@ -321,14 +318,12 @@
       display: inline-block;
     }
 
-    /* Main Layout Container */
     .main-container {
       max-width: 760px;
       margin: 0 auto;
       padding: 18px 16px 24px;
     }
 
-    /* Interactive SVG Walking Map Card */
     .map-section {
       background: var(--bg-card);
       border: 1px solid var(--border-light);
@@ -418,7 +413,6 @@
       fill: #FFF8F5;
     }
 
-    /* 4 Zone Quick Cards Below SVG */
     .zone-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -467,7 +461,6 @@
       margin-top: 2px;
     }
 
-    /* Status Header */
     .status-bar {
       display: flex;
       align-items: center;
@@ -492,7 +485,6 @@
       font-weight: 600;
     }
 
-    /* Category Section & Restaurant Cards */
     .category-group {
       margin-bottom: 28px;
     }
@@ -637,7 +629,6 @@
       margin-bottom: 3px;
     }
 
-    /* Waiting Tip Tags */
     .tip-tags {
       display: flex;
       flex-wrap: wrap;
@@ -664,7 +655,6 @@
       color: var(--accent-sage);
     }
 
-    /* Editorial Recommendation Box */
     .reason-box {
       margin-top: 12px;
       padding: 12px 14px;
@@ -689,7 +679,6 @@
       line-height: 1.6;
     }
 
-    /* Address & Hours Details */
     .info-list {
       margin-top: 12px;
       display: flex;
@@ -752,7 +741,6 @@
       margin-left: 4px;
     }
 
-    /* Action Buttons Row */
     .action-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -797,7 +785,6 @@
       border: 1px solid #CBD5E1;
     }
 
-    /* Empty State */
     .empty-box {
       display: none;
       text-align: center;
@@ -835,7 +822,6 @@
       cursor: pointer;
     }
 
-    /* Hostel Footer */
     .hostel-footer {
       margin-top: 32px;
       background: var(--text-navy);
@@ -908,7 +894,6 @@
       gap: 6px;
     }
 
-    /* Floating Bottom Course Bar */
     .floating-bar {
       position: fixed;
       bottom: 14px;
@@ -982,7 +967,6 @@
       cursor: pointer;
     }
 
-    /* Saved Itinerary Drawer / Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1178,7 +1162,6 @@
       cursor: pointer;
     }
 
-    /* Toast Notification */
     .toast {
       position: fixed;
       top: 76px;
@@ -1206,10 +1189,8 @@
 </head>
 <body>
 
-  <!-- Sticky Header -->
   <header class="app-header">
     <div class="header-inner">
-      <!-- Dedicated Top 5-Language Switcher Bar -->
       <div class="lang-bar" role="group" aria-label="언어 선택 / Language / 选择语言 / 選擇語言 / 言語選択">
         <button type="button" class="lang-btn active" data-lang="ko" onclick="setLanguage('ko')">🇰🇷 한국어</button>
         <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇺🇸 EN</button>
@@ -1221,7 +1202,7 @@
       <div class="header-top">
         <div>
           <div class="brand-badge" data-i18n="brandBadge">📍 LAONSTAY SEOMYEON · EXIT 4</div>
-          <h1 class="app-title" data-i18n="appTitle">라온스테이 웨이팅 &amp; 예약 맛집 14선</h1>
+          <h1 class="app-title" data-i18n="appTitle">라온스테이 웨이팅 &amp; 예약 맛집 15선</h1>
           <p class="app-subtitle" data-i18n="appSubtitle">서면역 4번 출구 출발 · 캐치테이블 원격줄서기 &amp; 로컬 핫플 가이드</p>
         </div>
         <button class="header-saved-btn" onclick="openModal()" aria-label="내 웨이팅 코스 열기">
@@ -1230,7 +1211,6 @@
         </button>
       </div>
 
-      <!-- Search Input -->
       <div class="search-wrap">
         <span class="search-icon">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1242,21 +1222,19 @@
           type="text"
           id="searchInput"
           class="search-input"
-          placeholder="가게명, 메뉴(쪽갈비, 피자, 마제소바, 우육면, 파스타) 검색..."
+          placeholder="가게명, 메뉴(쪽갈비, 피자, 마제소바, 우육면, 돼지국밥, 파스타) 검색..."
           oninput="handleSearch(this.value)"
         />
         <button id="searchClearBtn" class="search-clear" onclick="clearSearch()" aria-label="검색 지우기">✕</button>
       </div>
 
-      <!-- Category Tabs -->
       <div class="scroll-row" role="tablist" aria-label="맛집 카테고리 필터">
-        <button class="cat-tab active" data-cat="all" onclick="setCategory('all')" data-i18n="catAll">전체 (14)</button>
+        <button class="cat-tab active" data-cat="all" onclick="setCategory('all')" data-i18n="catAll">전체 (15)</button>
         <button class="cat-tab" data-cat="meat" onclick="setCategory('meat')" data-i18n="catMeat">육류·구이 &amp; 다이닝 (5)</button>
-        <button class="cat-tab" data-cat="signature" onclick="setCategory('signature')" data-i18n="catSignature">시그니처 식사 (5)</button>
+        <button class="cat-tab" data-cat="signature" onclick="setCategory('signature')" data-i18n="catSignature">시그니처 식사 (6)</button>
         <button class="cat-tab" data-cat="pasta" onclick="setCategory('pasta')" data-i18n="catPasta">파스타 &amp; 심야 다이닝 (4)</button>
       </div>
 
-      <!-- Guest Quick Filter Pills -->
       <div class="scroll-row quick-filter-row">
         <span class="quick-label" data-i18n="quickLabel">맞춤 필터:</span>
         <button class="quick-pill" data-filter="under5" onclick="toggleQuick('under5')" data-i18n="filterUnder5">⚡ 도보 5분 이내 초근접</button>
@@ -1269,10 +1247,8 @@
     </div>
   </header>
 
-  <!-- Main Content -->
   <main class="main-container">
 
-    <!-- Interactive Walking Zone Map -->
     <section class="map-section" aria-label="라온스테이 도보 구역 지도">
       <div class="map-header">
         <div class="map-title">
@@ -1343,9 +1319,9 @@
             <rect class="zone-box" x="0" y="0" width="194" height="82" rx="14" fill="#FFFFFF" stroke="#E6DFD5" stroke-width="1.5" />
             <rect x="10" y="10" width="66" height="19" rx="9.5" fill="#EEF2FF" />
             <text x="43" y="23" text-anchor="middle" font-size="9" font-weight="800" fill="#4338CA" data-svg="z3Badge">도보 6~9분</text>
-            <text x="182" y="23" text-anchor="end" font-size="10" font-weight="800" fill="#64748B" data-svg="z3Count">5곳</text>
+            <text x="182" y="23" text-anchor="end" font-size="10" font-weight="800" fill="#64748B" data-svg="z3Count">6곳</text>
             <text x="12" y="46" font-size="12" font-weight="800" fill="#1E2D3D" data-svg="z3Title">전포 카페거리 권역</text>
-            <text x="12" y="64" font-size="9.5" fill="#64748B" data-svg="z3Subs">두루미 · 칸다소바 · 바오하우스 외 2</text>
+            <text x="12" y="64" font-size="9.5" fill="#64748B" data-svg="z3Subs">안목 · 두루미 · 칸다소바 · 바오하우스 외 3</text>
           </g>
 
           <g id="svgZone-nightlife" class="svg-zone-group" onclick="selectZone('nightlife')" transform="translate(265, 246)" filter="url(#softShadow)">
@@ -1358,7 +1334,6 @@
           </g>
         </svg>
 
-        <!-- 4 Zone Filter Buttons -->
         <div class="zone-grid">
           <button class="zone-btn" id="zoneBtn-nearExit" onclick="selectZone('nearExit')">
             <span class="zone-btn-title" data-i18n="zoneBtnNearTitle">서면역 4번 출구 초근접</span>
@@ -1370,7 +1345,7 @@
           </button>
           <button class="zone-btn" id="zoneBtn-jeonpo" onclick="selectZone('jeonpo')">
             <span class="zone-btn-title" data-i18n="zoneBtnJeonpoTitle">전포 카페거리</span>
-            <span class="zone-btn-sub" data-i18n="zoneBtnJeonpoSub">도보 6~9분 · 5곳</span>
+            <span class="zone-btn-sub" data-i18n="zoneBtnJeonpoSub">도보 6~9분 · 6곳</span>
           </button>
           <button class="zone-btn" id="zoneBtn-nightlife" onclick="selectZone('nightlife')">
             <span class="zone-btn-title" data-i18n="zoneBtnNightTitle">서면 중심·심야거리</span>
@@ -1380,23 +1355,19 @@
       </div>
     </section>
 
-    <!-- Status Bar -->
     <div class="status-bar" id="listTopAnchor">
-      <div class="status-count"><span data-i18n="statusPrefix">추천 웨이팅 맛집</span> <span id="visibleCount">14</span><span data-i18n="statusSuffix">곳</span></div>
+      <div class="status-count"><span data-i18n="statusPrefix">추천 웨이팅 맛집</span> <span id="visibleCount">15</span><span data-i18n="statusSuffix">곳</span></div>
       <div class="status-tip" id="activeZoneLabel">전체 권역 보기</div>
     </div>
 
-    <!-- Restaurant Cards Container -->
     <div id="cardsContainer"></div>
 
-    <!-- Empty State -->
     <div id="emptyState" class="empty-box">
       <div class="empty-title" data-i18n="emptyTitle">선택하신 조건에 맞는 맛집이 없습니다</div>
-      <p class="empty-desc" data-i18n="emptyDesc">필터 조건이나 검색어를 초기화하고 14곳의 전체 웨이팅 맛집을 확인해 보세요.</p>
+      <p class="empty-desc" data-i18n="emptyDesc">필터 조건이나 검색어를 초기화하고 15곳의 전체 웨이팅 맛집을 확인해 보세요.</p>
       <button class="empty-reset-btn" onclick="resetAll()" data-i18n="emptyReset">전체 맛집 다시 보기</button>
     </div>
 
-    <!-- LAONSTAY Hostel Info Footer -->
     <footer class="hostel-footer">
       <div class="footer-top">
         <div>
@@ -1422,7 +1393,6 @@
     </footer>
   </main>
 
-  <!-- Floating Saved Itinerary Bar -->
   <div class="floating-bar">
     <div class="floating-left">
       <div class="floating-icon">🗓️</div>
@@ -1434,7 +1404,6 @@
     <button class="floating-open-btn" onclick="openModal()" data-i18n="floatingOpen">코스 보기</button>
   </div>
 
-  <!-- Saved Itinerary Drawer / Modal -->
   <div id="itineraryModal" class="modal-backdrop" onclick="if(event.target === this) closeModal()">
     <div class="modal-panel">
       <div class="modal-header">
@@ -1452,7 +1421,6 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div id="toast" class="toast">복사되었습니다!</div>
 
   <script>
@@ -1795,21 +1763,45 @@
         lateNight: false,
         lunchOpen: true,
         sundayOpen: false
+      },
+      {
+        id: 15,
+        catKey: 'signature',
+        catTitle: '2. 줄 서서 먹는 서면·전포 시그니처 식사',
+        zoneKey: 'jeonpo',
+        zoneName: '전포 카페거리',
+        walkMin: 7,
+        walkText: '도보 7분',
+        name: '안목 서면점',
+        type: '한식당 · 돼지국밥 전문',
+        rating: '4.5',
+        price: '₩10,000-₩20,000',
+        address: '부산광역시 부산진구 서면로 10 1층 (전포·서면 권역)',
+        copyAddress: '부산광역시 부산진구 서면로 10',
+        hours: '매일 10:00 – 22:00 (라스트오더 21:00)',
+        closedDay: '',
+        reason: '브레이크타임 없이 아침·점심·저녁 시간대 모두 활용하기 좋고, 부산 대표 국밥 메뉴를 깔끔하게 즐길 수 있어 체크아웃 식사나 가족·해외 투숙객에게 안내하기 좋은 맛집입니다.',
+        badges: ['캐치테이블 원격줄서기', '브레이크타임없음', '돼지국밥'],
+        under5: false,
+        noBreak: true,
+        lateNight: false,
+        lunchOpen: true,
+        sundayOpen: true
       }
     ];
 
     const I18N = {
       ko: {
         htmlLang: 'ko',
-        pageTitle: '라온스테이 서면 | 웨이팅 & 예약 맛집 14선 가이드',
+        pageTitle: '라온스테이 서면 | 웨이팅 & 예약 맛집 15선 가이드',
         brandBadge: '📍 LAONSTAY SEOMYEON · EXIT 4',
-        appTitle: '라온스테이 웨이팅 & 예약 맛집 14선',
+        appTitle: '라온스테이 웨이팅 & 예약 맛집 15선',
         appSubtitle: '서면역 4번 출구 출발 · 캐치테이블 원격줄서기 & 로컬 핫플 가이드',
         savedBtn: '내 코스',
-        searchPlaceholder: '가게명, 메뉴(쪽갈비, 피자, 마제소바, 우육면, 파스타) 검색...',
-        catAll: '전체 (14)',
+        searchPlaceholder: '가게명, 메뉴(쪽갈비, 피자, 마제소바, 우육면, 돼지국밥, 파스타) 검색...',
+        catAll: '전체 (15)',
         catMeat: '육류·구이 & 다이닝 (5)',
-        catSignature: '시그니처 식사 (5)',
+        catSignature: '시그니처 식사 (6)',
         catPasta: '파스타 & 심야 다이닝 (4)',
         quickLabel: '맞춤 필터:',
         filterUnder5: '⚡ 도보 5분 이내 초근접',
@@ -1825,13 +1817,13 @@
         zoneBtnBujeonTitle: '부전동·서면1번가',
         zoneBtnBujeonSub: '도보 5~7분 · 3곳',
         zoneBtnJeonpoTitle: '전포 카페거리',
-        zoneBtnJeonpoSub: '도보 6~9분 · 5곳',
+        zoneBtnJeonpoSub: '도보 6~9분 · 6곳',
         zoneBtnNightTitle: '서면 중심·심야거리',
         zoneBtnNightSub: '도보 7~10분 · 2곳',
         statusPrefix: '추천 웨이팅 맛집',
         statusSuffix: '곳',
         emptyTitle: '선택하신 조건에 맞는 맛집이 없습니다',
-        emptyDesc: '필터 조건이나 검색어를 초기화하고 14곳의 전체 웨이팅 맛집을 확인해 보세요.',
+        emptyDesc: '필터 조건이나 검색어를 초기화하고 15곳의 전체 웨이팅 맛집을 확인해 보세요.',
         emptyReset: '전체 맛집 다시 보기',
         footerName: '라온스테이 서면 (LAONSTAY Seomyeon)',
         footerAddr: '부산 부산진구 중앙대로 722-2 인근 · 서면역 4번 출구 도보 1분',
@@ -1895,9 +1887,9 @@
           z2Title: '부전동·서면1번가',
           z2Subs: '복순쪽갈비 · 고짚 · 이재모(중앙)',
           z3Badge: '도보 6~9분',
-          z3Count: '5곳',
+          z3Count: '6곳',
           z3Title: '전포 카페거리 권역',
-          z3Subs: '두루미 · 칸다소바 · 바오하우스 외 2',
+          z3Subs: '안목 · 두루미 · 칸다소바 · 바오하우스 외 3',
           z4Badge: '도보 7~10분',
           z4Count: '2곳',
           z4Title: '서면 중심·심야거리',
@@ -1906,15 +1898,15 @@
       },
       en: {
         htmlLang: 'en',
-        pageTitle: 'LAONSTAY Seomyeon | 14 CatchTable Waiting & Reservation Spots',
+        pageTitle: 'LAONSTAY Seomyeon | 15 CatchTable Waiting & Reservation Spots',
         brandBadge: '📍 LAONSTAY SEOMYEON · EXIT 4',
-        appTitle: '14 Waiting & Reservation Spots',
+        appTitle: '15 Waiting & Reservation Spots',
         appSubtitle: 'From Seomyeon Station Exit 4 · CatchTable Queue & Local Guide',
         savedBtn: 'My Course',
-        searchPlaceholder: 'Search name, menu (ribs, pizza, mazesoba, beef noodles, pasta)...',
-        catAll: 'All (14)',
+        searchPlaceholder: 'Search name, menu (ribs, pizza, mazesoba, pork soup, pasta)...',
+        catAll: 'All (15)',
         catMeat: 'Meat & Dining (5)',
-        catSignature: 'Signature Eats (5)',
+        catSignature: 'Signature Eats (6)',
         catPasta: 'Pasta & Late Night (4)',
         quickLabel: 'Filters:',
         filterUnder5: '⚡ ≤5 min walk',
@@ -1930,14 +1922,14 @@
         zoneBtnBujeonTitle: 'Bujeon & 1st St.',
         zoneBtnBujeonSub: '5–7 min · 3 spots',
         zoneBtnJeonpoTitle: 'Jeonpo Cafe St.',
-        zoneBtnJeonpoSub: '6–9 min · 5 spots',
+        zoneBtnJeonpoSub: '6–9 min · 6 spots',
         zoneBtnNightTitle: 'Central & Late Night',
         zoneBtnNightSub: '7–10 min · 2 spots',
         statusPrefix: 'Recommended Waiting Spots',
         statusSuffix: '',
         emptyTitle: 'No restaurants match your filters',
-        emptyDesc: 'Reset your filters or search keyword to view all 14 waiting spots.',
-        emptyReset: 'Show All 14 Spots',
+        emptyDesc: 'Reset your filters or search keyword to view all 15 waiting spots.',
+        emptyReset: 'Show All 15 Spots',
         footerName: 'LAONSTAY Seomyeon',
         footerAddr: 'Near 722-2 Jungang-daero, Busanjin-gu · 1 min from Exit 4',
         footerNote: '※ Waitlists and break times may change; check CatchTable or maps before visiting.',
@@ -2000,9 +1992,9 @@
           z2Title: 'Bujeon & 1st St.',
           z2Subs: 'Boksun Ribs · Gojip · Leejaemo (Main)',
           z3Badge: '6–9 min walk',
-          z3Count: '5 spots',
+          z3Count: '6 spots',
           z3Title: 'Jeonpo Cafe Zone',
-          z3Subs: 'Durumi · Kandasoba · Bao House +2',
+          z3Subs: 'ANMOK · Durumi · Kandasoba · Bao House +3',
           z4Badge: '7–10 min walk',
           z4Count: '2 spots',
           z4Title: 'Central & Late Night',
@@ -2011,15 +2003,15 @@
       },
       'zh-CN': {
         htmlLang: 'zh-CN',
-        pageTitle: '来安居西面 | 14家 CatchTable 排队与预约美食指南',
+        pageTitle: '来安居西面 | 15家 CatchTable 排队与预约美食指南',
         brandBadge: '📍 LAONSTAY SEOMYEON · EXIT 4',
-        appTitle: '来安居排队与预约美食 14 选',
+        appTitle: '来安居排队与预约美食 15 选',
         appSubtitle: '西面站 4 号口出发 · CatchTable 远程排队与本地热门指南',
         savedBtn: '我的路线',
-        searchPlaceholder: '搜索店名、菜品（猪排、披萨、拌面、牛肉面、意面）...',
-        catAll: '全部 (14)',
+        searchPlaceholder: '搜索店名、菜品（猪排、披萨、拌面、猪肉汤饭、意面）...',
+        catAll: '全部 (15)',
         catMeat: '烤肉与正餐 (5)',
-        catSignature: '人气招牌餐 (5)',
+        catSignature: '人气招牌餐 (6)',
         catPasta: '意面与深夜食堂 (4)',
         quickLabel: '快捷筛选:',
         filterUnder5: '⚡ 步行5分钟内',
@@ -2035,14 +2027,14 @@
         zoneBtnBujeonTitle: '釜田·西面一番街',
         zoneBtnBujeonSub: '步行5~7分钟 · 3家',
         zoneBtnJeonpoTitle: '田浦咖啡街',
-        zoneBtnJeonpoSub: '步行6~9分钟 · 5家',
+        zoneBtnJeonpoSub: '步行6~9分钟 · 6家',
         zoneBtnNightTitle: '中心与深夜商圈',
         zoneBtnNightSub: '步行7~10分钟 · 2家',
         statusPrefix: '推荐排队美食',
         statusSuffix: '家',
         emptyTitle: '没有符合条件的餐厅',
-        emptyDesc: '请重置筛选条件或搜索词，查看全部 14 家热门餐厅。',
-        emptyReset: '查看全部 14 家',
+        emptyDesc: '请重置筛选条件或搜索词，查看全部 15 家热门餐厅。',
+        emptyReset: '查看全部 15 家',
         footerName: '来安居西面 (LAONSTAY Seomyeon)',
         footerAddr: '釜山镇区中央大路 722-2 附近 · 西面站 4 号口步行 1 分钟',
         footerNote: '※ 排队情况与休息时间可能因门店调整而变化，出发前请确认 CatchTable 或地图。',
@@ -2105,9 +2097,9 @@
           z2Title: '釜田·西面一番街',
           z2Subs: '福顺猪排 · 高集 · 李宰模(总店)',
           z3Badge: '步行6~9分',
-          z3Count: '5家',
+          z3Count: '6家',
           z3Title: '田浦咖啡街商圈',
-          z3Subs: '鹤 · 坎达荞麦 · 刈包屋 等2家',
+          z3Subs: '安木 · 鹤 · 坎达荞麦 · 刈包屋 等3家',
           z4Badge: '步行7~10分',
           z4Count: '2家',
           z4Title: '中心与深夜商圈',
@@ -2116,15 +2108,15 @@
       },
       'zh-TW': {
         htmlLang: 'zh-TW',
-        pageTitle: '來安居西面 | 14家 CatchTable 排隊與預約美食指南',
+        pageTitle: '來安居西面 | 15家 CatchTable 排隊與預約美食指南',
         brandBadge: '📍 LAONSTAY SEOMYEON · EXIT 4',
-        appTitle: '來安居排隊與預約美食 14 選',
+        appTitle: '來安居排隊與預約美食 15 選',
         appSubtitle: '西面站 4 號口出發 · CatchTable 遠端排隊與在地熱門指南',
         savedBtn: '我的路線',
-        searchPlaceholder: '搜尋店名、餐點（豬排、披薩、拌麵、牛肉麵、義大利麵）...',
-        catAll: '全部 (14)',
+        searchPlaceholder: '搜尋店名、餐點（豬排、披薩、拌麵、豬肉湯飯、義大利麵）...',
+        catAll: '全部 (15)',
         catMeat: '燒肉與正餐 (5)',
-        catSignature: '人氣招牌餐 (5)',
+        catSignature: '人氣招牌餐 (6)',
         catPasta: '義大利麵與深夜食堂 (4)',
         quickLabel: '快速篩選:',
         filterUnder5: '⚡ 步行5分鐘內',
@@ -2140,14 +2132,14 @@
         zoneBtnBujeonTitle: '釜田·西面一番街',
         zoneBtnBujeonSub: '步行5~7分鐘 · 3家',
         zoneBtnJeonpoTitle: '田浦咖啡街',
-        zoneBtnJeonpoSub: '步行6~9分鐘 · 5家',
+        zoneBtnJeonpoSub: '步行6~9分鐘 · 6家',
         zoneBtnNightTitle: '中心與深夜商圈',
         zoneBtnNightSub: '步行7~10分鐘 · 2家',
         statusPrefix: '推薦排隊美食',
         statusSuffix: '家',
         emptyTitle: '沒有符合條件的餐廳',
-        emptyDesc: '請重設篩選條件或搜尋字詞，查看全部 14 家熱門餐廳。',
-        emptyReset: '查看全部 14 家',
+        emptyDesc: '請重設篩選條件或搜尋字詞，查看全部 15 家熱門餐廳。',
+        emptyReset: '查看全部 15 家',
         footerName: '來安居西面 (LAONSTAY Seomyeon)',
         footerAddr: '釜山鎮區中央大路 722-2 附近 · 西面站 4 號口步行 1 分鐘',
         footerNote: '※ 排隊狀況與休息時間可能因門市調整而變動，出發前請確認 CatchTable 或地圖。',
@@ -2210,9 +2202,9 @@
           z2Title: '釜田·西面一番街',
           z2Subs: '福順豬排 · 高集 · 李宰模(總店)',
           z3Badge: '步行6~9分',
-          z3Count: '5家',
+          z3Count: '6家',
           z3Title: '田浦咖啡街商圈',
-          z3Subs: '鶴 · 坎達蕎麥 · 刈包屋 等2家',
+          z3Subs: '安木 · 鶴 · 坎達蕎麥 · 刈包屋 等3家',
           z4Badge: '步行7~10分',
           z4Count: '2家',
           z4Title: '中心與深夜商圈',
@@ -2221,15 +2213,15 @@
       },
       ja: {
         htmlLang: 'ja',
-        pageTitle: 'ラオンステイ西面 | CatchTableウェイティング＆予約グルメ14選',
+        pageTitle: 'ラオンステイ西面 | CatchTableウェイティング＆予約グルメ15選',
         brandBadge: '📍 LAONSTAY SEOMYEON · EXIT 4',
-        appTitle: 'ラオンステイ ウェイティング＆予約14選',
+        appTitle: 'ラオンステイ ウェイティング＆予約15選',
         appSubtitle: '西面駅4番出口発 · CatchTable遠隔順番待ち＆ローカルガイド',
         savedBtn: 'マイコース',
-        searchPlaceholder: '店名・メニュー（スペアリブ、ピザ、まぜそば、牛肉麺、パスタ）検索...',
-        catAll: 'すべて (14)',
+        searchPlaceholder: '店名・メニュー（スペアリブ、ピザ、デジクッパ、パスタ）検索...',
+        catAll: 'すべて (15)',
         catMeat: '肉・グリル＆ダイニング (5)',
-        catSignature: '定番シグネチャー (5)',
+        catSignature: '定番シグネチャー (6)',
         catPasta: 'パスタ＆深夜ダイニング (4)',
         quickLabel: '絞り込み:',
         filterUnder5: '⚡ 徒歩5分以内',
@@ -2245,14 +2237,14 @@
         zoneBtnBujeonTitle: '釜田・西面一番街',
         zoneBtnBujeonSub: '徒歩5〜7分 · 3店',
         zoneBtnJeonpoTitle: '田浦カフェ通り',
-        zoneBtnJeonpoSub: '徒歩6〜9分 · 5店',
+        zoneBtnJeonpoSub: '徒歩6〜9分 · 6店',
         zoneBtnNightTitle: '中心・深夜エリア',
         zoneBtnNightSub: '徒歩7〜10分 · 2店',
         statusPrefix: 'おすすめウェイティング店',
         statusSuffix: '店',
         emptyTitle: '条件に合うお店が見つかりません',
-        emptyDesc: 'フィルターや検索語をリセットして全14店舗をご確認ください。',
-        emptyReset: '全14店舗を表示',
+        emptyDesc: 'フィルターや検索語をリセットして全15店舗をご確認ください。',
+        emptyReset: '全15店舗を表示',
         footerName: 'ラオンステイ西面 (LAONSTAY Seomyeon)',
         footerAddr: '釜山鎮区中央大路722-2付近 · 西面駅4番出口 徒歩1分',
         footerNote: '※ 待ち状況や休憩時間は店舗事情により変更される場合があります。事前にご確認ください。',
@@ -2315,9 +2307,9 @@
           z2Title: '釜田・西面一番街',
           z2Subs: 'ポクスン · コジプ · イジェモ(本店)',
           z3Badge: '徒歩6〜9分',
-          z3Count: '5店',
+          z3Count: '6店',
           z3Title: '田浦カフェ通り',
-          z3Subs: 'トゥルミ · カンダそば · パオハウス 他2',
+          z3Subs: 'アンモク · トゥルミ · カンダそば · パオハウス 他3',
           z4Badge: '徒歩7〜10分',
           z4Count: '2店',
           z4Title: '中心・深夜エリア',
@@ -2410,6 +2402,44 @@
         'zh-CN': { name: '安丸食堂', type: '日式 · 深夜食堂', address: '釜山镇区中央大路756番街路 24', hours: '周一–周六 12:00–22:00', closedDay: '周日休息', reason: '就在民宿相邻街区，步行极方便，适合想体验特色日式料理的住客。', badges: ['无午休', '相邻街区'] },
         'zh-TW': { name: '安丸食堂', type: '日式 · 深夜食堂', address: '釜山鎮區中央大路756番街路 24', hours: '週一–週六 12:00–22:00', closedDay: '週日休息', reason: '就在民宿相鄰街區，步行極方便，適合想體驗特色日式料理的住客。', badges: ['無午休', '相鄰街區'] },
         ja: { name: 'ヤスマル食堂', type: '和食 · 深夜食堂', address: '釜山鎮区中央大路756番街キル24', hours: '月〜土 12:00〜22:00', closedDay: '日曜定休', reason: 'ラオンステイ隣ブロックで徒歩移動が楽。個性的な和食を楽しみたいゲストに好評。', badges: ['中休みなし', 'すぐ隣ブロック'] }
+      },
+      15: {
+        en: {
+          name: 'ANMOK Seomyeon',
+          type: 'Korean Pork Rice Soup',
+          address: '1F, 10 Seomyeon-ro, Busanjin-gu',
+          hours: 'Daily 10:00–22:00 (LO 21:00)',
+          closedDay: '',
+          reason: 'No break time makes it easy to visit for brunch, checkout lunch, or dinner. A clean, approachable pork soup option for families and international guests.',
+          badges: ['CatchTable Queue', 'No Break Time', 'Pork Soup']
+        },
+        'zh-CN': {
+          name: '安木 西面店',
+          type: '韩式猪肉汤饭专门店',
+          address: '釜山镇区西面路 10 1层',
+          hours: '每天 10:00–22:00（点餐至 21:00）',
+          closedDay: '',
+          reason: '无午休，早午晚均可安排，汤底清爽且支持远程排队，适合退房午餐或家庭游客。',
+          badges: ['CatchTable排队', '无午休', '猪肉汤饭']
+        },
+        'zh-TW': {
+          name: '安木 西面店',
+          type: '韓式豬肉湯飯專門店',
+          address: '釜山鎮區西面路 10 1樓',
+          hours: '每天 10:00–22:00（點餐至 21:00）',
+          closedDay: '',
+          reason: '無午休，早午晚均可安排，湯底清爽且支援遠端排隊，適合退房午餐或家庭旅客。',
+          badges: ['CatchTable排隊', '無午休', '豬肉湯飯']
+        },
+        ja: {
+          name: 'アンモク 西面店',
+          type: '韓国デジクッパ専門店',
+          address: '釜山鎮区西面路10 1階',
+          hours: '毎日 10:00〜22:00（LO 21:00）',
+          closedDay: '',
+          reason: '中休みなしで朝昼晩いつでも使いやすく、遠隔順番待ちにも対応。チェックアウト後の昼食や家族連れに案内しやすい一軒です。',
+          badges: ['CatchTable待ち', '中休みなし', 'デジクッパ']
+        }
       }
     };
 
@@ -2475,7 +2505,6 @@
       }
     }
 
-    // Application State
     const state = {
       lang: 'ko',
       category: 'all',
@@ -2493,7 +2522,6 @@
 
     let toastTimer = null;
 
-    // Initial Render
     document.addEventListener('DOMContentLoaded', () => {
       state.lang = detectInitialLang();
       applyStaticTranslations();
