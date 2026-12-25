@@ -3,67 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>라온스테이 서면 | 웨이팅 &amp; 예약 맛집 15선 가이드</title>
-  <meta name="description" content="서면역 4번 출구 라온스테이 투숙객을 위한 서면·전포 인기 웨이팅 및 사전 예약 맛집 15곳 도보 가이드" />
-  <!-- Google Fonts: Korean, English, Simplified/Traditional Chinese, Japanese -->
+  <title>라온스테이 부산 | 2026 미쉐린 &amp; 캐치테이블 웨이팅 가이드</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Noto+Sans+KR:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-cream: #FAF7F2;
-      --bg-cream-dark: #F1EBE1;
-      --bg-card: #FFFFFF;
-      --text-navy: #1E2D3D;
-      --text-slate: #475569;
-      --text-muted: #64748B;
-      --accent-coral: #D95338;
-      --accent-coral-dark: #B93E25;
-      --accent-coral-soft: #FDF0EC;
-      --accent-sage: #3D6B5E;
-      --accent-sage-soft: #EAF3F0;
-      --accent-amber: #B45309;
-      --accent-amber-soft: #FEF3C7;
-      --accent-indigo: #4338CA;
-      --accent-indigo-soft: #EEF2FF;
-      --border-light: #E6DFD5;
-      --shadow-sm: 0 2px 8px rgba(30, 45, 61, 0.05);
-      --shadow-md: 0 8px 24px rgba(30, 45, 61, 0.09);
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
+      --bg: #FAF7F2;
+      --bg-dark: #F1EBE1;
+      --card: #FFFFFF;
+      --navy: #1E2D3D;
+      --slate: #475569;
+      --muted: #64748B;
+      --coral: #D95338;
+      --coral-soft: #FDF0EC;
+      --sage: #2D6A4F;
+      --sage-soft: #E8F5E9;
+      --amber: #92400E;
+      --amber-soft: #FEF3C7;
+      --blue: #1D4ED8;
+      --blue-soft: #EFF6FF;
+      --purple: #5B21B6;
+      --purple-soft: #F3E8FF;
+      --border: #E5DEC9;
     }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: 'Pretendard', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans TC', 'Noto Sans SC', 'Nanum Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-cream);
-      color: var(--text-navy);
+      font-family: 'Pretendard', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans TC', 'Noto Sans SC', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
       line-height: 1.55;
-      padding-bottom: 96px;
+      padding: 16px 14px 88px;
     }
+    .wrap { max-width: 820px; margin: 0 auto; }
 
     .lang-bar {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 4px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       padding: 4px;
-      border-radius: var(--radius-md);
-      background: var(--bg-cream-dark);
-      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
     }
-
     .lang-btn {
       border: 1px solid transparent;
       background: transparent;
-      color: var(--text-navy);
-      font-size: 11px;
+      color: var(--navy);
+      font-size: 11.5px;
       font-weight: 800;
       padding: 7px 4px;
       border-radius: 9px;
@@ -74,2380 +61,610 @@
       text-overflow: ellipsis;
       transition: all 0.15s ease;
     }
-
-    .lang-btn:hover {
-      background: rgba(255, 255, 255, 0.7);
-    }
-
+    .lang-btn:hover { background: rgba(255, 255, 255, 0.7); }
     .lang-btn.active {
-      background: var(--accent-coral);
+      background: var(--coral);
       color: #FFFFFF;
-      box-shadow: 0 2px 6px rgba(217, 83, 56, 0.28);
+      box-shadow: 0 2px 6px rgba(217, 83, 56, 0.25);
     }
 
-    button, input {
-      font-family: inherit;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(250, 247, 242, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .header-inner {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 14px 16px 12px;
-    }
-
-    .header-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--accent-coral-soft);
-      color: var(--accent-coral);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      margin-bottom: 5px;
-    }
-
-    .app-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--text-navy);
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-    }
-
-    .app-subtitle {
-      font-size: 12.5px;
-      color: var(--text-slate);
-      margin-top: 3px;
-    }
-
-    .header-saved-btn {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 13px;
-      border-radius: var(--radius-md);
-      background: var(--text-navy);
-      color: #FFFFFF;
-      border: none;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .header-saved-btn:active {
-      transform: scale(0.96);
-    }
-
-    .saved-count-pill {
-      background: var(--accent-coral);
-      color: #FFFFFF;
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .search-wrap {
-      position: relative;
-      margin-top: 12px;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      pointer-events: none;
-      display: flex;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 10px 36px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-light);
-      background: #FFFFFF;
-      color: var(--text-navy);
-      font-size: 13.5px;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .search-input:focus {
-      border-color: var(--accent-coral);
-      box-shadow: 0 0 0 3px rgba(217, 83, 56, 0.14);
-    }
-
-    .search-clear {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: var(--bg-cream-dark);
-      border: none;
-      color: var(--text-slate);
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .search-clear.visible {
-      display: flex;
-    }
-
-    .scroll-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      margin-top: 10px;
-      padding-bottom: 2px;
-    }
-
-    .scroll-row::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-tab {
-      flex-shrink: 0;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-light);
-      background: #FFFFFF;
-      color: var(--text-slate);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .cat-tab.active {
-      background: var(--text-navy);
-      color: #FFFFFF;
-      border-color: var(--text-navy);
-    }
-
-    .quick-filter-row {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border-light);
-    }
-
-    .quick-label {
-      flex-shrink: 0;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .quick-pill {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-light);
-      background: #FFFFFF;
-      color: var(--text-slate);
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .quick-pill.active {
-      background: var(--accent-coral-soft);
-      color: var(--accent-coral-dark);
-      border-color: var(--accent-coral);
-      font-weight: 700;
-    }
-
-    .reset-btn {
-      flex-shrink: 0;
-      margin-left: auto;
-      padding: 5px 9px;
-      border-radius: var(--radius-sm);
-      border: none;
-      background: transparent;
-      color: var(--accent-coral);
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: none;
-    }
-
-    .reset-btn.visible {
-      display: inline-block;
-    }
-
-    .main-container {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 18px 16px 24px;
-    }
-
-    .map-section {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-      margin-bottom: 22px;
-    }
-
-    .map-header {
-      padding: 12px 16px;
-      background: var(--bg-cream-dark);
-      border-bottom: 1px solid var(--border-light);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .map-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--text-navy);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-coral);
-      display: inline-block;
-      animation: pulse 1.8s infinite;
-    }
-
-    @keyframes pulse {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(217, 83, 56, 0.6); }
-      70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(217, 83, 56, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(217, 83, 56, 0); }
-    }
-
-    .map-hint {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .map-canvas-wrap {
-      padding: 12px;
-      background: #F6F1E9;
-    }
-
-    .walking-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 12px;
-      background: #FDFBF7;
-      border: 1px solid var(--border-light);
-      user-select: none;
-    }
-
-    @keyframes dashMove {
-      to { stroke-dashoffset: -24; }
-    }
-
-    .route-dash {
-      stroke-dasharray: 6 6;
-      animation: dashMove 1.4s linear infinite;
-    }
-
-    .svg-zone-group {
-      cursor: pointer;
-      transition: opacity 0.2s ease;
-    }
-
-    .svg-zone-group:hover rect.zone-box {
-      stroke: var(--accent-coral);
-      stroke-width: 2.2;
-    }
-
-    .svg-zone-group.zone-selected rect.zone-box {
-      stroke: var(--accent-coral);
-      stroke-width: 2.8;
-      fill: #FFF8F5;
-    }
-
-    .zone-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    @media (min-width: 600px) {
-      .zone-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .zone-btn {
-      background: #FFFFFF;
-      border: 1.5px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 9px 10px;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .zone-btn:hover {
-      border-color: var(--accent-coral);
-    }
-
-    .zone-btn.active {
-      background: var(--accent-coral-soft);
-      border-color: var(--accent-coral);
-    }
-
-    .zone-btn-title {
-      display: block;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--text-navy);
-      line-height: 1.3;
-    }
-
-    .zone-btn-sub {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent-coral);
-      margin-top: 2px;
-    }
-
-    .status-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
       margin-bottom: 14px;
-      padding: 0 2px;
     }
-
-    .status-count {
-      font-size: 14.5px;
+    .badge-top {
+      display: inline-block;
+      background: var(--coral-soft);
+      color: var(--coral);
+      font-size: 11px;
       font-weight: 800;
-      color: var(--text-navy);
-    }
-
-    .status-count span {
-      color: var(--accent-coral);
-    }
-
-    .status-tip {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .category-group {
-      margin-bottom: 28px;
-    }
-
-    .category-heading {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 16.5px;
-      font-weight: 800;
-      color: var(--text-navy);
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
-    }
-
-    .category-badge-count {
-      background: var(--bg-cream-dark);
-      color: var(--text-slate);
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
-    }
-
-    .cards-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .spot-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
-
-    .spot-card.bookmarked {
-      border-color: var(--accent-coral);
-      box-shadow: 0 0 0 1px var(--accent-coral), var(--shadow-sm);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .meta-badges {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
       margin-bottom: 6px;
     }
-
-    .walk-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--accent-coral-soft);
-      color: var(--accent-coral-dark);
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .type-badge {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .spot-name {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text-navy);
-      line-height: 1.3;
-    }
-
-    .rating-price-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-top: 5px;
-      font-size: 12.5px;
-    }
-
-    .rating-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      background: var(--accent-amber-soft);
-      color: var(--accent-amber);
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-
-    .price-text {
-      font-weight: 600;
-      color: var(--text-slate);
-    }
-
-    .bookmark-btn {
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-width: 64px;
-      padding: 8px 10px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-light);
-      background: var(--bg-cream);
-      color: var(--text-slate);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .bookmark-btn:hover {
-      border-color: var(--accent-coral);
-      color: var(--accent-coral);
-    }
-
-    .bookmark-btn.saved {
-      background: var(--accent-coral);
-      border-color: var(--accent-coral);
-      color: #FFFFFF;
-    }
-
-    .bookmark-heart {
-      font-size: 15px;
-      line-height: 1;
-      margin-bottom: 3px;
-    }
-
-    .tip-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    h1 { font-size: 20px; font-weight: 800; }
+    .sub { font-size: 12.5px; color: var(--slate); margin-top: 4px; }
+    .notice {
       margin-top: 10px;
-    }
-
-    .tip-tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--bg-cream-dark);
-      color: var(--text-slate);
-    }
-
-    .tip-tag.highlight {
-      background: var(--accent-indigo-soft);
-      color: var(--accent-indigo);
-    }
-
-    .tip-tag.sage {
-      background: var(--accent-sage-soft);
-      color: var(--accent-sage);
-    }
-
-    .reason-box {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      background: var(--bg-cream);
-      border: 1px solid #EDE6DC;
-    }
-
-    .reason-label {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--accent-coral);
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .reason-text {
-      font-size: 13.5px;
-      color: #334155;
-      line-height: 1.6;
-    }
-
-    .info-list {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 12.5px;
-      color: var(--text-slate);
-    }
-
-    .info-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .info-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 6px;
-    }
-
-    .info-icon {
-      flex-shrink: 0;
-      color: var(--text-muted);
-      margin-top: 1px;
-    }
-
-    .address-text {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 12px;
       font-weight: 600;
-      color: var(--text-navy);
-      word-break: keep-all;
     }
-
-    .copy-addr-btn {
-      flex-shrink: 0;
-      padding: 3px 9px;
-      border-radius: 6px;
-      border: 1px solid var(--border-light);
-      background: var(--bg-cream);
-      color: var(--text-navy);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .copy-addr-btn:hover {
-      background: var(--bg-cream-dark);
-    }
-
-    .closed-day-badge {
-      display: inline-block;
-      padding: 1px 6px;
-      border-radius: 4px;
-      background: #FEE2E2;
-      color: #B91C1C;
-      font-size: 11px;
-      font-weight: 700;
-      margin-left: 4px;
-    }
-
-    .action-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid #F1ECE4;
-    }
-
-    .action-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 9px 6px;
-      border-radius: 10px;
-      font-size: 11.5px;
-      font-weight: 800;
-      text-align: center;
-      transition: opacity 0.15s ease, transform 0.15s ease;
-    }
-
-    .action-link:active {
-      transform: scale(0.97);
-    }
-
-    .btn-catchtable {
-      background: #FFF1EE;
-      color: #D9381E;
-      border: 1px solid #FCD4CC;
-    }
-
-    .btn-naver {
-      background: #ECFDF3;
-      color: #027A48;
-      border: 1px solid #ABEFC6;
-    }
-
-    .btn-google {
-      background: #F1F5F9;
-      color: #1E293B;
-      border: 1px solid #CBD5E1;
-    }
-
-    .empty-box {
-      display: none;
-      text-align: center;
-      padding: 48px 20px;
-      background: #FFFFFF;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-light);
-    }
-
-    .empty-box.visible {
-      display: block;
-    }
-
-    .empty-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text-navy);
-    }
-
-    .empty-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    .empty-reset-btn {
-      margin-top: 16px;
-      padding: 10px 18px;
-      border-radius: var(--radius-md);
-      border: none;
-      background: var(--accent-coral);
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .hostel-footer {
-      margin-top: 32px;
-      background: var(--text-navy);
-      color: #FFFFFF;
-      border-radius: var(--radius-lg);
-      padding: 20px;
-    }
-
-    .footer-top {
+    .controls {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .footer-tag {
-      display: inline-block;
-      background: var(--accent-coral);
-      color: #FFFFFF;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 5px;
-      margin-bottom: 5px;
-    }
-
-    .footer-name {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .footer-addr {
-      font-size: 12px;
-      color: #CBD5E1;
-      margin-top: 3px;
-    }
-
-    .checkin-box {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 9px 14px;
-      border-radius: var(--radius-md);
-    }
-
-    .checkin-item span {
-      display: block;
-      font-size: 10px;
-      color: #94A3B8;
-      font-weight: 700;
-    }
-
-    .checkin-item strong {
-      font-size: 14px;
-      font-weight: 800;
-      color: #FCD34D;
-    }
-
-    .footer-note {
-      margin-top: 12px;
-      font-size: 11px;
-      color: #94A3B8;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .floating-bar {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 40;
-      width: calc(100% - 28px);
-      max-width: 728px;
-      background: var(--text-navy);
-      color: #FFFFFF;
-      border-radius: 16px;
-      padding: 11px 14px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .floating-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .floating-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--accent-coral);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-
-    .floating-info {
-      min-width: 0;
-    }
-
-    .floating-title {
-      font-size: 12.5px;
-      font-weight: 800;
-    }
-
-    .floating-title span {
-      color: #FCD34D;
-    }
-
-    .floating-preview {
-      font-size: 11px;
-      color: #CBD5E1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 1px;
-    }
-
-    .floating-open-btn {
-      flex-shrink: 0;
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: none;
-      background: #FFFFFF;
-      color: var(--text-navy);
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(15, 23, 42, 0.6);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    @media (min-width: 600px) {
-      .modal-backdrop {
-        align-items: center;
-        padding: 16px;
-      }
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-panel {
-      background: var(--bg-cream);
-      width: 100%;
-      max-width: 520px;
-      max-height: 84vh;
-      border-radius: 22px 22px 0 0;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-    }
-
-    @media (min-width: 600px) {
-      .modal-panel {
-        border-radius: 22px;
-      }
-    }
-
-    .modal-header {
-      padding: 16px 18px;
-      background: #FFFFFF;
-      border-bottom: 1px solid var(--border-light);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .modal-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text-navy);
-    }
-
-    .modal-sub {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .modal-close-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: var(--bg-cream-dark);
-      color: var(--text-navy);
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .modal-body {
-      padding: 14px 16px;
-      overflow-y: auto;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .saved-item-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .saved-item-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .order-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--text-navy);
-      color: #FFFFFF;
-      font-size: 11.5px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .saved-item-info {
-      min-width: 0;
-    }
-
-    .saved-item-zone {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--accent-coral);
-    }
-
-    .saved-item-name {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text-navy);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .saved-item-addr {
-      font-size: 11px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .saved-item-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .mini-icon-btn {
-      padding: 6px 9px;
-      border-radius: 8px;
-      border: 1px solid var(--border-light);
-      background: var(--bg-cream);
-      color: var(--text-navy);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .mini-icon-btn.del {
-      background: #FEF2F2;
-      border-color: #FECACA;
-      color: #DC2626;
-    }
-
-    .modal-footer {
-      padding: 14px 16px;
-      background: #FFFFFF;
-      border-top: 1px solid var(--border-light);
-      display: flex;
       gap: 8px;
+      margin-bottom: 14px;
     }
-
-    .copy-itinerary-btn {
-      flex: 1;
-      padding: 12px;
-      border-radius: var(--radius-md);
-      border: none;
-      background: var(--accent-coral);
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .clear-all-btn {
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-light);
-      background: var(--bg-cream);
-      color: var(--text-slate);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .toast {
-      position: fixed;
-      top: 76px;
-      left: 50%;
-      transform: translate(-50%, -12px);
-      z-index: 60;
-      background: var(--text-navy);
-      color: #FFFFFF;
-      padding: 10px 18px;
+    .tab, .chip, .sort-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--slate);
+      padding: 8px 13px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 700;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+    .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .chip.active { background: var(--coral); color: #fff; border-color: var(--coral); }
+    .sort-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .search {
+      flex: 1 1 220px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .count {
+      background: #EAE3D5;
+      color: var(--navy);
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card.saved { border-color: var(--coral); box-shadow: 0 0 0 1px var(--coral); }
+    .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
+    .tag-michelin { background: #FEE2E2; color: #991B1B; }
+    .tag-wait { background: var(--coral-soft); color: var(--coral); }
+    .tag-area { background: var(--sage-soft); color: var(--sage); }
+    .tag-review { background: var(--blue-soft); color: var(--blue); }
+    .tag-review.low { background: #F1F5F9; color: var(--muted); }
+    .tag-travel { background: var(--purple-soft); color: var(--purple); }
+    .name { font-size: 16px; font-weight: 800; }
+    .meta { font-size: 12px; color: var(--slate); }
+    .hours-box {
+      font-size: 12px;
+      color: var(--navy);
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .hours-line strong { font-weight: 800; }
+    .desc { font-size: 12.5px; color: #334155; background: var(--bg); padding: 9px 11px; border-radius: 10px; }
+    .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: auto; }
+    .btn {
+      text-align: center;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      padding: 7px 6px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .save-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .save-btn.active { background: var(--coral); color: #fff; border-color: var(--coral); }
+    .dock {
+      position: fixed;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 792px;
+      background: var(--navy);
+      color: #fff;
+      padding: 11px 15px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .dock button {
+      border: none;
+      background: var(--coral);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      white-space: nowrap;
+      transition: opacity 0.2s;
+      z-index: 99;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="lang-bar" role="group" aria-label="언어 선택 / Language / 选择语言 / 選擇語言 / 言語選択">
-        <button type="button" class="lang-btn active" data-lang="ko" onclick="setLanguage('ko')">🇰🇷 한국어</button>
-        <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇺🇸 EN</button>
-        <button type="button" class="lang-btn" data-lang="zh-CN" onclick="setLanguage('zh-CN')">🇨🇳 简体</button>
-        <button type="button" class="lang-btn" data-lang="zh-TW" onclick="setLanguage('zh-TW')">🇹🇼 繁體</button>
-        <button type="button" class="lang-btn" data-lang="ja" onclick="setLanguage('ja')">🇯🇵 日本語</button>
-      </div>
-
-      <div class="header-top">
-        <div>
-          <div class="brand-badge" data-i18n="brandBadge">📍 LAONSTAY SEOMYEON · EXIT 4</div>
-          <h1 class="app-title" data-i18n="appTitle">라온스테이 웨이팅 &amp; 예약 맛집 15선</h1>
-          <p class="app-subtitle" data-i18n="appSubtitle">서면역 4번 출구 출발 · 캐치테이블 원격줄서기 &amp; 로컬 핫플 가이드</p>
-        </div>
-        <button class="header-saved-btn" onclick="openModal()" aria-label="내 웨이팅 코스 열기">
-          <span data-i18n="savedBtn">내 코스</span>
-          <span class="saved-count-pill" id="headerSavedCount">0</span>
-        </button>
-      </div>
-
-      <div class="search-wrap">
-        <span class="search-icon">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </span>
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          placeholder="가게명, 메뉴(쪽갈비, 피자, 마제소바, 우육면, 돼지국밥, 파스타) 검색..."
-          oninput="handleSearch(this.value)"
-        />
-        <button id="searchClearBtn" class="search-clear" onclick="clearSearch()" aria-label="검색 지우기">✕</button>
-      </div>
-
-      <div class="scroll-row" role="tablist" aria-label="맛집 카테고리 필터">
-        <button class="cat-tab active" data-cat="all" onclick="setCategory('all')" data-i18n="catAll">전체 (15)</button>
-        <button class="cat-tab" data-cat="meat" onclick="setCategory('meat')" data-i18n="catMeat">육류·구이 &amp; 다이닝 (5)</button>
-        <button class="cat-tab" data-cat="signature" onclick="setCategory('signature')" data-i18n="catSignature">시그니처 식사 (6)</button>
-        <button class="cat-tab" data-cat="pasta" onclick="setCategory('pasta')" data-i18n="catPasta">파스타 &amp; 심야 다이닝 (4)</button>
-      </div>
-
-      <div class="scroll-row quick-filter-row">
-        <span class="quick-label" data-i18n="quickLabel">맞춤 필터:</span>
-        <button class="quick-pill" data-filter="under5" onclick="toggleQuick('under5')" data-i18n="filterUnder5">⚡ 도보 5분 이내 초근접</button>
-        <button class="quick-pill" data-filter="noBreak" onclick="toggleQuick('noBreak')" data-i18n="filterNoBreak">⏱️ 브레이크타임 없음</button>
-        <button class="quick-pill" data-filter="lateNight" onclick="toggleQuick('lateNight')" data-i18n="filterLateNight">🌙 심야 영업(새벽까지)</button>
-        <button class="quick-pill" data-filter="lunchOpen" onclick="toggleQuick('lunchOpen')" data-i18n="filterLunchOpen">☀️ 점심 가능(11~12시 오픈)</button>
-        <button class="quick-pill" data-filter="sundayOpen" onclick="toggleQuick('sundayOpen')" data-i18n="filterSundayOpen">📅 일요일 영업</button>
-        <button id="resetAllBtn" class="reset-btn" onclick="resetAll()" data-i18n="resetBtn">초기화</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="main-container">
-
-    <section class="map-section" aria-label="라온스테이 도보 구역 지도">
-      <div class="map-header">
-        <div class="map-title">
-          <span class="pulse-dot"></span>
-          <span data-i18n="mapTitle">라온스테이 출발 · 4대 웨이팅 권역 도보 맵</span>
-        </div>
-        <span class="map-hint" data-i18n="mapHint">구역 터치 시 필터링</span>
-      </div>
-
-      <div class="map-canvas-wrap">
-        <svg viewBox="0 0 680 340" class="walking-svg" role="img" aria-label="서면역 4번 출구 라온스테이에서 4개 주요 웨이팅 권역으로 이어지는 도보 지도">
-          <defs>
-            <pattern id="mapGrid" width="34" height="34" patternUnits="userSpaceOnUse">
-              <path d="M 34 0 L 0 0 0 34" fill="none" stroke="#EFECE6" stroke-width="1" />
-            </pattern>
-            <filter id="softShadow" x="-8%" y="-8%" width="116%" height="120%">
-              <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1E2D3D" flood-opacity="0.10" />
-            </filter>
-          </defs>
-
-          <rect width="680" height="340" fill="url(#mapGrid)" />
-          <path d="M 110 0 L 110 340" stroke="#EAE4D7" stroke-width="24" />
-          <path d="M 110 170 L 680 170" stroke="#EAE4D7" stroke-width="18" />
-          <path d="M 430 0 L 430 340" stroke="#EAE4D7" stroke-width="14" />
-
-          <text x="110" y="18" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9A9080" data-svg="roadJungang">중앙대로</text>
-          <text x="305" y="174" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9A9080" data-svg="roadSeojeon">서전로 라인</text>
-
-          <path d="M 162 135 Q 205 58 265 54" fill="none" stroke="#D95338" stroke-width="2.8" stroke-linecap="round" class="route-dash" />
-          <path d="M 178 152 Q 325 118 465 92" fill="none" stroke="#3D6B5E" stroke-width="2.8" stroke-linecap="round" class="route-dash" />
-          <path d="M 178 192 Q 325 224 465 246" fill="none" stroke="#4338CA" stroke-width="2.8" stroke-linecap="round" class="route-dash" />
-          <path d="M 162 212 Q 205 286 265 288" fill="none" stroke="#1E2D3D" stroke-width="2.8" stroke-linecap="round" class="route-dash" />
-
-          <g transform="translate(18, 114)" filter="url(#softShadow)">
-            <rect x="0" y="0" width="156" height="46" rx="12" fill="#1E2D3D" />
-            <circle cx="22" cy="23" r="12" fill="#FBBF24" />
-            <text x="22" y="27" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E2D3D">1·2</text>
-            <text x="41" y="20" font-size="11.5" font-weight="800" fill="#FFFFFF" data-svg="exit4Title">서면역 4번 출구</text>
-            <text x="41" y="34" font-size="9.5" font-weight="500" fill="#CBD5E1" data-svg="exit4Sub">중앙대로 722-2 인근</text>
-
-            <line x1="78" y1="46" x2="78" y2="58" stroke="#D95338" stroke-width="2.5" stroke-dasharray="3 2" />
-
-            <rect x="0" y="58" width="156" height="54" rx="14" fill="#D95338" />
-            <rect x="4" y="62" width="148" height="46" rx="11" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1" />
-            <text x="78" y="81" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF" data-svg="hubTitle">🏠 라온스테이 서면</text>
-            <text x="78" y="98" text-anchor="middle" font-size="10" font-weight="600" fill="#FDECE8" data-svg="hubSub">출발 기준점 (BASECAMP)</text>
-          </g>
-
-          <g id="svgZone-nearExit" class="svg-zone-group" onclick="selectZone('nearExit')" transform="translate(265, 16)" filter="url(#softShadow)">
-            <rect class="zone-box" x="0" y="0" width="188" height="78" rx="14" fill="#FFFFFF" stroke="#E6DFD5" stroke-width="1.5" />
-            <rect x="10" y="10" width="66" height="19" rx="9.5" fill="#FDF0EC" />
-            <text x="43" y="23" text-anchor="middle" font-size="9" font-weight="800" fill="#D95338" data-svg="z1Badge">도보 2~4분</text>
-            <text x="176" y="23" text-anchor="end" font-size="10" font-weight="800" fill="#64748B" data-svg="z1Count">4곳</text>
-            <text x="12" y="45" font-size="12" font-weight="800" fill="#1E2D3D" data-svg="z1Title">서면역 4번 출구 초근접</text>
-            <text x="12" y="63" font-size="9.5" fill="#64748B" data-svg="z1Subs">설야멱 · 안민 · 융캉찌에 · 야스마루</text>
-          </g>
-
-          <g id="svgZone-bujeon" class="svg-zone-group" onclick="selectZone('bujeon')" transform="translate(468, 46)" filter="url(#softShadow)">
-            <rect class="zone-box" x="0" y="0" width="194" height="82" rx="14" fill="#FFFFFF" stroke="#E6DFD5" stroke-width="1.5" />
-            <rect x="10" y="10" width="66" height="19" rx="9.5" fill="#EAF3F0" />
-            <text x="43" y="23" text-anchor="middle" font-size="9" font-weight="800" fill="#3D6B5E" data-svg="z2Badge">도보 5~7분</text>
-            <text x="182" y="23" text-anchor="end" font-size="10" font-weight="800" fill="#64748B" data-svg="z2Count">3곳</text>
-            <text x="12" y="46" font-size="12" font-weight="800" fill="#1E2D3D" data-svg="z2Title">부전동·서면1번가</text>
-            <text x="12" y="64" font-size="9.5" fill="#64748B" data-svg="z2Subs">복순쪽갈비 · 고짚 · 이재모(중앙)</text>
-          </g>
-
-          <g id="svgZone-jeonpo" class="svg-zone-group" onclick="selectZone('jeonpo')" transform="translate(468, 206)" filter="url(#softShadow)">
-            <rect class="zone-box" x="0" y="0" width="194" height="82" rx="14" fill="#FFFFFF" stroke="#E6DFD5" stroke-width="1.5" />
-            <rect x="10" y="10" width="66" height="19" rx="9.5" fill="#EEF2FF" />
-            <text x="43" y="23" text-anchor="middle" font-size="9" font-weight="800" fill="#4338CA" data-svg="z3Badge">도보 6~9분</text>
-            <text x="182" y="23" text-anchor="end" font-size="10" font-weight="800" fill="#64748B" data-svg="z3Count">6곳</text>
-            <text x="12" y="46" font-size="12" font-weight="800" fill="#1E2D3D" data-svg="z3Title">전포 카페거리 권역</text>
-            <text x="12" y="64" font-size="9.5" fill="#64748B" data-svg="z3Subs">안목 · 두루미 · 칸다소바 · 바오하우스 외 3</text>
-          </g>
-
-          <g id="svgZone-nightlife" class="svg-zone-group" onclick="selectZone('nightlife')" transform="translate(265, 246)" filter="url(#softShadow)">
-            <rect class="zone-box" x="0" y="0" width="188" height="78" rx="14" fill="#FFFFFF" stroke="#E6DFD5" stroke-width="1.5" />
-            <rect x="10" y="10" width="72" height="19" rx="9.5" fill="#F1F5F9" />
-            <text x="46" y="23" text-anchor="middle" font-size="9" font-weight="800" fill="#1E2D3D" data-svg="z4Badge">도보 7~10분</text>
-            <text x="176" y="23" text-anchor="end" font-size="10" font-weight="800" fill="#64748B" data-svg="z4Count">2곳</text>
-            <text x="12" y="45" font-size="12" font-weight="800" fill="#1E2D3D" data-svg="z4Title">서면 중심·심야거리</text>
-            <text x="12" y="63" font-size="9.5" fill="#64748B" data-svg="z4Subs">이재모피자(전포) · 공인주</text>
-          </g>
-        </svg>
-
-        <div class="zone-grid">
-          <button class="zone-btn" id="zoneBtn-nearExit" onclick="selectZone('nearExit')">
-            <span class="zone-btn-title" data-i18n="zoneBtnNearTitle">서면역 4번 출구 초근접</span>
-            <span class="zone-btn-sub" data-i18n="zoneBtnNearSub">도보 2~4분 · 4곳</span>
-          </button>
-          <button class="zone-btn" id="zoneBtn-bujeon" onclick="selectZone('bujeon')">
-            <span class="zone-btn-title" data-i18n="zoneBtnBujeonTitle">부전동·서면1번가</span>
-            <span class="zone-btn-sub" data-i18n="zoneBtnBujeonSub">도보 5~7분 · 3곳</span>
-          </button>
-          <button class="zone-btn" id="zoneBtn-jeonpo" onclick="selectZone('jeonpo')">
-            <span class="zone-btn-title" data-i18n="zoneBtnJeonpoTitle">전포 카페거리</span>
-            <span class="zone-btn-sub" data-i18n="zoneBtnJeonpoSub">도보 6~9분 · 6곳</span>
-          </button>
-          <button class="zone-btn" id="zoneBtn-nightlife" onclick="selectZone('nightlife')">
-            <span class="zone-btn-title" data-i18n="zoneBtnNightTitle">서면 중심·심야거리</span>
-            <span class="zone-btn-sub" data-i18n="zoneBtnNightSub">도보 7~10분 · 2곳</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <div class="status-bar" id="listTopAnchor">
-      <div class="status-count"><span data-i18n="statusPrefix">추천 웨이팅 맛집</span> <span id="visibleCount">15</span><span data-i18n="statusSuffix">곳</span></div>
-      <div class="status-tip" id="activeZoneLabel">전체 권역 보기</div>
+  <div class="wrap">
+    <div class="lang-bar" role="group" aria-label="Language Selector">
+      <button type="button" class="lang-btn active" data-lang="ko" onclick="setLanguage('ko')">🇰🇷 한국어</button>
+      <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇺🇸 EN</button>
+      <button type="button" class="lang-btn" data-lang="zh-CN" onclick="setLanguage('zh-CN')">🇨🇳 简体</button>
+      <button type="button" class="lang-btn" data-lang="zh-TW" onclick="setLanguage('zh-TW')">🇹🇼 繁體</button>
+      <button type="button" class="lang-btn" data-lang="ja" onclick="setLanguage('ja')">🇯🇵 日本語</button>
     </div>
 
-    <div id="cardsContainer"></div>
+    <header>
+      <span class="badge-top">LAONSTAY BUSAN GUIDE · 2026</span>
+      <h1 id="uiTitle">부산 2026 미쉐린 &amp; 캐치테이블 웨이팅 가이드</h1>
+      <p class="sub" id="uiSub">라온스테이 서면(서면역 4번 출구) 기준 · 서면 권역 &amp; 서면 외 부산 권역 통합 안내</p>
+      <div class="notice" id="uiNotice">
+        ※ 아래 구글 리뷰 건수, 소요 시간, 영업시간·휴무일은 참고용 기준입니다. 실제 방문 전 지도 링크를 눌러 최신 정보와 실시간 대기 현황을 확인해 주세요.
+      </div>
+    </header>
 
-    <div id="emptyState" class="empty-box">
-      <div class="empty-title" data-i18n="emptyTitle">선택하신 조건에 맞는 맛집이 없습니다</div>
-      <p class="empty-desc" data-i18n="emptyDesc">필터 조건이나 검색어를 초기화하고 15곳의 전체 웨이팅 맛집을 확인해 보세요.</p>
-      <button class="empty-reset-btn" onclick="resetAll()" data-i18n="emptyReset">전체 맛집 다시 보기</button>
+    <div class="controls">
+      <button class="tab active" data-region="all" id="tabAll" onclick="setRegion('all')">전체</button>
+      <button class="tab" data-region="seomyeon" id="tabSeomyeon" onclick="setRegion('seomyeon')">서면·전포 권역</button>
+      <button class="tab" data-region="outside" id="tabOutside" onclick="setRegion('outside')">서면 외 부산 권역</button>
+      <button class="chip" id="michelinChip" onclick="toggleMichelin()">2026 미쉐린만</button>
+      <button class="chip active" id="review100Chip" onclick="toggleReview100()">구글 리뷰 100건+</button>
+      <button class="sort-btn" id="sortReviewBtn" onclick="toggleSortReview()">정렬: 기본순</button>
+      <input id="q" class="search" type="search" placeholder="식당명, 권역, 메뉴, 영업시간, 휴무일 검색..." oninput="render()" />
     </div>
 
-    <footer class="hostel-footer">
-      <div class="footer-top">
-        <div>
-          <span class="footer-tag">LAONSTAY SEOMYEON</span>
-          <div class="footer-name" data-i18n="footerName">라온스테이 서면 (LAONSTAY Seomyeon)</div>
-          <div class="footer-addr" data-i18n="footerAddr">부산 부산진구 중앙대로 722-2 인근 · 서면역 4번 출구 도보 1분</div>
-        </div>
-        <div class="checkin-box">
-          <div class="checkin-item">
-            <span>CHECK-IN</span>
-            <strong>16:00</strong>
-          </div>
-          <div class="checkin-item">
-            <span>CHECK-OUT</span>
-            <strong>11:00</strong>
-          </div>
-        </div>
-      </div>
-      <div class="footer-note">
-        <span data-i18n="footerNote">※ 웨이팅 현황 및 브레이크타임은 매장 사정에 따라 변동될 수 있으니 방문 전 캐치테이블/지도를 확인해 주세요.</span>
-        <span>Guest Concierge Guide</span>
-      </div>
-    </footer>
-  </main>
-
-  <div class="floating-bar">
-    <div class="floating-left">
-      <div class="floating-icon">🗓️</div>
-      <div class="floating-info">
-        <div class="floating-title"><span data-i18n="floatingPrefix">내 웨이팅 코스</span> <span id="bottomSavedCount">0</span><span data-i18n="floatingSuffix">곳 선택됨</span></div>
-        <div class="floating-preview" id="bottomSavedPreview">우측 '코스 찜하기' 버튼을 눌러 나만의 맛집 일정을 모아보세요!</div>
-      </div>
-    </div>
-    <button class="floating-open-btn" onclick="openModal()" data-i18n="floatingOpen">코스 보기</button>
+    <div id="app"></div>
   </div>
 
-  <div id="itineraryModal" class="modal-backdrop" onclick="if(event.target === this) closeModal()">
-    <div class="modal-panel">
-      <div class="modal-header">
-        <div>
-          <div class="modal-title" data-i18n="modalTitle">❤️ 내 웨이팅 &amp; 예약 코스</div>
-          <div class="modal-sub" data-i18n="modalSub">라온스테이 서면 출발 · 카카오톡 공유용 일정 복사 지원</div>
-        </div>
-        <button class="modal-close-btn" onclick="closeModal()" aria-label="닫기">✕</button>
-      </div>
-      <div class="modal-body" id="savedModalList"></div>
-      <div class="modal-footer">
-        <button class="copy-itinerary-btn" onclick="copyItineraryText()" data-i18n="copyItinerary">📋 카카오톡 공유용 일정 텍스트 복사</button>
-        <button class="clear-all-btn" onclick="clearSavedAll()" data-i18n="clearAll">전체 비우기</button>
-      </div>
-    </div>
+  <div class="dock">
+    <span id="savedSummary">찜한 코스: 0곳</span>
+    <button id="copyBtn" onclick="copyCourse()">일정 복사</button>
   </div>
-
-  <div id="toast" class="toast">복사되었습니다!</div>
+  <div id="toast" class="toast"></div>
 
   <script>
-    const LANG_STORAGE_KEY = 'LAONSTAY_guide_lang';
+    const LANG_KEY = 'LAONSTAY_2026_michelin_lang';
     const SUPPORTED_LANGS = ['ko', 'en', 'zh-CN', 'zh-TW', 'ja'];
-
-    const RESTAURANTS = [
-      {
-        id: 1,
-        catKey: 'meat',
-        catTitle: '1. 육류·구이 & 다이닝 (사전 예약 및 웨이팅 필수)',
-        zoneKey: 'nearExit',
-        zoneName: '서면역 4번 출구 초근접',
-        walkMin: 3,
-        walkText: '도보 3분',
-        name: '설야멱 부산서면',
-        type: '한식 고기구이 레스토랑',
-        rating: '4.9',
-        price: '₩20,000-₩70,000',
-        address: '부산광역시 부산진구 서전로 27 2층 (서면역 4번 출구 인근)',
-        copyAddress: '부산광역시 부산진구 서전로 27',
-        hours: '월–금 16:00 – 00:30 / 토–일 11:30 – 00:30',
-        closedDay: '',
-        reason: '고급스러운 분위기와 직접 구워주는 서비스 덕분에 저녁 피크타임 및 주말 웨이팅이 잦으며, 라온스테이에서 도보 이동 동선이 가장 간결한 프리미엄 저녁 코스로 추천하기 좋습니다.',
-        badges: ['캐치테이블 예약추천', '직접구워줌', '출구초근접'],
-        under5: true,
-        noBreak: true,
-        lateNight: true,
-        lunchOpen: true,
-        sundayOpen: true
-      },
-      {
-        id: 2,
-        catKey: 'meat',
-        catTitle: '1. 육류·구이 & 다이닝 (사전 예약 및 웨이팅 필수)',
-        zoneKey: 'bujeon',
-        zoneName: '부전동·서면1번가',
-        walkMin: 6,
-        walkText: '도보 6분',
-        name: '복순쪽갈비 서면직영점',
-        type: '한식당 · 쪽갈비 전문',
-        rating: '5.0',
-        price: '₩20,000-₩80,000',
-        address: '부산광역시 부산진구 중앙대로691번가길 5 1층',
-        copyAddress: '부산광역시 부산진구 중앙대로691번가길 5',
-        hours: '월–금 16:00 – 00:30 / 토 15:30 – 01:00 / 일 15:30 – 24:00',
-        closedDay: '',
-        reason: '오픈 직후부터 원격 줄서기 대기가 빠르게 차는 곳으로, 한국식 구이 문화를 경험하고 싶은 국내외 투숙객에게 미리 앱 대기를 걸어두고 방문하도록 안내하기 좋습니다.',
-        badges: ['캐치테이블 원격줄서기', '오픈런웨이팅'],
-        under5: false,
-        noBreak: true,
-        lateNight: true,
-        lunchOpen: false,
-        sundayOpen: true
-      },
-      {
-        id: 3,
-        catKey: 'meat',
-        catTitle: '1. 육류·구이 & 다이닝 (사전 예약 및 웨이팅 필수)',
-        zoneKey: 'bujeon',
-        zoneName: '부전동·서면1번가',
-        walkMin: 6,
-        walkText: '도보 6분',
-        name: '고짚 서면본점',
-        type: '숯불구이/바베큐전문점',
-        rating: '4.8',
-        price: '₩30,000-₩70,000',
-        address: '부산광역시 부산진구 부전로 64',
-        copyAddress: '부산광역시 부산진구 부전로 64',
-        hours: '월–금 16:00 – 23:00 / 토–일 12:00 – 23:00',
-        closedDay: '',
-        reason: '주말 점심부터 저녁까지 꾸준한 대기 수요가 있으며, 고기 질과 짚불 풍미에 대한 방문객 만족도가 높아 실패 없는 한 끼를 원하는 게스트에게 적합합니다.',
-        badges: ['캐치테이블 원격줄서기', '주말점심영업'],
-        under5: false,
-        noBreak: true,
-        lateNight: false,
-        lunchOpen: true,
-        sundayOpen: true
-      },
-      {
-        id: 4,
-        catKey: 'meat',
-        catTitle: '1. 육류·구이 & 다이닝 (사전 예약 및 웨이팅 필수)',
-        zoneKey: 'jeonpo',
-        zoneName: '전포 카페거리',
-        walkMin: 8,
-        walkText: '도보 8분',
-        name: '두루미',
-        type: '한식 고기구이 · 퓨전전골',
-        rating: '4.6',
-        price: '₩20,000-₩30,000',
-        address: '부산광역시 부산진구 동천로132번길 20',
-        copyAddress: '부산광역시 부산진구 동천로132번길 20',
-        hours: '매일 16:00 – 24:00',
-        closedDay: '',
-        reason: '젊은 여행객과 트렌디한 로컬 맛집을 찾는 투숙객에게 인기가 높으며, 피크타임 웨이팅이 길어 체크인 전후 미리 대기 등록을 권장하면 만족도가 높습니다.',
-        badges: ['캐치테이블 원격줄서기', '100팀대기화제'],
-        under5: false,
-        noBreak: true,
-        lateNight: false,
-        lunchOpen: false,
-        sundayOpen: true
-      },
-      {
-        id: 5,
-        catKey: 'meat',
-        catTitle: '1. 육류·구이 & 다이닝 (사전 예약 및 웨이팅 필수)',
-        zoneKey: 'nearExit',
-        zoneName: '서면역 4번 출구 초근접',
-        walkMin: 4,
-        walkText: '도보 4분',
-        name: '안민 부산',
-        type: '아시아 다이닝 펍·구이',
-        rating: '5.0',
-        price: '₩20,000-₩70,000',
-        address: '부산광역시 부산진구 부전동 112-3',
-        copyAddress: '부산광역시 부산진구 부전동 112-3',
-        hours: '월–목 16:00 – 24:00 / 금–일 12:00 – 24:00',
-        closedDay: '',
-        reason: '숙소와 가까운 골목 안쪽에 위치해 조용하고 밀도 높은 식사 경험을 선호하는 커플·소규모 투숙객에게 사전 예약 코스로 추천하기 알맞습니다.',
-        badges: ['사전예약필수', '금토일점심오픈'],
-        under5: true,
-        noBreak: true,
-        lateNight: false,
-        lunchOpen: true,
-        sundayOpen: true
-      },
-      {
-        id: 6,
-        catKey: 'signature',
-        catTitle: '2. 줄 서서 먹는 서면·전포 시그니처 식사',
-        zoneKey: 'bujeon',
-        zoneName: '부전동·서면1번가',
-        walkMin: 6,
-        walkText: '도보 6분',
-        name: '이재모피자 서면중앙점',
-        type: '피자 전문점',
-        rating: '4.2',
-        price: '₩10,000-₩20,000',
-        address: '부산광역시 부산진구 중앙대로691번길 5 1F-2F',
-        copyAddress: '부산광역시 부산진구 중앙대로691번길 5',
-        hours: '월–토 10:00 – 21:10',
-        closedDay: '일요일 휴무',
-        reason: '부산 여행객이라면 한 번쯤 찾는 상징적인 맛집으로, 오전 11시 체크아웃 직후 점심 원격 줄서기를 활용해 방문하기 좋은 동선입니다.',
-        badges: ['캐치테이블 원격줄서기', '브레이크타임없음', '체크아웃점심'],
-        under5: false,
-        noBreak: true,
-        lateNight: false,
-        lunchOpen: true,
-        sundayOpen: false
-      },
-      {
-        id: 7,
-        catKey: 'signature',
-        catTitle: '2. 줄 서서 먹는 서면·전포 시그니처 식사',
-        zoneKey: 'nightlife',
-        zoneName: '서면 중심·심야거리',
-        walkMin: 7,
-        walkText: '도보 7분',
-        name: '이재모피자 서면전포점',
-        type: '피자 전문점',
-        rating: '4.6',
-        price: '₩10,000-₩20,000',
-        address: '부산광역시 부산진구 전포대로 207 1-2층',
-        copyAddress: '부산광역시 부산진구 전포대로 207',
-        hours: '월–토 10:00 – 21:10',
-        closedDay: '일요일 휴무',
-        reason: '서면중앙점과 대기 현황을 비교해 덜 붐비는 쪽으로 원격 줄서기를 걸 수 있어 투숙객에게 대안 지점으로 함께 안내하기 유용합니다.',
-        badges: ['캐치테이블 원격줄서기', '브레이크타임없음', '대안지점'],
-        under5: false,
-        noBreak: true,
-        lateNight: false,
-        lunchOpen: true,
-        sundayOpen: false
-      },
-      {
-        id: 8,
-        catKey: 'signature',
-        catTitle: '2. 줄 서서 먹는 서면·전포 시그니처 식사',
-        zoneKey: 'jeonpo',
-        zoneName: '전포 카페거리',
-        walkMin: 6,
-        walkText: '도보 6분',
-        name: '칸다소바 부산서면점',
-        type: '국수 전문점 · 마제소바',
-        rating: '4.3',
-        price: '₩10,000-₩20,000',
-        address: '부산광역시 부산진구 동천로 105',
-        copyAddress: '부산광역시 부산진구 동천로 105',
-        hours: '매일 11:30 – 15:00 / 17:00 – 21:30',
-        closedDay: '',
-        reason: '회전율이 비교적 빠르고 혼밥부터 2인 여행객까지 부담 없이 즐길 수 있어 전포동 산책 전후 가벼운 식사 코스로 인기가 많습니다.',
-        badges: ['혼밥추천', '빠른회전율', '점심저녁줄서기'],
-        under5: false,
-        noBreak: false,
-        lateNight: false,
-        lunchOpen: true,
-        sundayOpen: true
-      },
-      {
-        id: 9,
-        catKey: 'signature',
-        catTitle: '2. 줄 서서 먹는 서면·전포 시그니처 식사',
-        zoneKey: 'jeonpo',
-        zoneName: '전포 카페거리',
-        walkMin: 7,
-        walkText: '도보 7분',
-        name: '바오하우스',
-        type: '대만 레스토랑',
-        rating: '4.3',
-        price: '₩10,000-₩20,000',
-        address: '부산광역시 부산진구 서전로38번길 62-9',
-        copyAddress: '부산광역시 부산진구 서전로38번길 62-9',
-        hours: '월–금 11:00 – 15:00, 17:00 – 20:00 / 토–일 11:20 – 20:00',
-        closedDay: '',
-        reason: '이국적인 메뉴 구성과 전포 골목 특유의 감성 덕분에 전포 카페거리를 구경하는 투숙객들에게 점심 식사 장소로 호응이 높습니다.',
-        badges: ['전포사잇길', '동파육바오·우육면'],
-        under5: false,
-        noBreak: false,
-        lateNight: false,
-        lunchOpen: true,
-        sundayOpen: true
-      },
-      {
-        id: 10,
-        catKey: 'signature',
-        catTitle: '2. 줄 서서 먹는 서면·전포 시그니처 식사',
-        zoneKey: 'nearExit',
-        zoneName: '서면역 4번 출구 초근접',
-        walkMin: 3,
-        walkText: '도보 3분',
-        name: '융캉찌에 서면직영점',
-        type: '대만 레스토랑',
-        rating: '4.9',
-        price: '₩10,000-₩20,000',
-        address: '부산광역시 부산진구 서전로9번길 60',
-        copyAddress: '부산광역시 부산진구 서전로9번길 60',
-        hours: '매일 11:00 – 21:30',
-        closedDay: '',
-        reason: '브레이크타임 없이 운영되어 체크인 직후 애매한 오후 시간대에도 웨이팅 부담을 줄여 식사할 수 있다는 점이 큰 장점입니다.',
-        badges: ['브레이크타임없음', '오후체크인추천', '출구초근접'],
-        under5: true,
-        noBreak: true,
-        lateNight: false,
-        lunchOpen: true,
-        sundayOpen: true
-      },
-      {
-        id: 11,
-        catKey: 'pasta',
-        catTitle: '3. 파스타 & 심야 웨이팅 다이닝',
-        zoneKey: 'jeonpo',
-        zoneName: '전포 카페거리',
-        walkMin: 9,
-        walkText: '도보 9분',
-        name: '코르 파스타바',
-        type: '이탈리아 음식점 · 파스타바',
-        rating: '4.2',
-        price: '₩20,000-₩30,000',
-        address: '부산광역시 부산진구 동성로25번길 13 2층',
-        copyAddress: '부산광역시 부산진구 동성로25번길 13',
-        hours: '화–일 12:00 – 14:30 / 17:00 – 21:00',
-        closedDay: '월요일 휴무',
-        reason: '좌석 수가 제한적이라 사전 예약이 필수인 곳으로, 기념일이나 분위기 있는 저녁 식사를 찾는 투숙객에게 추천하기 좋습니다.',
-        badges: ['사전예약필수', '생면파스타·와인'],
-        under5: false,
-        noBreak: false,
-        lateNight: false,
-        lunchOpen: true,
-        sundayOpen: true
-      },
-      {
-        id: 12,
-        catKey: 'pasta',
-        catTitle: '3. 파스타 & 심야 웨이팅 다이닝',
-        zoneKey: 'jeonpo',
-        zoneName: '전포 카페거리',
-        walkMin: 7,
-        walkText: '도보 7분',
-        name: '판나',
-        type: '이탈리안 레스토랑',
-        rating: '4.9',
-        price: '₩10,000-₩20,000',
-        address: '부산광역시 부산진구 서전로38번길 62',
-        copyAddress: '부산광역시 부산진구 서전로38번길 62',
-        hours: '화–토 11:30 – 15:00, 17:00 – 22:00 / 일 11:30 – 15:00, 17:00 – 21:30',
-        closedDay: '월요일 휴무',
-        reason: '바오하우스 바로 인근에 위치해 전포 카페거리 핵심 골목에서 양식 점심·저녁을 찾는 게스트에게 안내하기 좋습니다.',
-        badges: ['예약·웨이팅인기', '수제뇨끼·파스타'],
-        under5: false,
-        noBreak: false,
-        lateNight: false,
-        lunchOpen: true,
-        sundayOpen: true
-      },
-      {
-        id: 13,
-        catKey: 'pasta',
-        catTitle: '3. 파스타 & 심야 웨이팅 다이닝',
-        zoneKey: 'nightlife',
-        zoneName: '서면 중심·심야거리',
-        walkMin: 9,
-        walkText: '도보 9분',
-        name: '공인주',
-        type: '한식·퓨전 요리주점',
-        rating: '4.8',
-        price: '₩20,000-₩30,000',
-        address: '부산광역시 부산진구 중앙대로680번가길 80-20 1층',
-        copyAddress: '부산광역시 부산진구 중앙대로680번가길 80-20',
-        hours: '일–목 17:00 – 02:00 / 금–토 17:00 – 03:00',
-        closedDay: '',
-        reason: '늦은 밤까지 영업해 저녁 식사 후 2차나 야식 겸 한잔을 원하는 투숙객들에게 세련된 로컬 주점으로 추천할 수 있습니다.',
-        badges: ['캐치테이블 원격줄서기', '새벽2~3시심야'],
-        under5: false,
-        noBreak: true,
-        lateNight: true,
-        lunchOpen: false,
-        sundayOpen: true
-      },
-      {
-        id: 14,
-        catKey: 'pasta',
-        catTitle: '3. 파스타 & 심야 웨이팅 다이닝',
-        zoneKey: 'nearExit',
-        zoneName: '서면역 4번 출구 초근접',
-        walkMin: 2,
-        walkText: '도보 2분',
-        name: '야스마루 쇼쿠도',
-        type: '일본 음식점 · 심야식당',
-        rating: '4.2',
-        price: '₩10,000-₩60,000',
-        address: '부산광역시 부산진구 중앙대로756번길 24',
-        copyAddress: '부산광역시 부산진구 중앙대로756번길 24',
-        hours: '월–토 12:00 – 22:00',
-        closedDay: '일요일 휴무',
-        reason: '라온스테이 인근 블록에 자리해 도보 이동이 매우 편리하며, 특색 있는 일식 다이닝을 찾는 투숙객에게 만족도가 높습니다.',
-        badges: ['브레이크타임없음', '숙소인접블록'],
-        under5: true,
-        noBreak: true,
-        lateNight: false,
-        lunchOpen: true,
-        sundayOpen: false
-      },
-      {
-        id: 15,
-        catKey: 'signature',
-        catTitle: '2. 줄 서서 먹는 서면·전포 시그니처 식사',
-        zoneKey: 'jeonpo',
-        zoneName: '전포 카페거리',
-        walkMin: 7,
-        walkText: '도보 7분',
-        name: '안목 서면점',
-        type: '한식당 · 돼지국밥 전문',
-        rating: '4.5',
-        price: '₩10,000-₩20,000',
-        address: '부산광역시 부산진구 서면로 10 1층 (전포·서면 권역)',
-        copyAddress: '부산광역시 부산진구 서면로 10',
-        hours: '매일 10:00 – 22:00 (라스트오더 21:00)',
-        closedDay: '',
-        reason: '브레이크타임 없이 아침·점심·저녁 시간대 모두 활용하기 좋고, 부산 대표 국밥 메뉴를 깔끔하게 즐길 수 있어 체크아웃 식사나 가족·해외 투숙객에게 안내하기 좋은 맛집입니다.',
-        badges: ['캐치테이블 원격줄서기', '브레이크타임없음', '돼지국밥'],
-        under5: false,
-        noBreak: true,
-        lateNight: false,
-        lunchOpen: true,
-        sundayOpen: true
-      }
-    ];
 
     const I18N = {
       ko: {
         htmlLang: 'ko',
-        pageTitle: '라온스테이 서면 | 웨이팅 & 예약 맛집 15선 가이드',
-        brandBadge: '📍 LAONSTAY SEOMYEON · EXIT 4',
-        appTitle: '라온스테이 웨이팅 & 예약 맛집 15선',
-        appSubtitle: '서면역 4번 출구 출발 · 캐치테이블 원격줄서기 & 로컬 핫플 가이드',
-        savedBtn: '내 코스',
-        searchPlaceholder: '가게명, 메뉴(쪽갈비, 피자, 마제소바, 우육면, 돼지국밥, 파스타) 검색...',
-        catAll: '전체 (15)',
-        catMeat: '육류·구이 & 다이닝 (5)',
-        catSignature: '시그니처 식사 (6)',
-        catPasta: '파스타 & 심야 다이닝 (4)',
-        quickLabel: '맞춤 필터:',
-        filterUnder5: '⚡ 도보 5분 이내 초근접',
-        filterNoBreak: '⏱️ 브레이크타임 없음',
-        filterLateNight: '🌙 심야 영업(새벽까지)',
-        filterLunchOpen: '☀️ 점심 가능(11~12시 오픈)',
-        filterSundayOpen: '📅 일요일 영업',
-        resetBtn: '초기화',
-        mapTitle: '라온스테이 출발 · 4대 웨이팅 권역 도보 맵',
-        mapHint: '구역 터치 시 필터링',
-        zoneBtnNearTitle: '서면역 4번 출구 초근접',
-        zoneBtnNearSub: '도보 2~4분 · 4곳',
-        zoneBtnBujeonTitle: '부전동·서면1번가',
-        zoneBtnBujeonSub: '도보 5~7분 · 3곳',
-        zoneBtnJeonpoTitle: '전포 카페거리',
-        zoneBtnJeonpoSub: '도보 6~9분 · 6곳',
-        zoneBtnNightTitle: '서면 중심·심야거리',
-        zoneBtnNightSub: '도보 7~10분 · 2곳',
-        statusPrefix: '추천 웨이팅 맛집',
-        statusSuffix: '곳',
-        emptyTitle: '선택하신 조건에 맞는 맛집이 없습니다',
-        emptyDesc: '필터 조건이나 검색어를 초기화하고 15곳의 전체 웨이팅 맛집을 확인해 보세요.',
-        emptyReset: '전체 맛집 다시 보기',
-        footerName: '라온스테이 서면 (LAONSTAY Seomyeon)',
-        footerAddr: '부산 부산진구 중앙대로 722-2 인근 · 서면역 4번 출구 도보 1분',
-        footerNote: '※ 웨이팅 현황 및 브레이크타임은 매장 사정에 따라 변동될 수 있으니 방문 전 캐치테이블/지도를 확인해 주세요.',
-        floatingPrefix: '내 웨이팅 코스',
-        floatingSuffix: '곳 선택됨',
-        floatingPreviewEmpty: "우측 '코스 찜' 버튼을 눌러 나만의 맛집 일정을 모아보세요!",
-        floatingOpen: '코스 보기',
-        modalTitle: '❤️ 내 웨이팅 & 예약 코스',
-        modalSub: '라온스테이 서면 출발 · 카카오톡 공유용 일정 복사 지원',
-        copyItinerary: '📋 카카오톡 공유용 일정 텍스트 복사',
-        clearAll: '전체 비우기',
-        reasonLabel: '✨ 라온스테이 컨시어지 추천 이유',
-        copyAddrBtn: '주소복사',
-        savedLabel: '찜완료',
-        saveLabel: '코스 찜',
-        catchtableBtn: '🍽️ 캐치테이블 검색',
-        naverBtn: 'N 네이버 길찾기',
-        googleBtn: '🗺️ 구글 지도',
-        walkPrefix: '도보',
-        walkUnit: '분',
-        emptyModalTitle: '아직 찜한 웨이팅 맛집이 없습니다',
-        emptyModalDesc: "맛집 카드 우측 상단의 '코스 찜' 버튼을 눌러<br/>라온스테이 투숙 기간 중 방문할 맛집 코스를 만들어 보세요!",
-        delBtn: '삭제',
-        toastAdded: (name) => `'${name}' 내 코스에 추가했습니다!`,
-        toastRemoved: (name) => `'${name}' 내 코스에서 제외했습니다.`,
-        toastCleared: '내 웨이팅 코스를 모두 비웠습니다.',
-        toastCopyFail: '복사에 실패했습니다. 직접 복사해 주세요.',
-        toastAddrCopied: (name) => `[${name}] 주소가 복사되었습니다!`,
-        toastNeedSave: '먼저 가고 싶은 맛집을 코스 찜하기 해주세요!',
-        toastCourseCopied: '카카오톡 공유용 맛집 일정이 복사되었습니다!',
-        shareHeader: '🏠 [라온스테이 서면] 서면·전포 웨이팅 맛집 코스',
-        shareStart: '출발: 서면역 4번 출구 라온스테이',
-        shareAddr: '주소',
-        shareHours: '영업',
-        zones: {
-          all: '전체 권역 보기',
-          nearExit: '서면역 4번 출구 초근접 (도보 2~4분)',
-          bujeon: '부전동·서면1번가 (도보 5~7분)',
-          jeonpo: '전포 카페거리 (도보 6~9분)',
-          nightlife: '서면 중심·심야거리 (도보 7~10분)'
-        },
-        categories: {
-          meat: '1. 육류·구이 & 다이닝 (사전 예약 및 웨이팅 필수)',
-          signature: '2. 줄 서서 먹는 서면·전포 시그니처 식사',
-          pasta: '3. 파스타 & 심야 웨이팅 다이닝'
-        },
-        svg: {
-          roadJungang: '중앙대로',
-          roadSeojeon: '서전로 라인',
-          exit4Title: '서면역 4번 출구',
-          exit4Sub: '중앙대로 722-2 인근',
-          hubTitle: '🏠 라온스테이 서면',
-          hubSub: '출발 기준점 (BASECAMP)',
-          z1Badge: '도보 2~4분',
-          z1Count: '4곳',
-          z1Title: '서면역 4번 출구 초근접',
-          z1Subs: '설야멱 · 안민 · 융캉찌에 · 야스마루',
-          z2Badge: '도보 5~7분',
-          z2Count: '3곳',
-          z2Title: '부전동·서면1번가',
-          z2Subs: '복순쪽갈비 · 고짚 · 이재모(중앙)',
-          z3Badge: '도보 6~9분',
-          z3Count: '6곳',
-          z3Title: '전포 카페거리 권역',
-          z3Subs: '안목 · 두루미 · 칸다소바 · 바오하우스 외 3',
-          z4Badge: '도보 7~10분',
-          z4Count: '2곳',
-          z4Title: '서면 중심·심야거리',
-          z4Subs: '이재모피자(전포) · 공인주'
-        }
+        pageTitle: '라온스테이 부산 | 2026 미쉐린 & 캐치테이블 웨이팅 가이드',
+        title: '부산 2026 미쉐린 & 캐치테이블 웨이팅 가이드',
+        sub: '라온스테이 서면(서면역 4번 출구) 기준 · 서면 권역 & 서면 외 부산 권역 통합 안내',
+        notice: '※ 아래 구글 리뷰 건수, 소요 시간, 영업시간·휴무일은 참고용 기준입니다. 실제 방문 전 지도 링크를 눌러 최신 정보와 실시간 대기 현황을 확인해 주세요.',
+        tabAll: '전체',
+        tabSeomyeon: '서면·전포 권역',
+        tabOutside: '서면 외 부산 권역',
+        michelinChip: '2026 미쉐린만',
+        review100Chip: '구글 리뷰 100건+',
+        sortDefault: '정렬: 기본순',
+        sortReviews: '정렬: 구글 리뷰 많은순',
+        searchPlaceholder: '식당명, 권역, 메뉴, 영업시간, 휴무일 검색...',
+        secSeomyeon: '서면·전포 권역',
+        secOutside: '서면 외 부산 권역',
+        emptyMsg: '조건에 맞는 식당이 없습니다.',
+        hoursLabel: '영업시간',
+        closedLabel: '정기휴무',
+        reviewBadge: (n) => `구글리뷰 ${n.toLocaleString()}건`,
+        waitBadge: '웨이팅·예약 체크',
+        saveBtn: '♡ 찜',
+        savedBtn: '♥ 찜됨',
+        btnCatch: '캐치테이블',
+        btnNaver: '네이버지도',
+        btnGoogle: '구글지도',
+        savedSummary: (n) => `찜한 코스: ${n}곳`,
+        copyBtn: '일정 복사',
+        toastEmpty: '먼저 코스에 식당을 담아주세요.',
+        toastCopied: '일정이 복사되었습니다.',
+        shareTitle: '[라온스테이 2026 부산 맛집 코스]',
+        shareReview: (n) => `구글리뷰 ${n.toLocaleString()}건`
       },
       en: {
         htmlLang: 'en',
-        pageTitle: 'LAONSTAY Seomyeon | 15 CatchTable Waiting & Reservation Spots',
-        brandBadge: '📍 LAONSTAY SEOMYEON · EXIT 4',
-        appTitle: '15 Waiting & Reservation Spots',
-        appSubtitle: 'From Seomyeon Station Exit 4 · CatchTable Queue & Local Guide',
-        savedBtn: 'My Course',
-        searchPlaceholder: 'Search name, menu (ribs, pizza, mazesoba, pork soup, pasta)...',
-        catAll: 'All (15)',
-        catMeat: 'Meat & Dining (5)',
-        catSignature: 'Signature Eats (6)',
-        catPasta: 'Pasta & Late Night (4)',
-        quickLabel: 'Filters:',
-        filterUnder5: '⚡ ≤5 min walk',
-        filterNoBreak: '⏱️ No break time',
-        filterLateNight: '🌙 Late night',
-        filterLunchOpen: '☀️ Lunch open',
-        filterSundayOpen: '📅 Open Sundays',
-        resetBtn: 'Reset',
-        mapTitle: 'From LAONSTAY · 4 Waiting Zones Walking Map',
-        mapHint: 'Tap a zone to filter',
-        zoneBtnNearTitle: 'Near Exit 4',
-        zoneBtnNearSub: '2–4 min · 4 spots',
-        zoneBtnBujeonTitle: 'Bujeon & 1st St.',
-        zoneBtnBujeonSub: '5–7 min · 3 spots',
-        zoneBtnJeonpoTitle: 'Jeonpo Cafe St.',
-        zoneBtnJeonpoSub: '6–9 min · 6 spots',
-        zoneBtnNightTitle: 'Central & Late Night',
-        zoneBtnNightSub: '7–10 min · 2 spots',
-        statusPrefix: 'Recommended Waiting Spots',
-        statusSuffix: '',
-        emptyTitle: 'No restaurants match your filters',
-        emptyDesc: 'Reset your filters or search keyword to view all 15 waiting spots.',
-        emptyReset: 'Show All 15 Spots',
-        footerName: 'LAONSTAY Seomyeon',
-        footerAddr: 'Near 722-2 Jungang-daero, Busanjin-gu · 1 min from Exit 4',
-        footerNote: '※ Waitlists and break times may change; check CatchTable or maps before visiting.',
-        floatingPrefix: 'My Waiting Course',
-        floatingSuffix: ' selected',
-        floatingPreviewEmpty: 'Tap "Save" on any card to build your Seomyeon food itinerary!',
-        floatingOpen: 'View Course',
-        modalTitle: '❤️ My Waiting & Reservation Course',
-        modalSub: 'Departing LAONSTAY Seomyeon · Copy shareable itinerary',
-        copyItinerary: '📋 Copy Shareable Itinerary',
-        clearAll: 'Clear All',
-        reasonLabel: '✨ LAONSTAY Concierge Pick',
-        copyAddrBtn: 'Copy Addr',
-        savedLabel: 'Saved',
-        saveLabel: 'Save',
-        catchtableBtn: '🍽️ CatchTable',
-        naverBtn: 'N Naver Map',
-        googleBtn: '🗺️ Google Map',
-        walkPrefix: '',
-        walkUnit: ' min walk',
-        emptyModalTitle: 'No saved waiting spots yet',
-        emptyModalDesc: 'Tap "Save" on any restaurant card to plan<br/>your dining route during your stay at LAONSTAY!',
-        delBtn: 'Remove',
-        toastAdded: (name) => `Added "${name}" to your course!`,
-        toastRemoved: (name) => `Removed "${name}" from your course.`,
-        toastCleared: 'Cleared all saved spots.',
-        toastCopyFail: 'Copy failed. Please copy manually.',
-        toastAddrCopied: (name) => `Copied address for [${name}]!`,
-        toastNeedSave: 'Save at least one restaurant first!',
-        toastCourseCopied: 'Copied shareable itinerary to clipboard!',
-        shareHeader: '🏠 [LAONSTAY Seomyeon] Waiting & Reservation Food Course',
-        shareStart: 'Start: LAONSTAY near Seomyeon Station Exit 4',
-        shareAddr: 'Address',
-        shareHours: 'Hours',
-        zones: {
-          all: 'All Zones',
-          nearExit: 'Near Exit 4 (2–4 min walk)',
-          bujeon: 'Bujeon & Seomyeon 1st St. (5–7 min walk)',
-          jeonpo: 'Jeonpo Cafe Street (6–9 min walk)',
-          nightlife: 'Central & Late Night (7–10 min walk)'
-        },
-        categories: {
-          meat: '1. Meat, Grill & Dining (Booking & Queue Recommended)',
-          signature: '2. Signature Seomyeon & Jeonpo Eats',
-          pasta: '3. Pasta & Late-Night Dining'
-        },
-        svg: {
-          roadJungang: 'Jungang-daero',
-          roadSeojeon: 'Seojeon-ro Line',
-          exit4Title: 'Seomyeon Exit 4',
-          exit4Sub: 'Near 722-2 Jungang-daero',
-          hubTitle: '🏠 LAONSTAY Seomyeon',
-          hubSub: 'START (BASECAMP)',
-          z1Badge: '2–4 min walk',
-          z1Count: '4 spots',
-          z1Title: 'Near Seomyeon Exit 4',
-          z1Subs: 'Seolyamyeok · Anmin · Yongkang · Yasumaru',
-          z2Badge: '5–7 min walk',
-          z2Count: '3 spots',
-          z2Title: 'Bujeon & 1st St.',
-          z2Subs: 'Boksun Ribs · Gojip · Leejaemo (Main)',
-          z3Badge: '6–9 min walk',
-          z3Count: '6 spots',
-          z3Title: 'Jeonpo Cafe Zone',
-          z3Subs: 'ANMOK · Durumi · Kandasoba · Bao House +3',
-          z4Badge: '7–10 min walk',
-          z4Count: '2 spots',
-          z4Title: 'Central & Late Night',
-          z4Subs: 'Leejaemo (Jeonpo) · Gonginju'
-        }
+        pageTitle: 'LAONSTAY Busan | 2026 Michelin & CatchTable Waiting Guide',
+        title: 'Busan 2026 Michelin & CatchTable Waiting Guide',
+        sub: 'From LAONSTAY Seomyeon (Exit 4) · Seomyeon & Greater Busan Guide',
+        notice: '※ Review counts, travel times, hours, and closed days are reference estimates. Verify live schedules and CatchTable waitlists via the map links before visiting.',
+        tabAll: 'All',
+        tabSeomyeon: 'Seomyeon & Jeonpo',
+        tabOutside: 'Outside Seomyeon',
+        michelinChip: '2026 Michelin Only',
+        review100Chip: 'Google Reviews 100+',
+        sortDefault: 'Sort: Default',
+        sortReviews: 'Sort: Most Reviews',
+        searchPlaceholder: 'Search restaurant, area, menu, hours, closed days...',
+        secSeomyeon: 'Seomyeon & Jeonpo Area',
+        secOutside: 'Greater Busan (Outside Seomyeon)',
+        emptyMsg: 'No restaurants match your filters.',
+        hoursLabel: 'Hours',
+        closedLabel: 'Closed',
+        reviewBadge: (n) => `${n.toLocaleString()} Google reviews`,
+        waitBadge: 'Queue / Booking Check',
+        saveBtn: '♡ Save',
+        savedBtn: '♥ Saved',
+        btnCatch: 'CatchTable',
+        btnNaver: 'Naver Map',
+        btnGoogle: 'Google Map',
+        savedSummary: (n) => `Saved Course: ${n}`,
+        copyBtn: 'Copy Route',
+        toastEmpty: 'Save at least one restaurant first.',
+        toastCopied: 'Itinerary copied to clipboard.',
+        shareTitle: '[LAONSTAY 2026 Busan Food Course]',
+        shareReview: (n) => `${n.toLocaleString()} Google reviews`
       },
       'zh-CN': {
         htmlLang: 'zh-CN',
-        pageTitle: '来安居西面 | 15家 CatchTable 排队与预约美食指南',
-        brandBadge: '📍 LAONSTAY SEOMYEON · EXIT 4',
-        appTitle: '来安居排队与预约美食 15 选',
-        appSubtitle: '西面站 4 号口出发 · CatchTable 远程排队与本地热门指南',
-        savedBtn: '我的路线',
-        searchPlaceholder: '搜索店名、菜品（猪排、披萨、拌面、猪肉汤饭、意面）...',
-        catAll: '全部 (15)',
-        catMeat: '烤肉与正餐 (5)',
-        catSignature: '人气招牌餐 (6)',
-        catPasta: '意面与深夜食堂 (4)',
-        quickLabel: '快捷筛选:',
-        filterUnder5: '⚡ 步行5分钟内',
-        filterNoBreak: '⏱️ 无午休',
-        filterLateNight: '🌙 深夜营业',
-        filterLunchOpen: '☀️ 午市营业',
-        filterSundayOpen: '📅 周日营业',
-        resetBtn: '重置',
-        mapTitle: '从民宿出发 · 4大排队商圈步行地图',
-        mapHint: '点击区域筛选',
-        zoneBtnNearTitle: '4号口超近商圈',
-        zoneBtnNearSub: '步行2~4分钟 · 4家',
-        zoneBtnBujeonTitle: '釜田·西面一番街',
-        zoneBtnBujeonSub: '步行5~7分钟 · 3家',
-        zoneBtnJeonpoTitle: '田浦咖啡街',
-        zoneBtnJeonpoSub: '步行6~9分钟 · 6家',
-        zoneBtnNightTitle: '中心与深夜商圈',
-        zoneBtnNightSub: '步行7~10分钟 · 2家',
-        statusPrefix: '推荐排队美食',
-        statusSuffix: '家',
-        emptyTitle: '没有符合条件的餐厅',
-        emptyDesc: '请重置筛选条件或搜索词，查看全部 15 家热门餐厅。',
-        emptyReset: '查看全部 15 家',
-        footerName: '来安居西面 (LAONSTAY Seomyeon)',
-        footerAddr: '釜山镇区中央大路 722-2 附近 · 西面站 4 号口步行 1 分钟',
-        footerNote: '※ 排队情况与休息时间可能因门店调整而变化，出发前请确认 CatchTable 或地图。',
-        floatingPrefix: '我的排队路线',
-        floatingSuffix: '家已选',
-        floatingPreviewEmpty: '点击卡片右侧“收藏”按钮，制定专属美食路线！',
-        floatingOpen: '查看路线',
-        modalTitle: '❤️ 我的排队与预约路线',
-        modalSub: '来安居西面出发 · 支持复制分享行程',
-        copyItinerary: '📋 复制可分享行程文本',
-        clearAll: '清空全部',
-        reasonLabel: '✨ 民宿礼宾推荐理由',
-        copyAddrBtn: '复制地址',
-        savedLabel: '已收藏',
-        saveLabel: '收藏',
-        catchtableBtn: '🍽️ CatchTable',
-        naverBtn: 'N Naver 导航',
-        googleBtn: '🗺️ Google 地图',
-        walkPrefix: '步行 ',
-        walkUnit: '分钟',
-        emptyModalTitle: '还没有收藏的排队餐厅',
-        emptyModalDesc: '点击餐厅卡片右上角的“收藏”按钮，<br/>规划入住来安居期间的美食行程吧！',
-        delBtn: '删除',
-        toastAdded: (name) => `已将“${name}”加入路线！`,
-        toastRemoved: (name) => `已从路线移除“${name}”。`,
-        toastCleared: '已清空所有收藏。',
-        toastCopyFail: '复制失败，请手动复制。',
-        toastAddrCopied: (name) => `已复制 [${name}] 地址！`,
-        toastNeedSave: '请先收藏至少一家餐厅！',
-        toastCourseCopied: '已复制行程文本到剪贴板！',
-        shareHeader: '🏠 [来安居西面] 西面·田浦排队美食路线',
-        shareStart: '出发：西面站 4 号口 来安居',
-        shareAddr: '地址',
-        shareHours: '营业',
-        zones: {
-          all: '查看全部商圈',
-          nearExit: '4号口超近商圈 (步行2~4分钟)',
-          bujeon: '釜田·西面一番街 (步行5~7分钟)',
-          jeonpo: '田浦咖啡街 (步行6~9分钟)',
-          nightlife: '中心与深夜商圈 (步行7~10分钟)'
-        },
-        categories: {
-          meat: '1. 烤肉与正餐（建议提前预约及排队）',
-          signature: '2. 西面·田浦人气招牌餐',
-          pasta: '3. 意面与深夜食堂'
-        },
-        svg: {
-          roadJungang: '中央大路',
-          roadSeojeon: '西田路方向',
-          exit4Title: '西面站 4 号口',
-          exit4Sub: '中央大路 722-2 附近',
-          hubTitle: '🏠 来安居西面',
-          hubSub: '出发点 (BASECAMP)',
-          z1Badge: '步行2~4分',
-          z1Count: '4家',
-          z1Title: '4号口超近商圈',
-          z1Subs: '雪夜觅 · 安民 · 永康街 · 安丸',
-          z2Badge: '步行5~7分',
-          z2Count: '3家',
-          z2Title: '釜田·西面一番街',
-          z2Subs: '福顺猪排 · 高集 · 李宰模(总店)',
-          z3Badge: '步行6~9分',
-          z3Count: '6家',
-          z3Title: '田浦咖啡街商圈',
-          z3Subs: '安木 · 鹤 · 坎达荞麦 · 刈包屋 等3家',
-          z4Badge: '步行7~10分',
-          z4Count: '2家',
-          z4Title: '中心与深夜商圈',
-          z4Subs: '李宰模(田浦) · 公仁酒'
-        }
+        pageTitle: '来安居釜山 | 2026 米其林与 CatchTable 排队美食指南',
+        title: '釜山 2026 米其林 & CatchTable 排队美食指南',
+        sub: '来安居西面（西面站 4 号口）出发 · 西面商圈 & 釜山其他热门商圈汇总',
+        notice: '※ 以下评论数、耗时、营业时间与公休日均为参考基准，出发前请点击地图确认最新营业安排与排队情况。',
+        tabAll: '全部',
+        tabSeomyeon: '西面·田浦商圈',
+        tabOutside: '西面以外釜山商圈',
+        michelinChip: '仅看 2026 米其林',
+        review100Chip: 'Google 评论 100+',
+        sortDefault: '排序：默认顺序',
+        sortReviews: '排序：Google 评论最多',
+        searchPlaceholder: '搜索餐厅名、商圈、菜品、营业时间、公休日...',
+        secSeomyeon: '西面·田浦商圈',
+        secOutside: '西面以外釜山商圈',
+        emptyMsg: '没有符合条件的餐厅。',
+        hoursLabel: '营业时间',
+        closedLabel: '公休日',
+        reviewBadge: (n) => `Google 评论 ${n.toLocaleString()} 条`,
+        waitBadge: '排队·预约确认',
+        saveBtn: '♡ 收藏',
+        savedBtn: '♥ 已收藏',
+        btnCatch: 'CatchTable',
+        btnNaver: 'Naver 地图',
+        btnGoogle: 'Google 地图',
+        savedSummary: (n) => `已选路线：${n} 家`,
+        copyBtn: '复制行程',
+        toastEmpty: '请先将餐厅加入路线。',
+        toastCopied: '行程已复制到剪贴板。',
+        shareTitle: '[来安居 2026 釜山美食路线]',
+        shareReview: (n) => `Google 评论 ${n.toLocaleString()} 条`
       },
       'zh-TW': {
         htmlLang: 'zh-TW',
-        pageTitle: '來安居西面 | 15家 CatchTable 排隊與預約美食指南',
-        brandBadge: '📍 LAONSTAY SEOMYEON · EXIT 4',
-        appTitle: '來安居排隊與預約美食 15 選',
-        appSubtitle: '西面站 4 號口出發 · CatchTable 遠端排隊與在地熱門指南',
-        savedBtn: '我的路線',
-        searchPlaceholder: '搜尋店名、餐點（豬排、披薩、拌麵、豬肉湯飯、義大利麵）...',
-        catAll: '全部 (15)',
-        catMeat: '燒肉與正餐 (5)',
-        catSignature: '人氣招牌餐 (6)',
-        catPasta: '義大利麵與深夜食堂 (4)',
-        quickLabel: '快速篩選:',
-        filterUnder5: '⚡ 步行5分鐘內',
-        filterNoBreak: '⏱️ 無午休',
-        filterLateNight: '🌙 深夜營業',
-        filterLunchOpen: '☀️ 午市營業',
-        filterSundayOpen: '📅 週日營業',
-        resetBtn: '重設',
-        mapTitle: '從民宿出發 · 4大排隊商圈步行地圖',
-        mapHint: '點擊區域篩選',
-        zoneBtnNearTitle: '4號口超近商圈',
-        zoneBtnNearSub: '步行2~4分鐘 · 4家',
-        zoneBtnBujeonTitle: '釜田·西面一番街',
-        zoneBtnBujeonSub: '步行5~7分鐘 · 3家',
-        zoneBtnJeonpoTitle: '田浦咖啡街',
-        zoneBtnJeonpoSub: '步行6~9分鐘 · 6家',
-        zoneBtnNightTitle: '中心與深夜商圈',
-        zoneBtnNightSub: '步行7~10分鐘 · 2家',
-        statusPrefix: '推薦排隊美食',
-        statusSuffix: '家',
-        emptyTitle: '沒有符合條件的餐廳',
-        emptyDesc: '請重設篩選條件或搜尋字詞，查看全部 15 家熱門餐廳。',
-        emptyReset: '查看全部 15 家',
-        footerName: '來安居西面 (LAONSTAY Seomyeon)',
-        footerAddr: '釜山鎮區中央大路 722-2 附近 · 西面站 4 號口步行 1 分鐘',
-        footerNote: '※ 排隊狀況與休息時間可能因門市調整而變動，出發前請確認 CatchTable 或地圖。',
-        floatingPrefix: '我的排隊路線',
-        floatingSuffix: '家已選',
-        floatingPreviewEmpty: '點擊卡片右側「收藏」按鈕，建立專屬美食路線！',
-        floatingOpen: '查看路線',
-        modalTitle: '❤️ 我的排隊與預約路線',
-        modalSub: '來安居西面出發 · 支援複製分享行程',
-        copyItinerary: '📋 複製可分享行程文字',
-        clearAll: '清空全部',
-        reasonLabel: '✨ 民宿禮賓推薦理由',
-        copyAddrBtn: '複製地址',
-        savedLabel: '已收藏',
-        saveLabel: '收藏',
-        catchtableBtn: '🍽️ CatchTable',
-        naverBtn: 'N Naver 導航',
-        googleBtn: '🗺️ Google 地圖',
-        walkPrefix: '步行 ',
-        walkUnit: '分鐘',
-        emptyModalTitle: '還沒有收藏的排隊餐廳',
-        emptyModalDesc: '點擊餐廳卡片右上角的「收藏」按鈕，<br/>規劃入住來安居期間的美食行程吧！',
-        delBtn: '刪除',
-        toastAdded: (name) => `已將「${name}」加入路線！`,
-        toastRemoved: (name) => `已從路線移除「${name}」。`,
-        toastCleared: '已清空所有收藏。',
-        toastCopyFail: '複製失敗，請手動複製。',
-        toastAddrCopied: (name) => `已複製 [${name}] 地址！`,
-        toastNeedSave: '請先收藏至少一家餐廳！',
-        toastCourseCopied: '已複製行程文字到剪貼簿！',
-        shareHeader: '🏠 [來安居西面] 西面·田浦排隊美食路線',
-        shareStart: '出發：西面站 4 號口 來安居',
-        shareAddr: '地址',
-        shareHours: '營業',
-        zones: {
-          all: '查看全部商圈',
-          nearExit: '4號口超近商圈 (步行2~4分鐘)',
-          bujeon: '釜田·西面一番街 (步行5~7分鐘)',
-          jeonpo: '田浦咖啡街 (步行6~9分鐘)',
-          nightlife: '中心與深夜商圈 (步行7~10分鐘)'
-        },
-        categories: {
-          meat: '1. 燒肉與正餐（建議提前預約及排隊）',
-          signature: '2. 西面·田浦人氣招牌餐',
-          pasta: '3. 義大利麵與深夜食堂'
-        },
-        svg: {
-          roadJungang: '中央大路',
-          roadSeojeon: '西田路方向',
-          exit4Title: '西面站 4 號口',
-          exit4Sub: '中央大路 722-2 附近',
-          hubTitle: '🏠 來安居西面',
-          hubSub: '出發點 (BASECAMP)',
-          z1Badge: '步行2~4分',
-          z1Count: '4家',
-          z1Title: '4號口超近商圈',
-          z1Subs: '雪夜覓 · 安民 · 永康街 · 安丸',
-          z2Badge: '步行5~7分',
-          z2Count: '3家',
-          z2Title: '釜田·西面一番街',
-          z2Subs: '福順豬排 · 高集 · 李宰模(總店)',
-          z3Badge: '步行6~9分',
-          z3Count: '6家',
-          z3Title: '田浦咖啡街商圈',
-          z3Subs: '安木 · 鶴 · 坎達蕎麥 · 刈包屋 等3家',
-          z4Badge: '步行7~10分',
-          z4Count: '2家',
-          z4Title: '中心與深夜商圈',
-          z4Subs: '李宰模(田浦) · 公仁酒'
-        }
+        pageTitle: '來安居釜山 | 2026 米其林與 CatchTable 排隊美食指南',
+        title: '釜山 2026 米其林 & CatchTable 排隊美食指南',
+        sub: '來安居西面（西面站 4 號口）出發 · 西面商圈 & 釜山其他熱門商圈彙整',
+        notice: '※ 以下評論數、耗時、營業時間與公休日均為參考基準，出發前請點擊地圖確認最新營業安排與排隊狀況。',
+        tabAll: '全部',
+        tabSeomyeon: '西面·田浦商圈',
+        tabOutside: '西面以外釜山商圈',
+        michelinChip: '僅看 2026 米其林',
+        review100Chip: 'Google 評論 100+',
+        sortDefault: '排序：預設順序',
+        sortReviews: '排序：Google 評論最多',
+        searchPlaceholder: '搜尋餐廳名、商圈、餐點、營業時間、公休日...',
+        secSeomyeon: '西面·田浦商圈',
+        secOutside: '西面以外釜山商圈',
+        emptyMsg: '沒有符合條件的餐廳。',
+        hoursLabel: '營業時間',
+        closedLabel: '公休日',
+        reviewBadge: (n) => `Google 評論 ${n.toLocaleString()} 則`,
+        waitBadge: '排隊·預約確認',
+        saveBtn: '♡ 收藏',
+        savedBtn: '♥ 已收藏',
+        btnCatch: 'CatchTable',
+        btnNaver: 'Naver 地圖',
+        btnGoogle: 'Google 地圖',
+        savedSummary: (n) => `已選路線：${n} 家`,
+        copyBtn: '複製行程',
+        toastEmpty: '請先將餐廳加入路線。',
+        toastCopied: '行程已複製到剪貼簿。',
+        shareTitle: '[來安居 2026 釜山美食路線]',
+        shareReview: (n) => `Google 評論 ${n.toLocaleString()} 則`
       },
       ja: {
         htmlLang: 'ja',
-        pageTitle: 'ラオンステイ西面 | CatchTableウェイティング＆予約グルメ15選',
-        brandBadge: '📍 LAONSTAY SEOMYEON · EXIT 4',
-        appTitle: 'ラオンステイ ウェイティング＆予約15選',
-        appSubtitle: '西面駅4番出口発 · CatchTable遠隔順番待ち＆ローカルガイド',
-        savedBtn: 'マイコース',
-        searchPlaceholder: '店名・メニュー（スペアリブ、ピザ、デジクッパ、パスタ）検索...',
-        catAll: 'すべて (15)',
-        catMeat: '肉・グリル＆ダイニング (5)',
-        catSignature: '定番シグネチャー (6)',
-        catPasta: 'パスタ＆深夜ダイニング (4)',
-        quickLabel: '絞り込み:',
-        filterUnder5: '⚡ 徒歩5分以内',
-        filterNoBreak: '⏱️ 中休みなし',
-        filterLateNight: '🌙 深夜営業',
-        filterLunchOpen: '☀️ ランチ営業',
-        filterSundayOpen: '📅 日曜営業',
-        resetBtn: 'リセット',
-        mapTitle: 'ラオンステイ発 · 4大ウェイティングエリア徒歩マップ',
-        mapHint: 'エリアタップで絞り込み',
-        zoneBtnNearTitle: '4番出口すぐ',
-        zoneBtnNearSub: '徒歩2〜4分 · 4店',
-        zoneBtnBujeonTitle: '釜田・西面一番街',
-        zoneBtnBujeonSub: '徒歩5〜7分 · 3店',
-        zoneBtnJeonpoTitle: '田浦カフェ通り',
-        zoneBtnJeonpoSub: '徒歩6〜9分 · 6店',
-        zoneBtnNightTitle: '中心・深夜エリア',
-        zoneBtnNightSub: '徒歩7〜10分 · 2店',
-        statusPrefix: 'おすすめウェイティング店',
-        statusSuffix: '店',
-        emptyTitle: '条件に合うお店が見つかりません',
-        emptyDesc: 'フィルターや検索語をリセットして全15店舗をご確認ください。',
-        emptyReset: '全15店舗を表示',
-        footerName: 'ラオンステイ西面 (LAONSTAY Seomyeon)',
-        footerAddr: '釜山鎮区中央大路722-2付近 · 西面駅4番出口 徒歩1分',
-        footerNote: '※ 待ち状況や休憩時間は店舗事情により変更される場合があります。事前にご確認ください。',
-        floatingPrefix: 'マイコース',
-        floatingSuffix: '店選択中',
-        floatingPreviewEmpty: 'カードの「保存」をタップして自分だけのグルメコースを作成！',
-        floatingOpen: 'コースを見る',
-        modalTitle: '❤️ マイウェイティング＆予約コース',
-        modalSub: 'ラオンステイ西面発 · 共有用テキストコピー対応',
-        copyItinerary: '📋 共有用スケジュールをコピー',
-        clearAll: 'すべて削除',
-        reasonLabel: '✨ ラオンステイ コンシェルジュ推薦理由',
-        copyAddrBtn: '住所コピー',
-        savedLabel: '保存済み',
-        saveLabel: '保存',
-        catchtableBtn: '🍽️ CatchTable',
-        naverBtn: 'N Naverルート',
-        googleBtn: '🗺️ Googleマップ',
-        walkPrefix: '徒歩',
-        walkUnit: '分',
-        emptyModalTitle: '保存されたお店はまだありません',
-        emptyModalDesc: 'カード右上の「保存」をタップして、<br/>滞在中のグルメコースを作りましょう！',
-        delBtn: '削除',
-        toastAdded: (name) => `「${name}」をコースに追加しました！`,
-        toastRemoved: (name) => `「${name}」をコースから削除しました。`,
-        toastCleared: '保存したコースをすべて削除しました。',
-        toastCopyFail: 'コピーに失敗しました。手動でコピーしてください。',
-        toastAddrCopied: (name) => `[${name}] の住所をコピーしました！`,
-        toastNeedSave: '先に気になるお店を保存してください！',
-        toastCourseCopied: 'スケジュールをクリップボードにコピーしました！',
-        shareHeader: '🏠 [ラオンステイ西面] 西面・田浦ウェイティンググルメコース',
-        shareStart: '出発：西面駅4番出口 ラオンステイ',
-        shareAddr: '住所',
-        shareHours: '営業',
-        zones: {
-          all: '全エリア表示',
-          nearExit: '西面駅4番出口すぐ (徒歩2〜4分)',
-          bujeon: '釜田・西面一番街 (徒歩5〜7分)',
-          jeonpo: '田浦カフェ通り (徒歩6〜9分)',
-          nightlife: '中心・深夜エリア (徒歩7〜10分)'
-        },
-        categories: {
-          meat: '1. 肉・グリル＆ダイニング（事前予約・順番待ち推奨）',
-          signature: '2. 西面・田浦の定番シグネチャーグルメ',
-          pasta: '3. パスタ＆深夜ダイニング'
-        },
-        svg: {
-          roadJungang: '中央大路',
-          roadSeojeon: '西田路ライン',
-          exit4Title: '西面駅4番出口',
-          exit4Sub: '中央大路722-2付近',
-          hubTitle: '🏠 ラオンステイ西面',
-          hubSub: '出発地点 (BASECAMP)',
-          z1Badge: '徒歩2〜4分',
-          z1Count: '4店',
-          z1Title: '4番出口すぐ',
-          z1Subs: 'ソリャミョク · アンミン · ヨンカン · ヤスマル',
-          z2Badge: '徒歩5〜7分',
-          z2Count: '3店',
-          z2Title: '釜田・西面一番街',
-          z2Subs: 'ポクスン · コジプ · イジェモ(本店)',
-          z3Badge: '徒歩6〜9分',
-          z3Count: '6店',
-          z3Title: '田浦カフェ通り',
-          z3Subs: 'アンモク · トゥルミ · カンダそば · パオハウス 他3',
-          z4Badge: '徒歩7〜10分',
-          z4Count: '2店',
-          z4Title: '中心・深夜エリア',
-          z4Subs: 'イジェモ(田浦) · コンインジュ'
-        }
+        pageTitle: 'ラオンステイ釜山 | 2026 ミシュラン＆CatchTable ウェイティングガイド',
+        title: '釜山 2026 ミシュラン＆CatchTable ウェイティングガイド',
+        sub: 'ラオンステイ西面（西面駅4番出口）基準 · 西面エリア＆釜山全域グルメ案内',
+        notice: '※ クチコミ件数・所要時間・営業時間・定休日は参考目安です。訪問前に地図リンクで最新情報と待ち状況をご確認ください。',
+        tabAll: 'すべて',
+        tabSeomyeon: '西面・田浦エリア',
+        tabOutside: '西面以外の釜山エリア',
+        michelinChip: '2026 ミシュランのみ',
+        review100Chip: 'Googleクチコミ 100件+',
+        sortDefault: '並び替え：標準順',
+        sortReviews: '並び替え：クチコミ多い順',
+        searchPlaceholder: '店名・エリア・メニュー・営業時間・定休日検索...',
+        secSeomyeon: '西面・田浦エリア',
+        secOutside: '西面以外の釜山エリア',
+        emptyMsg: '条件に一致するお店がありません。',
+        hoursLabel: '営業時間',
+        closedLabel: '定休日',
+        reviewBadge: (n) => `Googleクチコミ ${n.toLocaleString()}件`,
+        waitBadge: '待ち・予約確認',
+        saveBtn: '♡ 保存',
+        savedBtn: '♥ 保存済',
+        btnCatch: 'CatchTable',
+        btnNaver: 'Naverマップ',
+        btnGoogle: 'Googleマップ',
+        savedSummary: (n) => `保存コース：${n}店`,
+        copyBtn: '日程コピー',
+        toastEmpty: '先にコースへお店を追加してください。',
+        toastCopied: '日程をコピーしました。',
+        shareTitle: '[ラオンステイ 2026 釜山グルメコース]',
+        shareReview: (n) => `Googleクチコミ ${n.toLocaleString()}件`
       }
     };
 
-    const SPOT_I18N = {
+    const SPOTS = [
+      { id: 1, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 9분', hours: '17:30–23:30 (일 17:00–22:00)', closed: '월요일 정기휴무', name: '코르 파스타바', michelin: '2026 미쉐린 선정', wait: true, googleReviews: 140, category: '이탈리안·파스타바', addr: '부산진구 동성로25번길 13 2층', note: '전포 권역 2026 미쉐린 셀렉티드 등재, 좌석 적어 사전 예약 권장.' },
+      { id: 2, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 7분', hours: '11:30–21:30 (B/T 15:00–17:00)', closed: '연중무휴(변동 공지 확인)', name: '바오하우스', michelin: '2026 미쉐린 선정', wait: true, googleReviews: 620, category: '대만음식', addr: '부산진구 서전로38번길 62-9', note: '전포 권역 2026 미쉐린 셀렉티드 등재, 우육면·바오 대기 잦음.' },
+      { id: 3, region: 'seomyeon', area: '부전·서면', travelTime: '도보 약 4분', hours: '17:00–24:00', closed: '일요일 정기휴무', name: '야키토리 온정', michelin: '2026 미쉐린 빕 구르망', wait: true, googleReviews: 95, category: '야키토리', addr: '부산진구 부전동 일대', note: '2026 미쉐린 빕 구르망 등재, 저녁 시간대 예약·대기 확인 필요.' },
+      { id: 4, region: 'seomyeon', area: '서면', travelTime: '도보 약 6분', hours: '11:00–21:30', closed: '연중무휴(명절 확인)', name: '이재모피자 서면중앙점', michelin: '', wait: true, googleReviews: 1850, category: '피자', addr: '부산진구 중앙대로691번길 5', note: '캐치테이블 웨이팅 상위권 단골 언급 매장, 서면 1차 후보.' },
+      { id: 5, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 6분', hours: '16:00–24:00', closed: '연중무휴(변동 공지 확인)', name: '고짚 서면본점', michelin: '', wait: true, googleReviews: 310, category: '숯불구이', addr: '부산진구 부전로 64', note: '원격줄서기 수요가 높은 서면 숯불구이 매장.' },
+
+      { id: 18, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 3분', hours: '16:00–23:00', closed: '연중무휴(변동 공지 확인)', name: '설야멱 부산서면', michelin: '', wait: true, googleReviews: 480, category: '한식 고기구이', addr: '부산진구 서전로 27 2층', note: '서면역 4번 출구 초근접, 직원 그릴링과 저녁 피크타임 예약·웨이팅 인기 매장.' },
+      { id: 19, region: 'seomyeon', area: '부전·서면', travelTime: '도보 약 6분', hours: '12:00–23:00 (B/T 15:00–17:00)', closed: '연중무휴(변동 공지 확인)', name: '복순쪽갈비 서면직영점', michelin: '', wait: true, googleReviews: 540, category: '쪽갈비 전문', addr: '부산진구 중앙대로691번가길 5 1층', note: '오픈 직후 캐치테이블 원격줄서기 대기가 빠르게 차는 서면 대표 쪽갈비집.' },
+      { id: 20, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 8분', hours: '16:30–23:30', closed: '연중무휴(변동 공지 확인)', name: '두루미', michelin: '', wait: true, googleReviews: 390, category: '한식 고기구이·퓨전전골', addr: '부산진구 동천로132번길 20', note: '전포 권역 피크타임 100팀 안팎 대기로 유명한 트렌디 한식 구이·전골 매장.' },
+      { id: 21, region: 'seomyeon', area: '부전·서면', travelTime: '도보 약 4분', hours: '17:00–01:00', closed: '수요일 정기휴무', name: '안민 부산', michelin: '', wait: true, googleReviews: 210, category: '아시아 다이닝 펍·구이', addr: '부산진구 부전동 112-3', note: '라온스테이 인근 골목의 차분한 분위기 다이닝, 사전 예약 방문 권장.' },
+      { id: 22, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 7분', hours: '11:00–21:30', closed: '연중무휴(명절 확인)', name: '이재모피자 서면전포점', michelin: '', wait: true, googleReviews: 1420, category: '피자', addr: '부산진구 전포대로 207 1-2층', note: '서면중앙점과 원격줄서기 대기 팀 수를 비교해 선택하기 좋은 전포대로 지점.' },
+      { id: 23, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 6분', hours: '11:00–21:00 (B/T 15:30–17:00)', closed: '연중무휴(변동 공지 확인)', name: '칸다소바 부산서면점', michelin: '', wait: true, googleReviews: 890, category: '마제소바·국수', addr: '부산진구 동천로 105', note: '점심·저녁 줄 서는 마제소바 전문점, 회전율이 빨라 1~2인 방문에 적합.' },
+      { id: 24, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 3분', hours: '11:30–22:00 (브레이크타임 없음)', closed: '연중무휴(변동 공지 확인)', name: '융캉찌에 서면직영점', michelin: '', wait: true, googleReviews: 340, category: '대만음식·우육면', addr: '부산진구 서전로9번길 60', note: '브레이크타임 없이 운영되어 오후 체크인 직후 식사 코스로 활용하기 좋음.' },
+      { id: 25, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 7분', hours: '12:00–22:00 (B/T 15:00–17:00)', closed: '화요일 정기휴무', name: '판나', michelin: '', wait: true, googleReviews: 260, category: '이탈리안·파스타', addr: '부산진구 서전로38번길 62', note: '전포 카페거리 핵심 골목의 수제 뇨끼·파스타 인기 매장, 예약 및 웨이팅 잦음.' },
+      { id: 26, region: 'seomyeon', area: '서면 중심', travelTime: '도보 약 9분', hours: '18:00–03:00', closed: '연중무휴(변동 공지 확인)', name: '공인주', michelin: '', wait: true, googleReviews: 320, category: '한식·퓨전 요리주점', addr: '부산진구 중앙대로680번가길 80-20 1층', note: '새벽 2~3시까지 운영하는 심야 웨이팅 주점, 저녁 2차 및 야식 코스로 인기.' },
+      { id: 27, region: 'seomyeon', area: '서면·전포', travelTime: '도보 약 7분', hours: '09:00–22:00 (브레이크타임 없음)', closed: '연중무휴(변동 공지 확인)', name: '안목 서면점', michelin: '', wait: true, googleReviews: 680, category: '돼지국밥 전문', addr: '부산진구 서면로 10 1층', note: '브레이크타임 없는 깔끔한 국밥 맛집, 캐치테이블 원격줄서기 지원.' },
+
+      { id: 6, region: 'outside', area: '해운대 달맞이', travelTime: '지하철+버스 약 45분 (택시 약 30분)', hours: '12:00–22:00 (B/T 15:00–17:30)', closed: '수요일 정기휴무', name: '피오또 (Fiotto)', michelin: '2026 미쉐린 1스타·그린스타', wait: true, googleReviews: 230, category: '이탈리안', addr: '해운대구 달맞이길', note: '2026 부산 1스타 및 유일 그린스타, 사전 예약 필수.' },
+      { id: 7, region: 'outside', area: '수영·광안', travelTime: '지하철 2호선+도보 약 25분', hours: '12:00–22:00 (B/T 15:00–18:00)', closed: '월·화요일 정기휴무', name: '르도레 (Le DORER)', michelin: '2026 미쉐린 1스타', wait: true, googleReviews: 165, category: '컨템포러리', addr: '수영구 광안리 일대', note: '2026 신규 1스타 승급 레스토랑, 캐치테이블 예약 확인.' },
+      { id: 8, region: 'outside', area: '해운대 중동', travelTime: '지하철 2호선+도보 약 40분', hours: '17:30–22:30 (예약제)', closed: '일·월요일 정기휴무', name: '모리 (Mori)', michelin: '2026 미쉐린 1스타', wait: true, googleReviews: 290, category: '일식 테이스팅', addr: '해운대구 중동', note: '2026 미쉐린 1스타 유지, 코스 예약 위주.' },
+      { id: 9, region: 'outside', area: '해운대 달맞이', travelTime: '지하철+버스 약 45분 (택시 약 30분)', hours: '12:00–22:00 (B/T 15:00–18:00)', closed: '화요일 정기휴무', name: '팔레트 (Palette)', michelin: '2026 미쉐린 1스타', wait: true, googleReviews: 240, category: '프렌치 컨템포러리', addr: '해운대구 달맞이길', note: '2026 미쉐린 1스타 유지, 전망·코스 예약 권장.' },
+      { id: 10, region: 'outside', area: '수영·광안', travelTime: '지하철 2호선+도보 약 22분', hours: '08:30–21:30', closed: '연중무휴(변동 공지 확인)', name: '안목 (광안)', michelin: '2026 미쉐린 빕 구르망', wait: true, googleReviews: 1120, category: '돼지국밥', addr: '수영구 광안동', note: '2026 빕 구르망 등재 국밥집, 식사 피크 웨이팅 주의.' },
+      { id: 11, region: 'outside', area: '남구 용호동', travelTime: '지하철+버스 약 35분 (택시 약 20분)', hours: '09:00–21:00', closed: '월요일 정기휴무', name: '합천국밥집', michelin: '2026 미쉐린 빕 구르망', wait: true, googleReviews: 980, category: '돼지국밥', addr: '남구 용호동', note: '2026 빕 구르망 등재, 가성비 로컬 국밥.' },
+      { id: 12, region: 'outside', area: '사하구 하단', travelTime: '지하철 1호선+도보 약 32분', hours: '09:30–20:30', closed: '일요일 정기휴무', name: '정짓간', michelin: '2026 미쉐린 빕 구르망', wait: true, googleReviews: 410, category: '돼지국밥', addr: '사하구 하단동', note: '2026 빕 구르망 등재 국밥집.' },
+      { id: 13, region: 'outside', area: '수영·광안', travelTime: '지하철 2호선+도보 약 22분', hours: '10:00–20:30', closed: '수요일 정기휴무', name: '한월관', michelin: '2026 미쉐린 빕 구르망', wait: false, googleReviews: 210, category: '곰탕', addr: '수영구 광안동', note: '2026 빕 구르망 등재 곰탕 전문점.' },
+      { id: 14, region: 'outside', area: '해운대', travelTime: '지하철 2호선+도보 약 38분', hours: '11:00–22:00 (B/T 15:30–17:00)', closed: '연중무휴(변동 공지 확인)', name: '해목', michelin: '2026 미쉐린 빕 구르망', wait: true, googleReviews: 3400, category: '장어덮밥', addr: '해운대구', note: '2026 빕 구르망 등재, 웨이팅이 잦은 대표 매장.' },
+      { id: 15, region: 'outside', area: '수영·광안', travelTime: '지하철 2호선+도보 약 25분', hours: '11:30–21:30 (B/T 15:00–17:00)', closed: '화요일 정기휴무', name: '도쿄밥상', michelin: '2026 미쉐린 빕 구르망', wait: true, googleReviews: 530, category: '장어덮밥', addr: '수영구 광안리', note: '2026 빕 구르망 등재 일식당.' },
+      { id: 16, region: 'outside', area: '영도', travelTime: '지하철 1호선+버스 약 35분 (택시 약 22분)', hours: '11:30–21:00 (B/T 15:00–17:30)', closed: '월·화요일 정기휴무', name: 'ARP', michelin: '2026 미쉐린 빕 구르망', wait: false, googleReviews: 185, category: '비건', addr: '영도구', note: '2026 빕 구르망 등재 비건 레스토랑.' },
+      { id: 17, region: 'outside', area: '동구·초량', travelTime: '지하철 1호선+도보 약 18분', hours: '10:30–21:30', closed: '연중무휴(명절 확인)', name: '이재모피자 부산역점', michelin: '', wait: true, googleReviews: 2650, category: '피자', addr: '동구 중앙대로', note: '캐치테이블 웨이팅 상위권 언급 지점.' }
+    ];
+
+    const SPOT_TR = {
       1: {
-        en: { name: 'Seolyamyeok Busan Seomyeon', type: 'Korean Beef Grill', address: '2F, 27 Seojeon-ro, Busanjin-gu (Near Exit 4)', hours: 'Mon–Fri 16:00–00:30 / Sat–Sun 11:30–00:30', closedDay: '', reason: 'Frequent dinner and weekend queues with tableside grilling and upscale ambiance. The shortest walk from LAONSTAY for a premium evening meal.', badges: ['Booking Recommended', 'Tableside Grill', 'Ultra-Close'] },
-        'zh-CN': { name: '雪夜觅 釜山西面', type: '韩式炭火烤牛肉', address: '釜山镇区西田路 27 2层（4号口附近）', hours: '周一–周五 16:00–00:30 / 周六–周日 11:30–00:30', closedDay: '', reason: '氛围高端且全程代烤，晚餐高峰和周末常需排队。距离民宿步行路线最短的高品质晚餐选择。', badges: ['建议预约', '专人代烤', '极近民宿'] },
-        'zh-TW': { name: '雪夜覓 釜山西面', type: '韓式炭火烤牛肉', address: '釜山鎮區西田路 27 2樓（4號口附近）', hours: '週一–週五 16:00–00:30 / 週六–週日 11:30–00:30', closedDay: '', reason: '氛圍高端且全程代烤，晚餐尖峰與週末常需排隊。距離民宿步行路線最短的高品質晚餐選擇。', badges: ['建議預約', '專人代烤', '極近民宿'] },
-        ja: { name: 'ソリャミョク 釜山西面', type: '韓国牛炭火焼肉', address: '釜山鎮区西田路27 2階（4番出口付近）', hours: '月〜金 16:00〜00:30 / 土〜日 11:30〜00:30', closedDay: '', reason: '上質な雰囲気とスタッフによる焼き上げで夕食時や週末は行列必至。宿から最短動線のディナーにおすすめです。', badges: ['予約推奨', '焼き上げ対応', '駅チカ'] }
+        en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~9 min', hours: '17:30–23:30 (Sun 17:00–22:00)', closed: 'Closed Mondays', name: 'Cor Pasta Bar', michelin: '2026 Michelin Selected', category: 'Italian · Pasta Bar', addr: '2F, 13 Dongseong-ro 25beon-gil, Busanjin-gu', note: '2026 Michelin Selected in Jeonpo; limited seats, advance reservation advised.' },
+        'zh-CN': { area: '西面·田浦', travelTime: '步行约 9 分钟', hours: '17:30–23:30（周日 17:00–22:00）', closed: '周一公休', name: 'Cor 意面吧', michelin: '2026 米其林入选', category: '意式·意面吧', addr: '釜山镇区东城路25番街路 13 2层', note: '田浦商圈 2026 米其林入选餐厅，座位较少建议提前预约。' },
+        'zh-TW': { area: '西面·田浦', travelTime: '步行約 9 分鐘', hours: '17:30–23:30（週日 17:00–22:00）', closed: '週一公休', name: 'Cor 義大利麵吧', michelin: '2026 米其林入選', category: '義式·義大利麵吧', addr: '釜山鎮區東城路25番街路 13 2樓', note: '田浦商圈 2026 米其林入選餐廳，座位較少建議提前預約。' },
+        ja: { area: '西面・田浦', travelTime: '徒歩約9分', hours: '17:30〜23:30（日 17:00〜22:00）', closed: '月曜定休', name: 'コル パスタバー', michelin: '2026 ミシュラン掲載', category: 'イタリアン・パスタバー', addr: '釜山鎮区東城路25番街キル13 2階', note: '田浦エリアの2026ミシュラン掲載店。席数が少ないため事前予約推奨。' }
       },
       2: {
-        en: { name: 'Boksun Ribs Seomyeon Direct', type: 'Korean BBQ · Pork Ribs', address: '1F, 5 Jungang-daero 691beonga-gil, Busanjin-gu', hours: 'Mon–Fri 16:00–00:30 / Sat 15:30–01:00 / Sun 15:30–24:00', closedDay: '', reason: 'Pre-grilled pork ribs draw long queues right after opening. Great to join the remote waitlist early for international guests.', badges: ['CatchTable Queue', 'Opening Rush'] },
-        'zh-CN': { name: '福顺猪排 西面直营店', type: '韩式烤猪排', address: '釜山镇区中央大路691番街路 5 1层', hours: '周一–周五 16:00–00:30 / 周六 15:30–01:00 / 周日 15:30–24:00', closedDay: '', reason: '初烤猪排风味浓郁，开门后远程排队很快满号，适合提前用 App 取号体验韩式烤肉。', badges: ['CatchTable排队', '开门即满'] },
-        'zh-TW': { name: '福順豬排 西面直營店', type: '韓式烤豬排', address: '釜山鎮區中央大路691番街路 5 1樓', hours: '週一–週五 16:00–00:30 / 週六 15:30–01:00 / 週日 15:30–24:00', closedDay: '', reason: '初烤豬排風味濃郁，開門後遠端排隊很快滿號，適合提前用 App 取號體驗韓式烤肉。', badges: ['CatchTable排隊', '開門即滿'] },
-        ja: { name: 'ポクスンカルビ 西面直営店', type: '韓国スペアリブ', address: '釜山鎮区中央大路691番街キル5 1階', hours: '月〜金 16:00〜00:30 / 土 15:30〜01:00 / 日 15:30〜24:00', closedDay: '', reason: '下焼きスペアリブで開店直後から行列ができる人気店。早めのアプリ受付を案内しやすい一軒です。', badges: ['CatchTable待ち', '開店待ち人気'] }
+        en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~7 min', hours: '11:30–21:30 (Break 15:00–17:00)', closed: 'Open daily (check notices)', name: 'Bao House', michelin: '2026 Michelin Selected', category: 'Taiwanese', addr: '62-9 Seojeon-ro 38beon-gil, Busanjin-gu', note: '2026 Michelin Selected in Jeonpo; frequent queues for braised pork bao & beef noodles.' },
+        'zh-CN': { area: '西面·田浦', travelTime: '步行约 7 分钟', hours: '11:30–21:30（午休 15:00–17:00）', closed: '全年无休（以公告为准）', name: '刈包屋 (Bao House)', michelin: '2026 米其林入选', category: '台式料理', addr: '釜山镇区西田路38番街路 62-9', note: '田浦商圈 2026 米其林入选，招牌刈包与牛肉面排队较多。' },
+        'zh-TW': { area: '西面·田浦', travelTime: '步行約 7 分鐘', hours: '11:30–21:30（午休 15:00–17:00）', closed: '全年無休（以公告為準）', name: '刈包屋 (Bao House)', michelin: '2026 米其林入選', category: '台式料理', addr: '釜山鎮區西田路38番街路 62-9', note: '田浦商圈 2026 米其林入選，招牌刈包與牛肉麵排隊較多。' },
+        ja: { area: '西面・田浦', travelTime: '徒歩約7分', hours: '11:30〜21:30（中休み 15:00〜17:00）', closed: '無休（告知要確認）', name: 'バオハウス', michelin: '2026 ミシュラン掲載', category: '台湾料理', addr: '釜山鎮区西田路38番街キル62-9', note: '田浦エリアの2026ミシュラン掲載店。角煮バオや牛肉麺で行列必至。' }
       },
       3: {
-        en: { name: 'Gojip Seomyeon Main', type: 'Straw-Fired BBQ', address: '64 Bujeon-ro, Busanjin-gu', hours: 'Mon–Fri 16:00–23:00 / Sat–Sun 12:00–23:00', closedDay: '', reason: 'Aged pork seared with straw aroma keeps weekend lunch-to-dinner queues steady. High satisfaction for guests wanting a sure bet.', badges: ['CatchTable Queue', 'Weekend Lunch'] },
-        'zh-CN': { name: '高集 西面总店', type: '稻草炙烤肉类', address: '釜山镇区釜田路 64', hours: '周一–周五 16:00–23:00 / 周六–周日 12:00–23:00', closedDay: '', reason: '稻草熏香熟成猪肉从周末午餐到晚餐排队不断，口碑稳定，适合想稳妥吃一顿的住客。', badges: ['CatchTable排队', '周末午市'] },
-        'zh-TW': { name: '高集 西面總店', type: '稻草炙烤肉類', address: '釜山鎮區釜田路 64', hours: '週一–週五 16:00–23:00 / 週六–週日 12:00–23:00', closedDay: '', reason: '稻草燻香熟成豬肉從週末午餐到晚餐排隊不斷，口碑穩定，適合想穩妥吃一頓的住客。', badges: ['CatchTable排隊', '週末午市'] },
-        ja: { name: 'コジプ 西面本店', type: '藁焼きBBQ', address: '釜山鎮区釜田路64', hours: '月〜金 16:00〜23:00 / 土〜日 12:00〜23:00', closedDay: '', reason: '藁の香りをつけた熟成豚肉で週末の昼から夜まで賑わう実力派。失敗しない一食を求めるゲストに最適。', badges: ['CatchTable待ち', '週末ランチ可'] }
+        en: { area: 'Bujeon·Seomyeon', travelTime: 'Walk ~4 min', hours: '17:00–24:00', closed: 'Closed Sundays', name: 'Yakitori Onjeong', michelin: '2026 Michelin Bib Gourmand', category: 'Yakitori', addr: 'Bujeon-dong area, Busanjin-gu', note: '2026 Michelin Bib Gourmand; check evening reservations and queues.' },
+        'zh-CN': { area: '釜田·西面', travelTime: '步行约 4 分钟', hours: '17:00–24:00', closed: '周日公休', name: '烧鸟温情 (Yakitori Onjeong)', michelin: '2026 米其林必比登', category: '日式烧鸟', addr: '釜山镇区釜田洞一带', note: '2026 米其林必比登推介，晚间时段需提前确认预约与排队。' },
+        'zh-TW': { area: '釜田·西面', travelTime: '步行約 4 分鐘', hours: '17:00–24:00', closed: '週日公休', name: '燒鳥溫情 (Yakitori Onjeong)', michelin: '2026 米其林必比登', category: '日式燒鳥', addr: '釜山鎮區釜田洞一帶', note: '2026 米其林必比登推介，晚間時段需提前確認預約與排隊。' },
+        ja: { area: '釜田・西面', travelTime: '徒歩約4分', hours: '17:00〜24:00', closed: '日曜定休', name: '焼鳥 温情', michelin: '2026 ミシュラン ビブグルマン', category: '焼鳥', addr: '釜山鎮区釜田洞エリア', note: '2026ビブグルマン掲載。夜の時間帯は予約・待ち状況の事前確認推奨。' }
       },
       4: {
-        en: { name: 'Durumi', type: 'Korean Grill · Fusion Hotpot', address: '20 Dongcheon-ro 132beon-gil, Busanjin-gu', hours: 'Daily 16:00–24:00', closedDay: '', reason: 'Known for 100+ team waitlists in Jeonpo with creative Korean fusion grills and stews. Registering before check-in is recommended.', badges: ['CatchTable Queue', '100+ Team Buzz'] },
-        'zh-CN': { name: '鹤 (Durumi)', type: '韩式烤肉 · 融合锅物', address: '釜山镇区东川路132番街路 20', hours: '每天 16:00–24:00', closedDay: '', reason: '田浦洞创意韩式烤肉与锅物人气极高，曾创下百组排队纪录，建议入住前后提前取号。', badges: ['CatchTable排队', '百组热门'] },
-        'zh-TW': { name: '鶴 (Durumi)', type: '韓式烤肉 · 融合鍋物', address: '釜山鎮區東川路132番街路 20', hours: '每天 16:00–24:00', closedDay: '', reason: '田浦洞創意韓式烤肉與鍋物人氣極高，曾創下百組排隊紀錄，建議入住前後提前取號。', badges: ['CatchTable排隊', '百組熱門'] },
-        ja: { name: 'トゥルミ', type: '韓国グリル · フュージョン鍋', address: '釜山鎮区東川路132番街キル20', hours: '毎日 16:00〜24:00', closedDay: '', reason: '田浦エリアで100組待ちの実績もある話題店。チェックイン前後の早め受付がおすすめです。', badges: ['CatchTable待ち', '行列トレンド'] }
+        en: { area: 'Seomyeon', travelTime: 'Walk ~6 min', hours: '11:00–21:30', closed: 'Open daily (holidays vary)', name: 'Leejaemo Pizza Seomyeon Jungang', michelin: '', category: 'Pizza', addr: '5 Jungang-daero 691beonga-gil, Busanjin-gu', note: 'Top CatchTable waitlist staple in central Seomyeon.' },
+        'zh-CN': { area: '西面', travelTime: '步行约 6 分钟', hours: '11:00–21:30', closed: '全年无休（节假日另行通知）', name: '李宰模披萨 西面中央店', michelin: '', category: '披萨', addr: '釜山镇区中央大路691番街路 5', note: 'CatchTable 排队榜单常客，西面首选热门披萨店。' },
+        'zh-TW': { area: '西面', travelTime: '步行約 6 分鐘', hours: '11:00–21:30', closed: '全年無休（節假日另行通知）', name: '李宰模披薩 西面中央店', michelin: '', category: '披薩', addr: '釜山鎮區中央大路691番街路 5', note: 'CatchTable 排隊榜單常客，西面首選熱門披薩店。' },
+        ja: { area: '西面', travelTime: '徒歩約6分', hours: '11:00〜21:30', closed: '無休（祝日要確認）', name: 'イジェモピザ 西面中央店', michelin: '', category: 'ピザ', addr: '釜山鎮区中央大路691番街キル5', note: 'CatchTable行列上位の定番店。西面エリアの第一候補。' }
       },
       5: {
-        en: { name: 'Anmin Busan', type: 'Asian Dining Pub & Grill', address: '112-3 Bujeon-dong, Busanjin-gu', hours: 'Mon–Thu 16:00–24:00 / Fri–Sun 12:00–24:00', closedDay: '', reason: 'Tucked in a quiet alley north of Exit 4, ideal for couples or small groups preferring an intimate reservation-focused meal.', badges: ['Booking Required', 'Fri–Sun Noon Open'] },
-        'zh-CN': { name: '安民 釜山', type: '亚洲餐酒馆 · 烧烤', address: '釜山镇区釜田洞 112-3', hours: '周一–周四 16:00–24:00 / 周五–周日 12:00–24:00', closedDay: '', reason: '藏在 4 号口北侧安静小巷中，适合偏好私密氛围的情侣或小团体提前预约。', badges: ['需提前预约', '周五至周日午市'] },
-        'zh-TW': { name: '安民 釜山', type: '亞洲餐酒館 · 燒烤', address: '釜山鎮區釜田洞 112-3', hours: '週一–週四 16:00–24:00 / 週五–週日 12:00–24:00', closedDay: '', reason: '藏在 4 號口北側安靜小巷中，適合偏好私密氛圍的情侶或小團體提前預約。', badges: ['需提前預約', '週五至週日午市'] },
-        ja: { name: 'アンミン 釜山', type: 'アジアンダイニング＆グリル', address: '釜山鎮区釜田洞112-3', hours: '月〜木 16:00〜24:00 / 金〜日 12:00〜24:00', closedDay: '', reason: '4番出口北側の路地奥にあり、落ち着いた空間で食事したいカップルや少人数ゲストの事前予約にぴったり。', badges: ['事前予約必須', '金〜日12時開店'] }
+        en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~6 min', hours: '16:00–24:00', closed: 'Open daily (check notices)', name: 'Gojip Seomyeon Main', michelin: '', category: 'Charcoal BBQ', addr: '64 Bujeon-ro, Busanjin-gu', note: 'Popular Seomyeon straw-fired & charcoal BBQ with high remote waitlist demand.' },
+        'zh-CN': { area: '西面·田浦', travelTime: '步行约 6 分钟', hours: '16:00–24:00', closed: '全年无休（以公告为准）', name: '高集 西面总店', michelin: '', category: '炭火烤肉', addr: '釜山镇区釜田路 64', note: '远程排队需求高的西面人气炭火烤肉店。' },
+        'zh-TW': { area: '西面·田浦', travelTime: '步行約 6 分鐘', hours: '16:00–24:00', closed: '全年無休（以公告為準）', name: '高集 西面總店', michelin: '', category: '炭火烤肉', addr: '釜山鎮區釜田路 64', note: '遠端排隊需求高的西面人氣炭火烤肉店。' },
+        ja: { area: '西面・田浦', travelTime: '徒歩約6分', hours: '16:00〜24:00', closed: '無休（告知要確認）', name: 'コジプ 西面本店', michelin: '', category: '炭火焼肉', addr: '釜山鎮区釜田路64', note: '遠隔順番待ち需要が高い西面の人気炭火焼肉店。' }
+      },
+      18: {
+        en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~3 min', hours: '16:00–23:00', closed: 'Open daily (check notices)', name: 'Seolyamyeok Busan Seomyeon', michelin: '', category: 'Korean Beef Grill', addr: '2F, 27 Seojeon-ro, Busanjin-gu', note: 'Steps from Exit 4; upscale tableside grilling with heavy dinner & weekend queues.' },
+        'zh-CN': { area: '西面·田浦', travelTime: '步行约 3 分钟', hours: '16:00–23:00', closed: '全年无休（以公告为准）', name: '雪夜觅 釜山西面', michelin: '', category: '韩式炭火烤肉', addr: '釜山镇区西田路 27 2层', note: '紧邻西面站4号口，全程专人代烤，晚餐高峰及周末人气极高。' },
+        'zh-TW': { area: '西面·田浦', travelTime: '步行約 3 分鐘', hours: '16:00–23:00', closed: '全年無休（以公告為準）', name: '雪夜覓 釜山西面', michelin: '', category: '韓式炭火烤肉', addr: '釜山鎮區西田路 27 2樓', note: '緊鄰西面站4號口，全程專人代烤，晚餐尖峰及週末人氣極高。' },
+        ja: { area: '西面・田浦', travelTime: '徒歩約3分', hours: '16:00〜23:00', closed: '無休（告知要確認）', name: 'ソリャミョク 釜山西面', michelin: '', category: '韓国牛炭火焼肉', addr: '釜山鎮区西田路27 2階', note: '西面駅4番出口すぐ。スタッフによる焼き上げで夕食時や週末は行列必至。' }
+      },
+      19: {
+        en: { area: 'Bujeon·Seomyeon', travelTime: 'Walk ~6 min', hours: '12:00–23:00 (Break 15:00–17:00)', closed: 'Open daily (check notices)', name: 'Boksun Ribs Seomyeon Direct', michelin: '', category: 'Pork Ribs BBQ', addr: '1F, 5 Jungang-daero 691beonga-gil, Busanjin-gu', note: 'Remote waitlist fills rapidly right after opening; top spot for Korean pork ribs.' },
+        'zh-CN': { area: '釜田·西面', travelTime: '步行约 6 分钟', hours: '12:00–23:00（午休 15:00–17:00）', closed: '全年无休（以公告为准）', name: '福顺猪排 西面直营店', michelin: '', category: '烤猪排专门店', addr: '釜山镇区中央大路691番街路 5 1层', note: '开门后 CatchTable 远程排队迅速满号，西面代表性烤猪排店。' },
+        'zh-TW': { area: '釜田·西面', travelTime: '步行約 6 分鐘', hours: '12:00–23:00（午休 15:00–17:00）', closed: '全年無休（以公告為準）', name: '福順豬排 西面直營店', michelin: '', category: '烤豬排專門店', addr: '釜山鎮區中央大路691番街路 5 1樓', note: '開門後 CatchTable 遠端排隊迅速滿號，西面代表性烤豬排店。' },
+        ja: { area: '釜田・西面', travelTime: '徒歩約6分', hours: '12:00〜23:00（中休み 15:00〜17:00）', closed: '無休（告知要確認）', name: 'ポクスンカルビ 西面直営店', michelin: '', category: 'スペアリブ専門店', addr: '釜山鎮区中央大路691番街キル5 1階', note: '開店直後から遠隔順番待ちが埋まる西面を代表するスペアリブ人気店。' }
+      },
+      20: {
+        en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~8 min', hours: '16:30–23:30', closed: 'Open daily (check notices)', name: 'Durumi', michelin: '', category: 'Korean Grill · Fusion Hotpot', addr: '20 Dongcheon-ro 132beon-gil, Busanjin-gu', note: 'Famous in Jeonpo for 100+ team waitlists with trendy Korean grills and stews.' },
+        'zh-CN': { area: '西面·田浦', travelTime: '步行约 8 分钟', hours: '16:30–23:30', closed: '全年无休（以公告为准）', name: '鹤 (Durumi)', michelin: '', category: '韩式烤肉·融合锅物', addr: '釜山镇区东川路132番街路 20', note: '田浦商圈高峰期常现百组排队的网红韩式烤肉与融合锅物店。' },
+        'zh-TW': { area: '西面·田浦', travelTime: '步行約 8 分鐘', hours: '16:30–23:30', closed: '全年無休（以公告為準）', name: '鶴 (Durumi)', michelin: '', category: '韓式烤肉·融合鍋物', addr: '釜山鎮區東川路132番街路 20', note: '田浦商圈尖峰時段常現百組排隊的網紅韓式烤肉與融合鍋物店。' },
+        ja: { area: '西面・田浦', travelTime: '徒歩約8分', hours: '16:30〜23:30', closed: '無休（告知要確認）', name: 'トゥルミ', michelin: '', category: '韓国グリル・フュージョン鍋', addr: '釜山鎮区東川路132番街キル20', note: '田浦エリアでピーク時100組待ちでも話題の韓国グリル＆鍋ダイニング。' }
+      },
+      21: {
+        en: { area: 'Bujeon·Seomyeon', travelTime: 'Walk ~4 min', hours: '17:00–01:00', closed: 'Closed Wednesdays', name: 'Anmin Busan', michelin: '', category: 'Asian Dining Pub & Grill', addr: '112-3 Bujeon-dong, Busanjin-gu', note: 'Intimate alley dining near LAONSTAY; advance reservation recommended.' },
+        'zh-CN': { area: '釜田·西面', travelTime: '步行约 4 分钟', hours: '17:00–01:00', closed: '周三公休', name: '安民 釜山', michelin: '', category: '亚洲餐酒馆·烧烤', addr: '釜山镇区釜田洞 112-3', note: '民宿附近安静小巷内的质感餐酒馆，建议提前预约后前往。' },
+        'zh-TW': { area: '釜田·西面', travelTime: '步行約 4 分鐘', hours: '17:00–01:00', closed: '週三公休', name: '安民 釜山', michelin: '', category: '亞洲餐酒館·燒烤', addr: '釜山鎮區釜田洞 112-3', note: '民宿附近安靜小巷內的質感餐酒館，建議提前預約後前往。' },
+        ja: { area: '釜田・西面', travelTime: '徒歩約4分', hours: '17:00〜翌01:00', closed: '水曜定休', name: 'アンミン 釜山', michelin: '', category: 'アジアンダイニング＆グリル', addr: '釜山鎮区釜田洞112-3', note: '宿近くの路地にある落ち着いたダイニング。事前予約での訪問がおすすめ。' }
+      },
+      22: {
+        en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~7 min', hours: '11:00–21:30', closed: 'Open daily (holidays vary)', name: 'Leejaemo Pizza Seomyeon Jeonpo', michelin: '', category: 'Pizza', addr: '1–2F, 207 Jeonpo-daero, Busanjin-gu', note: 'Jeonpo-daero branch; compare remote waitlist numbers with the Jungang branch.' },
+        'zh-CN': { area: '西面·田浦', travelTime: '步行约 7 分钟', hours: '11:00–21:30', closed: '全年无休（节假日另行通知）', name: '李宰模披萨 西面田浦店', michelin: '', category: '披萨', addr: '釜山镇区田浦大路 207 1-2层', note: '位于田浦大路，可与西面中央店对比远程排队组数后选择较快的一家。' },
+        'zh-TW': { area: '西面·田浦', travelTime: '步行約 7 分鐘', hours: '11:00–21:30', closed: '全年無休（節假日另行通知）', name: '李宰模披薩 西面田浦店', michelin: '', category: '披薩', addr: '釜山鎮區田浦大路 207 1-2樓', note: '位於田浦大路，可與西面中央店對比遠端排隊組數後選擇較快的一家。' },
+        ja: { area: '西面・田浦', travelTime: '徒歩約7分', hours: '11:00〜21:30', closed: '無休（祝日要確認）', name: 'イジェモピザ 西面田浦店', michelin: '', category: 'ピザ', addr: '釜山鎮区田浦大路207 1〜2階', note: '田浦大路沿いの店舗。西面中央店と遠隔待ち組数を比較して選べます。' }
+      },
+      23: {
+        en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~6 min', hours: '11:00–21:00 (Break 15:30–17:00)', closed: 'Open daily (check notices)', name: 'Kandasoba Busan Seomyeon', michelin: '', category: 'Mazesoba · Noodles', addr: '105 Dongcheon-ro, Busanjin-gu', note: 'Popular mazesoba spot with queues at lunch and dinner; fast turnover for 1–2 guests.' },
+        'zh-CN': { area: '西面·田浦', travelTime: '步行约 6 分钟', hours: '11:00–21:00（午休 15:30–17:00）', closed: '全年无休（以公告为准）', name: '坎达荞麦面 釜山西面店', michelin: '', category: '日式拌面', addr: '釜山镇区东川路 105', note: '午晚市均需排队的日式拌面名店，翻台较快，适合1~2人用餐。' },
+        'zh-TW': { area: '西面·田浦', travelTime: '步行約 6 分鐘', hours: '11:00–21:00（午休 15:30–17:00）', closed: '全年無休（以公告為準）', name: '坎達蕎麥麵 釜山西面店', michelin: '', category: '日式拌麵', addr: '釜山鎮區東川路 105', note: '午晚市均需排隊的日式拌麵名店，翻桌較快，適合1~2人用餐。' },
+        ja: { area: '西面・田浦', travelTime: '徒歩約6分', hours: '11:00〜21:00（中休み 15:30〜17:00）', closed: '無休（告知要確認）', name: 'カンダソバ 釜山西面店', michelin: '', category: 'まぜそば・麺料理', addr: '釜山鎮区東川路105', note: '昼夜行列ができるまぜそば専門店。回転が早く1〜2名でも利用しやすいです。' }
+      },
+      24: {
+        en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~3 min', hours: '11:30–22:00 (No break)', closed: 'Open daily (check notices)', name: 'Yongkang Street Seomyeon Direct', michelin: '', category: 'Taiwanese · Beef Noodles', addr: '60 Seojeon-ro 9beon-gil, Busanjin-gu', note: 'No break time; ideal for an easy meal right after afternoon check-in.' },
+        'zh-CN': { area: '西面·田浦', travelTime: '步行约 3 分钟', hours: '11:30–22:00（无午休）', closed: '全年无休（以公告为准）', name: '永康街 西面直营店', michelin: '', category: '台式料理·牛肉面', addr: '釜山镇区西田路9番街路 60', note: '无午休连续营业，非常适合下午办理入住后错峰用餐。' },
+        'zh-TW': { area: '西面·田浦', travelTime: '步行約 3 分鐘', hours: '11:30–22:00（無午休）', closed: '全年無休（以公告為準）', name: '永康街 西面直營店', michelin: '', category: '台式料理·牛肉麵', addr: '釜山鎮區西田路9番街路 60', note: '無午休連續營業，非常適合下午辦理入住後錯峰用餐。' },
+        ja: { area: '西面・田浦', travelTime: '徒歩約3分', hours: '11:30〜22:00（中休みなし）', closed: '無休（告知要確認）', name: 'ユンカンジェ 西面直営店', michelin: '', category: '台湾料理・牛肉麺', addr: '釜山鎮区西田路9番街キル60', note: '中休みなしで営業しており、午後のチェックイン直後の食事に便利です。' }
+      },
+      25: {
+        en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~7 min', hours: '12:00–22:00 (Break 15:00–17:00)', closed: 'Closed Tuesdays', name: 'Panna', michelin: '', category: 'Italian · Pasta', addr: '62 Seojeon-ro 38beon-gil, Busanjin-gu', note: 'Popular Jeonpo Cafe Street spot for handmade gnocchi and pasta; booking or queue expected.' },
+        'zh-CN': { area: '西面·田浦', travelTime: '步行约 7 分钟', hours: '12:00–22:00（午休 15:00–17:00）', closed: '周二公休', name: 'Panna', michelin: '', category: '意式餐厅·意面', addr: '釜山镇区西田路38番街路 62', note: '田浦咖啡街核心巷弄的手工面疙瘩与意面人气店，常需预约或排队。' },
+        'zh-TW': { area: '西面·田浦', travelTime: '步行約 7 分鐘', hours: '12:00–22:00（午休 15:00–17:00）', closed: '週二公休', name: 'Panna', michelin: '', category: '義式餐廳·義大利麵', addr: '釜山鎮區西田路38番街路 62', note: '田浦咖啡街核心巷弄的手工麵疙瘩與義大利麵人氣店，常需預約或排隊。' },
+        ja: { area: '西面・田浦', travelTime: '徒歩約7分', hours: '12:00〜22:00（中休み 15:00〜17:00）', closed: '火曜定休', name: 'パンナ', michelin: '', category: 'イタリアン・パスタ', addr: '釜山鎮区西田路38番街キル62', note: '田浦カフェ通り中心部の自家製ニョッキ＆パスタ人気店。予約・待ち必至。' }
+      },
+      26: {
+        en: { area: 'Central Seomyeon', travelTime: 'Walk ~9 min', hours: '18:00–03:00', closed: 'Open daily (check notices)', name: 'Gonginju', michelin: '', category: 'Korean Fusion Dining Pub', addr: '1F, 80-20 Jungang-daero 680beonga-gil, Busanjin-gu', note: 'Open until 2–3 AM; popular late-night waitlist spot for drinks and fusion dishes.' },
+        'zh-CN': { area: '西面中心', travelTime: '步行约 9 分钟', hours: '18:00–03:00', closed: '全年无休（以公告为准）', name: '公仁酒', michelin: '', category: '韩式融合料理酒馆', addr: '釜山镇区中央大路680番街路 80-20 1层', note: '营业至凌晨2~3点的深夜排队餐酒馆，适合晚餐续摊或宵夜小酌。' },
+        'zh-TW': { area: '西面中心', travelTime: '步行約 9 分鐘', hours: '18:00–03:00', closed: '全年無休（以公告為準）', name: '公仁酒', michelin: '', category: '韓式融合料理酒館', addr: '釜山鎮區中央大路680番街路 80-20 1樓', note: '營業至凌晨2~3點的深夜排隊餐酒館，適合晚餐續攤或宵夜小酌。' },
+        ja: { area: '西面中心', travelTime: '徒歩約9分', hours: '18:00〜翌03:00', closed: '無休（告知要確認）', name: 'コンインジュ', michelin: '', category: '韓国フュージョン居酒屋', addr: '釜山鎮区中央大路680番街キル80-20 1階', note: '深夜2〜3時まで営業の行列居酒屋。夕食後の2軒目や夜食コースに人気。' }
+      },
+      27: {
+        en: { area: 'Seomyeon·Jeonpo', travelTime: 'Walk ~7 min', hours: '09:00–22:00 (No break)', closed: 'Open daily (check notices)', name: 'ANMOK Seomyeon', michelin: '', category: 'Pork Rice Soup', addr: '1F, 10 Seomyeon-ro, Busanjin-gu', note: 'Clean pork rice soup with no break time; supports CatchTable remote queuing.' },
+        'zh-CN': { area: '西面·田浦', travelTime: '步行约 7 分钟', hours: '09:00–22:00（无午休）', closed: '全年无休（以公告为准）', name: '安木 西面店', michelin: '', category: '猪肉汤饭专门店', addr: '釜山镇区西面路 10 1层', note: '无午休的清爽系猪肉汤饭名店，支持 CatchTable 远程排队。' },
+        'zh-TW': { area: '西面·田浦', travelTime: '步行約 7 分鐘', hours: '09:00–22:00（無午休）', closed: '全年無休（以公告為準）', name: '安木 西面店', michelin: '', category: '豬肉湯飯專門店', addr: '釜山鎮區西面路 10 1樓', note: '無午休的清爽系豬肉湯飯名店，支援 CatchTable 遠端排隊。' },
+        ja: { area: '西面・田浦', travelTime: '徒歩約7分', hours: '09:00〜22:00（中休みなし）', closed: '無休（告知要確認）', name: 'アンモク 西面店', michelin: '', category: 'デジクッパ専門店', addr: '釜山鎮区西面路10 1階', note: '中休みなしで楽しめる上品なデジクッパ店。CatchTable遠隔順番待ち対応。' }
       },
       6: {
-        en: { name: 'Leejaemo Pizza Seomyeon Jungang', type: 'Pizza Specialist', address: '1F–2F, 5 Jungang-daero 691beonga-gil, Busanjin-gu', hours: 'Mon–Sat 10:00–21:10', closedDay: 'Closed Sundays', reason: 'Iconic Busan pizza brand with queues from opening. Great for remote queuing right after 11:00 checkout.', badges: ['CatchTable Queue', 'No Break Time', 'Checkout Lunch'] },
-        'zh-CN': { name: '李宰模披萨 西面中央店', type: '披萨专门店', address: '釜山镇区中央大路691番街路 5 1–2层', hours: '周一–周六 10:00–21:10', closedDay: '周日休息', reason: '釜山代表性披萨品牌，开门前就有远程排队，适合 11 点退房后线上取号吃午餐。', badges: ['CatchTable排队', '无午休', '退房午餐'] },
-        'zh-TW': { name: '李宰模披薩 西面中央店', type: '披薩專門店', address: '釜山鎮區中央大路691番街路 5 1–2樓', hours: '週一–週六 10:00–21:10', closedDay: '週日休息', reason: '釜山代表性披薩品牌，開門前就有遠端排隊，適合 11 點退房後線上取號吃午餐。', badges: ['CatchTable排隊', '無午休', '退房午餐'] },
-        ja: { name: 'イジェモピザ 西面中央店', type: 'ピザ専門店', address: '釜山鎮区中央大路691番街キル5 1〜2階', hours: '月〜土 10:00〜21:10', closedDay: '日曜定休', reason: '釜山を代表するローカルピザ。11時チェックアウト後のランチ遠隔受付に使いやすい動線です。', badges: ['CatchTable待ち', '中休みなし', 'チェックアウト昼食'] }
+        en: { area: 'Haeundae Dalmaji', travelTime: 'Subway+Bus ~45 min (Taxi ~30 min)', hours: '12:00–22:00 (Break 15:00–17:30)', closed: 'Closed Wednesdays', name: 'Fiotto', michelin: '2026 Michelin 1-Star · Green Star', category: 'Italian', addr: 'Dalmaji-gil, Haeundae-gu', note: '2026 Busan 1-Star & sole Green Star; advance booking essential.' },
+        'zh-CN': { area: '海云台迎月路', travelTime: '地铁+公交约 45 分钟（打车约 30 分钟）', hours: '12:00–22:00（午休 15:00–17:30）', closed: '周三公休', name: 'Fiotto', michelin: '2026 米其林一星·绿星', category: '意式料理', addr: '海云台区迎月路', note: '2026 釜山米其林一星及唯一绿星餐厅，必须提前预约。' },
+        'zh-TW': { area: '海雲台迎月路', travelTime: '地鐵+公車約 45 分鐘（計程車約 30 分鐘）', hours: '12:00–22:00（午休 15:00–17:30）', closed: '週三公休', name: 'Fiotto', michelin: '2026 米其林一星·綠星', category: '義式料理', addr: '海雲台區迎月路', note: '2026 釜山米其林一星及唯一綠星餐廳，必須提前預約。' },
+        ja: { area: '海雲台タルマジ', travelTime: '地下鉄+バス約45分（タクシー約30分）', hours: '12:00〜22:00（中休み 15:00〜17:30）', closed: '水曜定休', name: 'フィオット (Fiotto)', michelin: '2026 ミシュラン1つ星・グリーンスター', category: 'イタリアン', addr: '海雲台区タルマジキル', note: '2026釜山1つ星＆唯一のグリーンスター店。事前予約必須。' }
       },
       7: {
-        en: { name: 'Leejaemo Pizza Seomyeon Jeonpo', type: 'Pizza Specialist', address: '1–2F, 207 Jeonpo-daero, Busanjin-gu', hours: 'Mon–Sat 10:00–21:10', closedDay: 'Closed Sundays', reason: 'Conveniently on Jeonpo-daero to pair with cafe hopping; useful backup branch to compare wait times against Jungang.', badges: ['CatchTable Queue', 'No Break Time', 'Backup Branch'] },
-        'zh-CN': { name: '李宰模披萨 西面田浦店', type: '披萨专门店', address: '釜山镇区田浦大路 207 1–2层', hours: '周一–周六 10:00–21:10', closedDay: '周日休息', reason: '位于田浦大路沿线，便于串联咖啡街；可与中央店对比排队人数作为备选。', badges: ['CatchTable排队', '无午休', '备选分店'] },
-        'zh-TW': { name: '李宰模披薩 西面田浦店', type: '披薩專門店', address: '釜山鎮區田浦大路 207 1–2樓', hours: '週一–週六 10:00–21:10', closedDay: '週日休息', reason: '位於田浦大路沿線，便於串聯咖啡街；可與中央店對比排隊人數作為備選。', badges: ['CatchTable排隊', '無午休', '備選分店'] },
-        ja: { name: 'イジェモピザ 西面田浦店', type: 'ピザ専門店', address: '釜山鎮区田浦大路207 1〜2階', hours: '月〜土 10:00〜21:10', closedDay: '日曜定休', reason: '田浦大路沿いでカフェ巡りと合わせやすく、中央店と待ち時間を比較できる代替候補になります。', badges: ['CatchTable待ち', '中休みなし', '代替店舗'] }
+        en: { area: 'Suyeong·Gwangalli', travelTime: 'Subway Line 2 + Walk ~25 min', hours: '12:00–22:00 (Break 15:00–18:00)', closed: 'Closed Mon & Tue', name: 'Le DORER', michelin: '2026 Michelin 1-Star', category: 'Contemporary', addr: 'Gwangalli area, Suyeong-gu', note: 'Newly promoted 2026 1-Star restaurant; check CatchTable reservations.' },
+        'zh-CN': { area: '水营·广安里', travelTime: '地铁2号线+步行约 25 分钟', hours: '12:00–22:00（午休 15:00–18:00）', closed: '周一、周二公休', name: 'Le DORER', michelin: '2026 米其林一星', category: '当代料理', addr: '水营区广安里一带', note: '2026 新晋米其林一星餐厅，建议通过 CatchTable 预约。' },
+        'zh-TW': { area: '水營·廣安里', travelTime: '地鐵2號線+步行約 25 分鐘', hours: '12:00–22:00（午休 15:00–18:00）', closed: '週一、週二公休', name: 'Le DORER', michelin: '2026 米其林一星', category: '當代料理', addr: '水營區廣安里一帶', note: '2026 新晉米其林一星餐廳，建議透過 CatchTable 預約。' },
+        ja: { area: '水営・広安里', travelTime: '地下鉄2号線+徒歩約25分', hours: '12:00〜22:00（中休み 15:00〜18:00）', closed: '月・火曜定休', name: 'ルドレ (Le DORER)', michelin: '2026 ミシュラン1つ星', category: 'コンテンポラリー', addr: '水営区広安里エリア', note: '2026新規1つ星昇格レストラン。CatchTable予約要確認。' }
       },
       8: {
-        en: { name: 'Kandasoba Busan Seomyeon', type: 'Noodles · Mazesoba', address: '105 Dongcheon-ro, Busanjin-gu', hours: 'Daily 11:30–15:00 / 17:00–21:30', closedDay: '', reason: 'Rich Nagoya-style mazesoba draws lines at lunch and dinner. Fast turnover and easy for solo or pair travelers.', badges: ['Solo Friendly', 'Fast Turnover', 'Lunch & Dinner Queue'] },
-        'zh-CN': { name: '坎达荞麦面 釜山西面店', type: '面食 · 拌面', address: '釜山镇区东川路 105', hours: '每天 11:30–15:00 / 17:00–21:30', closedDay: '', reason: '浓郁名古屋风拌面每逢饭点排队，翻台较快，单人或双人逛田浦洞前后都很合适。', badges: ['适合单人', '翻台较快', '午晚市排队'] },
-        'zh-TW': { name: '坎達蕎麥麵 釜山西面店', type: '麵食 · 拌麵', address: '釜山鎮區東川路 105', hours: '每天 11:30–15:00 / 17:00–21:30', closedDay: '', reason: '濃郁名古屋風拌麵每逢飯點排隊，翻桌較快，單人或雙人逛田浦洞前後都很合適。', badges: ['適合單人', '翻桌較快', '午晚市排隊'] },
-        ja: { name: 'カンダソバ 釜山西面店', type: '麺料理 · まぜそば', address: '釜山鎮区東川路105', hours: '毎日 11:30〜15:00 / 17:00〜21:30', closedDay: '', reason: '濃厚な名古屋系まぜそばで昼夜行列。回転が比較的早く、一人旅や二人旅にも使いやすいです。', badges: ['おひとり様可', '回転早め', '昼夜行列'] }
+        en: { area: 'Haeundae Jung-dong', travelTime: 'Subway Line 2 + Walk ~40 min', hours: '17:30–22:30 (Reservation only)', closed: 'Closed Sun & Mon', name: 'Mori', michelin: '2026 Michelin 1-Star', category: 'Japanese Tasting', addr: 'Jung-dong, Haeundae-gu', note: 'Retained 2026 Michelin 1-Star; reservation-only tasting course.' },
+        'zh-CN': { area: '海云台中洞', travelTime: '地铁2号线+步行约 40 分钟', hours: '17:30–22:30（预约制）', closed: '周日、周一公休', name: 'Mori', michelin: '2026 米其林一星', category: '日式怀石/套餐', addr: '海云台区中洞', note: '蝉联 2026 米其林一星，以预约制套餐为主。' },
+        'zh-TW': { area: '海雲台中洞', travelTime: '地鐵2號線+步行約 40 分鐘', hours: '17:30–22:30（預約制）', closed: '週日、週一公休', name: 'Mori', michelin: '2026 米其林一星', category: '日式懷石/套餐', addr: '海雲台區中洞', note: '蟬聯 2026 米其林一星，以預約制套餐為主。' },
+        ja: { area: '海雲台中洞', travelTime: '地下鉄2号線+徒歩約40分', hours: '17:30〜22:30（予約制）', closed: '日・月曜定休', name: 'モリ (Mori)', michelin: '2026 ミシュラン1つ星', category: '日本料理コース', addr: '海雲台区中洞', note: '2026ミシュラン1つ星維持。コース予約制中心。' }
       },
       9: {
-        en: { name: 'Bao House', type: 'Taiwanese Restaurant', address: '62-9 Seojeon-ro 38beon-gil, Busanjin-gu', hours: 'Mon–Fri 11:00–15:00, 17:00–20:00 / Sat–Sun 11:20–20:00', closedDay: '', reason: 'Taiwanese braised pork bao and beef noodles with steady queues and cozy Jeonpo alley vibes for lunch.', badges: ['Jeonpo Core', 'Bao & Beef Noodles'] },
-        'zh-CN': { name: '刈包屋 (Bao House)', type: '台式餐厅', address: '釜山镇区西田路38番街路 62-9', hours: '周一–周五 11:00–15:00, 17:00–20:00 / 周六–周日 11:20–20:00', closedDay: '', reason: '台式控肉刈包与牛肉面人气稳定，兼具田浦小巷氛围，适合逛街午餐。', badges: ['田浦核心', '刈包·牛肉面'] },
-        'zh-TW': { name: '刈包屋 (Bao House)', type: '台式餐廳', address: '釜山鎮區西田路38番街路 62-9', hours: '週一–週五 11:00–15:00, 17:00–20:00 / 週六–週日 11:20–20:00', closedDay: '', reason: '台式控肉刈包與牛肉麵人氣穩定，兼具田浦小巷氛圍，適合逛街午餐。', badges: ['田浦核心', '刈包·牛肉麵'] },
-        ja: { name: 'バオハウス', type: '台湾料理', address: '釜山鎮区西田路38番街キル62-9', hours: '月〜金 11:00〜15:00, 17:00〜20:00 / 土〜日 11:20〜20:00', closedDay: '', reason: '台湾風角煮バオや牛肉麺が好評で路地感も魅力。田浦散策のランチに人気です。', badges: ['田浦エリア', 'バオ＆牛肉麺'] }
+        en: { area: 'Haeundae Dalmaji', travelTime: 'Subway+Bus ~45 min (Taxi ~30 min)', hours: '12:00–22:00 (Break 15:00–18:00)', closed: 'Closed Tuesdays', name: 'Palette', michelin: '2026 Michelin 1-Star', category: 'French Contemporary', addr: 'Dalmaji-gil, Haeundae-gu', note: 'Retained 2026 Michelin 1-Star; scenic dining, advance booking advised.' },
+        'zh-CN': { area: '海云台迎月路', travelTime: '地铁+公交约 45 分钟（打车约 30 分钟）', hours: '12:00–22:00（午休 15:00–18:00）', closed: '周二公休', name: 'Palette', michelin: '2026 米其林一星', category: '当代法餐', addr: '海云台区迎月路', note: '蝉联 2026 米其林一星，海景视野佳，建议提前预订套餐。' },
+        'zh-TW': { area: '海雲台迎月路', travelTime: '地鐵+公車約 45 分鐘（計程車約 30 分鐘）', hours: '12:00–22:00（午休 15:00–18:00）', closed: '週二公休', name: 'Palette', michelin: '2026 米其林一星', category: '當代法餐', addr: '海雲台區迎月路', note: '蟬聯 2026 米其林一星，海景視野佳，建議提前預訂套餐。' },
+        ja: { area: '海雲台タルマジ', travelTime: '地下鉄+バス約45分（タクシー約30分）', hours: '12:00〜22:00（中休み 15:00〜18:00）', closed: '火曜定休', name: 'パレット (Palette)', michelin: '2026 ミシュラン1つ星', category: 'フレンチコンテンポラリー', addr: '海雲台区タルマジキル', note: '2026ミシュラン1つ星維持。眺望も魅力でコース予約推奨。' }
       },
       10: {
-        en: { name: 'Yongkang Street Seomyeon Direct', type: 'Taiwanese Restaurant', address: '60 Seojeon-ro 9beon-gil, Busanjin-gu', hours: 'Daily 11:00–21:30', closedDay: '', reason: 'No break time makes it easy to eat during off-peak afternoon check-in hours near Exit 4.', badges: ['No Break Time', 'Afternoon Check-In', 'Ultra-Close'] },
-        'zh-CN': { name: '永康街 西面直营店', type: '台式餐厅', address: '釜山镇区西田路9番街路 60', hours: '每天 11:00–21:30', closedDay: '', reason: '无午休，靠近 4 号口，适合下午办理入住后错峰用餐，减少排队压力。', badges: ['无午休', '下午入住推荐', '极近民宿'] },
-        'zh-TW': { name: '永康街 西面直營店', type: '台式餐廳', address: '釜山鎮區西田路9番街路 60', hours: '每天 11:00–21:30', closedDay: '', reason: '無午休，靠近 4 號口，適合下午辦理入住後錯峰用餐，減少排隊壓力。', badges: ['無午休', '下午入住推薦', '極近民宿'] },
-        ja: { name: 'ユンカンジェ 西面直営店', type: '台湾料理', address: '釜山鎮区西田路9番街キル60', hours: '毎日 11:00〜21:30', closedDay: '', reason: '中休みなしで4番出口近く。チェックイン後の半端な時間帯でも食事しやすいです。', badges: ['中休みなし', 'チェックイン後に', '駅チカ'] }
+        en: { area: 'Suyeong·Gwangalli', travelTime: 'Subway Line 2 + Walk ~22 min', hours: '08:30–21:30', closed: 'Open daily (check notices)', name: 'ANMOK (Gwangan)', michelin: '2026 Michelin Bib Gourmand', category: 'Pork Rice Soup', addr: 'Gwangan-dong, Suyeong-gu', note: '2026 Bib Gourmand pork soup restaurant; expect queues at peak meal hours.' },
+        'zh-CN': { area: '水营·广安里', travelTime: '地铁2号线+步行约 22 分钟', hours: '08:30–21:30', closed: '全年无休（以公告为准）', name: '安木 (广安店)', michelin: '2026 米其林必比登', category: '猪肉汤饭', addr: '水营区广安洞', note: '2026 必比登推介猪肉汤饭，饭点高峰需注意排队。' },
+        'zh-TW': { area: '水營·廣安里', travelTime: '地鐵2號線+步行約 22 分鐘', hours: '08:30–21:30', closed: '全年無休（以公告為準）', name: '安木 (廣安店)', michelin: '2026 米其林必比登', category: '豬肉湯飯', addr: '水營區廣安洞', note: '2026 必比登推介豬肉湯飯，飯點尖峰需注意排隊。' },
+        ja: { area: '水営・広安里', travelTime: '地下鉄2号線+徒歩約22分', hours: '08:30〜21:30', closed: '無休（告知要確認）', name: 'アンモク（広安）', michelin: '2026 ミシュラン ビブグルマン', category: 'デジクッパ', addr: '水営区広安洞', note: '2026ビブグルマン掲載のデジクッパ店。食事ピーク時は行列注意。' }
       },
       11: {
-        en: { name: 'Cor Pasta Bar', type: 'Italian · Pasta Bar', address: '2F, 13 Dongseong-ro 25beon-gil, Busanjin-gu', hours: 'Tue–Sun 12:00–14:30 / 17:00–21:00', closedDay: 'Closed Mondays', reason: 'Limited seating makes advance reservations essential; great for anniversaries or atmospheric dinners.', badges: ['Booking Essential', 'Fresh Pasta & Wine'] },
-        'zh-CN': { name: 'Cor 意面吧', type: '意式餐厅 · 意面吧', address: '釜山镇区东城路25番街路 13 2层', hours: '周二–周日 12:00–14:30 / 17:00–21:00', closedDay: '周一休息', reason: '座位有限需提前预约，适合纪念日或想体验氛围感晚餐的住客。', badges: ['必须预约', '手工意面与自然酒'] },
-        'zh-TW': { name: 'Cor 義大利麵吧', type: '義式餐廳 · 義大利麵吧', address: '釜山鎮區東城路25番街路 13 2樓', hours: '週二–週日 12:00–14:30 / 17:00–21:00', closedDay: '週一休息', reason: '座位有限需提前預約，適合紀念日或想體驗氛圍感晚餐的住客。', badges: ['必須預約', '手工義大利麵與自然酒'] },
-        ja: { name: 'コル パスタバー', type: 'イタリアン · パスタバー', address: '釜山鎮区東城路25番街キル13 2階', hours: '火〜日 12:00〜14:30 / 17:00〜21:00', closedDay: '月曜定休', reason: '席数が限られるため事前予約必須。記念日や雰囲気重視のディナーにおすすめ。', badges: ['予約必須', '生パスタ＆ワイン'] }
+        en: { area: 'Nam-gu Yongho-dong', travelTime: 'Subway+Bus ~35 min (Taxi ~20 min)', hours: '09:00–21:00', closed: 'Closed Mondays', name: 'Hapcheon Gukbapjip', michelin: '2026 Michelin Bib Gourmand', category: 'Pork Rice Soup', addr: 'Yongho-dong, Nam-gu', note: '2026 Bib Gourmand local favorite for rich, affordable pork rice soup.' },
+        'zh-CN': { area: '南区龙湖洞', travelTime: '地铁+公交约 35 分钟（打车约 20 分钟）', hours: '09:00–21:00', closed: '周一公休', name: '陕川汤饭店', michelin: '2026 米其林必比登', category: '猪肉汤饭', addr: '南区龙湖洞', note: '2026 必比登推介，高性价比本地老字号猪肉汤饭。' },
+        'zh-TW': { area: '南區龍湖洞', travelTime: '地鐵+公車約 35 分鐘（計程車約 20 分鐘）', hours: '09:00–21:00', closed: '週一公休', name: '陝川湯飯店', michelin: '2026 米其林必比登', category: '豬肉湯飯', addr: '南區龍湖洞', note: '2026 必比登推介，高性價比在地老字號豬肉湯飯。' },
+        ja: { area: '南区龍湖洞', travelTime: '地下鉄+バス約35分（タクシー約20分）', hours: '09:00〜21:00', closed: '月曜定休', name: 'ハプチョンクッパチプ', michelin: '2026 ミシュラン ビブグルマン', category: 'デジクッパ', addr: '南区龍湖洞', note: '2026ビブグルマン掲載、コスパ抜群のローカルクッパ店。' }
       },
       12: {
-        en: { name: 'Panna', type: 'Italian Restaurant', address: '62 Seojeon-ro 38beon-gil, Busanjin-gu', hours: 'Tue–Sat 11:30–15:00, 17:00–22:00 / Sun 11:30–15:00, 17:00–21:30', closedDay: 'Closed Mondays', reason: 'Right next to Bao House in central Jeonpo, popular for handmade gnocchi and pasta bookings.', badges: ['Booking & Queue', 'Gnocchi & Pasta'] },
-        'zh-CN': { name: 'Panna', type: '意式餐厅', address: '釜山镇区西田路38番街路 62', hours: '周二–周六 11:30–15:00, 17:00–22:00 / 周日 11:30–15:00, 17:00–21:30', closedDay: '周一休息', reason: '紧邻刈包屋，位于田浦核心巷弄，手工面疙瘩与意面预约热度高。', badges: ['预约与排队', '手工意面疙瘩'] },
-        'zh-TW': { name: 'Panna', type: '義式餐廳', address: '釜山鎮區西田路38番街路 62', hours: '週二–週六 11:30–15:00, 17:00–22:00 / 週日 11:30–15:00, 17:00–21:30', closedDay: '週一休息', reason: '緊鄰刈包屋，位於田浦核心巷弄，手工麵疙瘩與義大利麵預約熱度高。', badges: ['預約與排隊', '手工麵疙瘩'] },
-        ja: { name: 'パンナ', type: 'イタリアン', address: '釜山鎮区西田路38番街キル62', hours: '火〜土 11:30〜15:00, 17:00〜22:00 / 日 11:30〜15:00, 17:00〜21:30', closedDay: '月曜定休', reason: 'バオハウスすぐ隣で田浦の中心エリア。自家製ニョッキやパスタの予約人気店。', badges: ['予約＆待ち人気', 'ニョッキ＆パスタ'] }
+        en: { area: 'Saha-gu Hadan', travelTime: 'Subway Line 1 + Walk ~32 min', hours: '09:30–20:30', closed: 'Closed Sundays', name: 'Jeongjitgan', michelin: '2026 Michelin Bib Gourmand', category: 'Pork Rice Soup', addr: 'Hadan-dong, Saha-gu', note: '2026 Bib Gourmand pork rice soup spot in western Busan.' },
+        'zh-CN': { area: '沙下区下端', travelTime: '地铁1号线+步行约 32 分钟', hours: '09:30–20:30', closed: '周日公休', name: '郑家厨房 (Jeongjitgan)', michelin: '2026 米其林必比登', category: '猪肉汤饭', addr: '沙下区下端洞', note: '2026 必比登推介猪肉汤饭馆。' },
+        'zh-TW': { area: '沙下區下端', travelTime: '地鐵1號線+步行約 32 分鐘', hours: '09:30–20:30', closed: '週日公休', name: '鄭家廚房 (Jeongjitgan)', michelin: '2026 米其林必比登', category: '豬肉湯飯', addr: '沙下區下端洞', note: '2026 必比登推介豬肉湯飯館。' },
+        ja: { area: '沙下区下端', travelTime: '地下鉄1号線+徒歩約32分', hours: '09:30〜20:30', closed: '日曜定休', name: 'チョンジッカン', michelin: '2026 ミシュラン ビブグルマン', category: 'デジクッパ', addr: '沙下区下端洞', note: '2026ビブグルマン掲載のデジクッパ店。' }
       },
       13: {
-        en: { name: 'Gonginju', type: 'Korean Fusion Dining Pub', address: '1F, 80-20 Jungang-daero 680beonga-gil, Busanjin-gu', hours: 'Sun–Thu 17:00–02:00 / Fri–Sat 17:00–03:00', closedDay: '', reason: 'Remote queues run into late night with refined pairings; ideal for second rounds or late-night drinks.', badges: ['CatchTable Queue', 'Late Night 2–3 AM'] },
-        'zh-CN': { name: '公仁酒', type: '韩式融合餐酒馆', address: '釜山镇区中央大路680番街路 80-20 1层', hours: '周日–周四 17:00–02:00 / 周五–周六 17:00–03:00', closedDay: '', reason: '营业至凌晨，餐酒搭配讲究，适合晚餐续摊或深夜小酌。', badges: ['CatchTable排队', '营业至凌晨2–3点'] },
-        'zh-TW': { name: '公仁酒', type: '韓式融合餐酒館', address: '釜山鎮區中央大路680番街路 80-20 1樓', hours: '週日–週四 17:00–02:00 / 週五–週六 17:00–03:00', closedDay: '', reason: '營業至凌晨，餐酒搭配講究，適合晚餐續攤或深夜小酌。', badges: ['CatchTable排隊', '營業至凌晨2–3點'] },
-        ja: { name: 'コンインジュ', type: '韓国フュージョン居酒屋', address: '釜山鎮区中央大路680番街キル80-20 1階', hours: '日〜木 17:00〜02:00 / 金〜土 17:00〜03:00', closedDay: '', reason: '深夜まで営業しペアリングも好評。二次会や遅めの晩酌にぴったりです。', badges: ['CatchTable待ち', '深夜2〜3時まで'] }
+        en: { area: 'Suyeong·Gwangalli', travelTime: 'Subway Line 2 + Walk ~22 min', hours: '10:00–20:30', closed: 'Closed Wednesdays', name: 'Hanwolgwan', michelin: '2026 Michelin Bib Gourmand', category: 'Beef Bone Soup (Gomtang)', addr: 'Gwangan-dong, Suyeong-gu', note: '2026 Bib Gourmand clear beef gomtang specialty restaurant.' },
+        'zh-CN': { area: '水营·广安里', travelTime: '地铁2号线+步行约 22 分钟', hours: '10:00–20:30', closed: '周三公休', name: '汉月馆', michelin: '2026 米其林必比登', category: '牛骨汤 (Gomtang)', addr: '水营区广安洞', note: '2026 必比登推介清炖牛骨汤专门店。' },
+        'zh-TW': { area: '水營·廣安里', travelTime: '地鐵2號線+步行約 22 分鐘', hours: '10:00–20:30', closed: '週三公休', name: '漢月館', michelin: '2026 米其林必比登', category: '牛骨湯 (Gomtang)', addr: '水營區廣安洞', note: '2026 必比登推介清燉牛骨湯專門店。' },
+        ja: { area: '水営・広安里', travelTime: '地下鉄2号線+徒歩約22分', hours: '10:00〜20:30', closed: '水曜定休', name: 'ハンウォルグァン', michelin: '2026 ミシュラン ビブグルマン', category: 'コムタン', addr: '水営区広安洞', note: '2026ビブグルマン掲載のコムタン専門店。' }
       },
       14: {
-        en: { name: 'Yasumaru Shokudo', type: 'Japanese · Late-Night Eatery', address: '24 Jungang-daero 756beon-gil, Busanjin-gu', hours: 'Mon–Sat 12:00–22:00', closedDay: 'Closed Sundays', reason: 'In the block right by LAONSTAY for effortless walking; great satisfaction for distinctive Japanese dining.', badges: ['No Break Time', 'Adjacent Block'] },
-        'zh-CN': { name: '安丸食堂', type: '日式 · 深夜食堂', address: '釜山镇区中央大路756番街路 24', hours: '周一–周六 12:00–22:00', closedDay: '周日休息', reason: '就在民宿相邻街区，步行极方便，适合想体验特色日式料理的住客。', badges: ['无午休', '相邻街区'] },
-        'zh-TW': { name: '安丸食堂', type: '日式 · 深夜食堂', address: '釜山鎮區中央大路756番街路 24', hours: '週一–週六 12:00–22:00', closedDay: '週日休息', reason: '就在民宿相鄰街區，步行極方便，適合想體驗特色日式料理的住客。', badges: ['無午休', '相鄰街區'] },
-        ja: { name: 'ヤスマル食堂', type: '和食 · 深夜食堂', address: '釜山鎮区中央大路756番街キル24', hours: '月〜土 12:00〜22:00', closedDay: '日曜定休', reason: 'ラオンステイ隣ブロックで徒歩移動が楽。個性的な和食を楽しみたいゲストに好評。', badges: ['中休みなし', 'すぐ隣ブロック'] }
+        en: { area: 'Haeundae', travelTime: 'Subway Line 2 + Walk ~38 min', hours: '11:00–22:00 (Break 15:30–17:00)', closed: 'Open daily (check notices)', name: 'Haemok', michelin: '2026 Michelin Bib Gourmand', category: 'Hitsumabushi (Eel Rice)', addr: 'Haeundae-gu', note: '2026 Bib Gourmand Nagoya-style eel rice bowl with heavy queues.' },
+        'zh-CN': { area: '海云台', travelTime: '地铁2号线+步行约 38 分钟', hours: '11:00–22:00（午休 15:30–17:00）', closed: '全年无休（以公告为准）', name: '海木 (Haemok)', michelin: '2026 米其林必比登', category: '鳗鱼饭', addr: '海云台区', note: '2026 必比登推介鳗鱼饭名店，排队人气极高。' },
+        'zh-TW': { area: '海雲台', travelTime: '地鐵2號線+步行約 38 分鐘', hours: '11:00–22:00（午休 15:30–17:00）', closed: '全年無休（以公告為準）', name: '海木 (Haemok)', michelin: '2026 米其林必比登', category: '鰻魚飯', addr: '海雲台區', note: '2026 必比登推介鰻魚飯名店，排隊人氣極高。' },
+        ja: { area: '海雲台', travelTime: '地下鉄2号線+徒歩約38分', hours: '11:00〜22:00（中休み 15:30〜17:00）', closed: '無休（告知要確認）', name: 'ヘモク (Haemok)', michelin: '2026 ミシュラン ビブグルマン', category: 'ひつまぶし', addr: '海雲台区', note: '2026ビブグルマン掲載、行列の絶えない人気ひつまぶし店。' }
       },
       15: {
-        en: {
-          name: 'ANMOK Seomyeon',
-          type: 'Korean Pork Rice Soup',
-          address: '1F, 10 Seomyeon-ro, Busanjin-gu',
-          hours: 'Daily 10:00–22:00 (LO 21:00)',
-          closedDay: '',
-          reason: 'No break time makes it easy to visit for brunch, checkout lunch, or dinner. A clean, approachable pork soup option for families and international guests.',
-          badges: ['CatchTable Queue', 'No Break Time', 'Pork Soup']
-        },
-        'zh-CN': {
-          name: '安木 西面店',
-          type: '韩式猪肉汤饭专门店',
-          address: '釜山镇区西面路 10 1层',
-          hours: '每天 10:00–22:00（点餐至 21:00）',
-          closedDay: '',
-          reason: '无午休，早午晚均可安排，汤底清爽且支持远程排队，适合退房午餐或家庭游客。',
-          badges: ['CatchTable排队', '无午休', '猪肉汤饭']
-        },
-        'zh-TW': {
-          name: '安木 西面店',
-          type: '韓式豬肉湯飯專門店',
-          address: '釜山鎮區西面路 10 1樓',
-          hours: '每天 10:00–22:00（點餐至 21:00）',
-          closedDay: '',
-          reason: '無午休，早午晚均可安排，湯底清爽且支援遠端排隊，適合退房午餐或家庭旅客。',
-          badges: ['CatchTable排隊', '無午休', '豬肉湯飯']
-        },
-        ja: {
-          name: 'アンモク 西面店',
-          type: '韓国デジクッパ専門店',
-          address: '釜山鎮区西面路10 1階',
-          hours: '毎日 10:00〜22:00（LO 21:00）',
-          closedDay: '',
-          reason: '中休みなしで朝昼晩いつでも使いやすく、遠隔順番待ちにも対応。チェックアウト後の昼食や家族連れに案内しやすい一軒です。',
-          badges: ['CatchTable待ち', '中休みなし', 'デジクッパ']
-        }
+        en: { area: 'Suyeong·Gwangalli', travelTime: 'Subway Line 2 + Walk ~25 min', hours: '11:30–21:30 (Break 15:00–17:00)', closed: 'Closed Tuesdays', name: 'Tokyo Bapsang', michelin: '2026 Michelin Bib Gourmand', category: 'Hitsumabushi (Eel Rice)', addr: 'Gwangalli, Suyeong-gu', note: '2026 Bib Gourmand Japanese eel & rice bowl restaurant.' },
+        'zh-CN': { area: '水营·广安里', travelTime: '地铁2号线+步行约 25 分钟', hours: '11:30–21:30（午休 15:00–17:00）', closed: '周二公休', name: '东京饭桌', michelin: '2026 米其林必比登', category: '鳗鱼饭·日式简餐', addr: '水营区广安里', note: '2026 必比登推介日式鳗鱼饭餐厅。' },
+        'zh-TW': { area: '水營·廣安里', travelTime: '地鐵2號線+步行約 25 分鐘', hours: '11:30–21:30（午休 15:00–17:00）', closed: '週二公休', name: '東京飯桌', michelin: '2026 米其林必比登', category: '鰻魚飯·日式簡餐', addr: '水營區廣安里', note: '2026 必比登推介日式鰻魚飯餐廳。' },
+        ja: { area: '水営・広安里', travelTime: '地下鉄2号線+徒歩約25分', hours: '11:30〜21:30（中休み 15:00〜17:00）', closed: '火曜定休', name: '東京パプサン', michelin: '2026 ミシュラン ビブグルマン', category: 'ひつまぶし・和食', addr: '水営区広安里', note: '2026ビブグルマン掲載の和食レストラン。' }
+      },
+      16: {
+        en: { area: 'Yeongdo', travelTime: 'Subway Line 1 + Bus ~35 min (Taxi ~22 min)', hours: '11:30–21:00 (Break 15:00–17:30)', closed: 'Closed Mon & Tue', name: 'ARP', michelin: '2026 Michelin Bib Gourmand', category: 'Vegan Dining', addr: 'Yeongdo-gu', note: '2026 Bib Gourmand creative plant-based & vegan restaurant.' },
+        'zh-CN': { area: '影岛', travelTime: '地铁1号线+公交约 35 分钟（打车约 22 分钟）', hours: '11:30–21:00（午休 15:00–17:30）', closed: '周一、周二公休', name: 'ARP', michelin: '2026 米其林必比登', category: '纯素料理', addr: '影岛区', note: '2026 必比登推介创意纯素餐厅。' },
+        'zh-TW': { area: '影島', travelTime: '地鐵1號線+公車約 35 分鐘（計程車約 22 分鐘）', hours: '11:30–21:00（午休 15:00–17:30）', closed: '週一、週二公休', name: 'ARP', michelin: '2026 米其林必比登', category: '純素料理', addr: '影島區', note: '2026 必比登推介創意純素餐廳。' },
+        ja: { area: '影島', travelTime: '地下鉄1号線+バス約35分（タクシー約22分）', hours: '11:30〜21:00（中休み 15:00〜17:30）', closed: '月・火曜定休', name: 'ARP', michelin: '2026 ミシュラン ビブグルマン', category: 'ヴィーガン', addr: '影島区', note: '2026ビブグルマン掲載のヴィーガンレストラン。' }
+      },
+      17: {
+        en: { area: 'Dong-gu·Choryang', travelTime: 'Subway Line 1 + Walk ~18 min', hours: '10:30–21:30', closed: 'Open daily (holidays vary)', name: 'Leejaemo Pizza Busan Station', michelin: '', category: 'Pizza', addr: 'Jungang-daero, Dong-gu', note: 'Frequently ranked among top CatchTable waitlists near Busan Station.' },
+        'zh-CN': { area: '东区·草梁', travelTime: '地铁1号线+步行约 18 分钟', hours: '10:30–21:30', closed: '全年无休（节假日另行通知）', name: '李宰模披萨 釜山站店', michelin: '', category: '披萨', addr: '东区中央大路', note: 'CatchTable 排队榜单前列提及的釜山站分店。' },
+        'zh-TW': { area: '東區·草梁', travelTime: '地鐵1號線+步行約 18 分鐘', hours: '10:30–21:30', closed: '全年無休（節假日另行通知）', name: '李宰模披薩 釜山站店', michelin: '', category: '披薩', addr: '東區中央大路', note: 'CatchTable 排隊榜單前列提及的釜山站分店。' },
+        ja: { area: '東区・草梁', travelTime: '地下鉄1号線+徒歩約18分', hours: '10:30〜21:30', closed: '無休（祝日要確認）', name: 'イジェモピザ 釜山駅店', michelin: '', category: 'ピザ', addr: '東区中央大路', note: 'CatchTable行列上位に挙がる釜山駅近くの店舗。' }
       }
     };
 
+    let lang = 'ko';
+    let region = 'all';
+    let onlyMichelin = false;
+    let onlyReview100 = true;
+    let sortByReviews = false;
+    let saved = JSON.parse(localStorage.getItem('laon_2026_saved') || '[]');
+
     function detectInitialLang() {
-      const saved = localStorage.getItem(LANG_STORAGE_KEY);
-      if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
-      const navLangs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'ko'];
-      for (const raw of navLangs) {
+      const savedLang = localStorage.getItem(LANG_KEY);
+      if (savedLang && SUPPORTED_LANGS.includes(savedLang)) return savedLang;
+      const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'ko'];
+      for (const raw of list) {
         const l = String(raw).toLowerCase();
         if (l.startsWith('ko')) return 'ko';
         if (l.startsWith('zh-tw') || l.startsWith('zh-hk') || l.startsWith('zh-mo') || l.includes('hant')) return 'zh-TW';
@@ -2459,451 +676,153 @@
     }
 
     function t() {
-      return I18N[state.lang] || I18N.ko;
+      return I18N[lang] || I18N.ko;
     }
 
-    function getSpotView(spot) {
-      if (state.lang === 'ko') return spot;
-      const tr = SPOT_I18N[spot.id]?.[state.lang];
-      return tr ? { ...spot, ...tr } : spot;
+    function getSpotView(s) {
+      if (lang === 'ko') return s;
+      const tr = SPOT_TR[s.id]?.[lang];
+      return tr ? { ...s, ...tr } : s;
     }
 
-    function applyStaticTranslations() {
-      const dict = t();
-      document.documentElement.lang = dict.htmlLang;
-      document.title = dict.pageTitle;
-
-      document.querySelectorAll('.lang-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.lang === state.lang);
+    function applyStaticUI() {
+      const d = t();
+      document.documentElement.lang = d.htmlLang;
+      document.title = d.pageTitle;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
       });
-
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key] !== undefined) {
-          el.textContent = dict[key];
-        }
-      });
-
-      document.getElementById('searchInput').placeholder = dict.searchPlaceholder;
-
-      document.querySelectorAll('svg [data-svg]').forEach((el) => {
-        const k = el.getAttribute('data-svg');
-        if (dict.svg && dict.svg[k] !== undefined) {
-          el.textContent = dict.svg[k];
-        }
-      });
+      document.getElementById('uiTitle').textContent = d.title;
+      document.getElementById('uiSub').textContent = d.sub;
+      document.getElementById('uiNotice').textContent = d.notice;
+      document.getElementById('tabAll').textContent = d.tabAll;
+      document.getElementById('tabSeomyeon').textContent = d.tabSeomyeon;
+      document.getElementById('tabOutside').textContent = d.tabOutside;
+      document.getElementById('michelinChip').textContent = d.michelinChip;
+      document.getElementById('review100Chip').textContent = d.review100Chip;
+      document.getElementById('sortReviewBtn').textContent = sortByReviews ? d.sortReviews : d.sortDefault;
+      document.getElementById('q').placeholder = d.searchPlaceholder;
+      document.getElementById('copyBtn').textContent = d.copyBtn;
     }
 
-    function setLanguage(lang) {
-      if (!SUPPORTED_LANGS.includes(lang)) return;
-      state.lang = lang;
-      localStorage.setItem(LANG_STORAGE_KEY, lang);
-      applyStaticTranslations();
-      renderApp();
-      if (document.getElementById('itineraryModal').classList.contains('open')) {
-        renderModalList();
-      }
+    function setLanguage(nextLang) {
+      if (!SUPPORTED_LANGS.includes(nextLang)) return;
+      lang = nextLang;
+      localStorage.setItem(LANG_KEY, lang);
+      applyStaticUI();
+      render();
     }
 
-    const state = {
-      lang: 'ko',
-      category: 'all',
-      zone: 'all',
-      search: '',
-      quick: {
-        under5: false,
-        noBreak: false,
-        lateNight: false,
-        lunchOpen: false,
-        sundayOpen: false
-      },
-      savedIds: JSON.parse(localStorage.getItem('LAONSTAY_catchtable_saved') || '[]')
-    };
-
-    let toastTimer = null;
-
-    document.addEventListener('DOMContentLoaded', () => {
-      state.lang = detectInitialLang();
-      applyStaticTranslations();
-      renderApp();
-    });
-
-    function setCategory(cat) {
-      state.category = cat;
-      renderApp();
+    function setRegion(r) {
+      region = r;
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.region === r));
+      render();
     }
-
-    function selectZone(zoneKey) {
-      state.zone = state.zone === zoneKey ? 'all' : zoneKey;
-      renderApp();
-      const anchor = document.getElementById('listTopAnchor');
-      if (anchor) {
-        anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+    function toggleMichelin() {
+      onlyMichelin = !onlyMichelin;
+      document.getElementById('michelinChip').classList.toggle('active', onlyMichelin);
+      render();
     }
-
-    function toggleQuick(key) {
-      state.quick[key] = !state.quick[key];
-      renderApp();
+    function toggleReview100() {
+      onlyReview100 = !onlyReview100;
+      document.getElementById('review100Chip').classList.toggle('active', onlyReview100);
+      render();
     }
-
-    function handleSearch(val) {
-      state.search = val.trim();
-      const clearBtn = document.getElementById('searchClearBtn');
-      clearBtn.classList.toggle('visible', state.search.length > 0);
-      renderApp();
+    function toggleSortReview() {
+      sortByReviews = !sortByReviews;
+      const btn = document.getElementById('sortReviewBtn');
+      btn.classList.toggle('active', sortByReviews);
+      btn.textContent = sortByReviews ? t().sortReviews : t().sortDefault;
+      render();
     }
-
-    function clearSearch() {
-      const input = document.getElementById('searchInput');
-      input.value = '';
-      state.search = '';
-      document.getElementById('searchClearBtn').classList.remove('visible');
-      renderApp();
-    }
-
-    function resetAll() {
-      state.category = 'all';
-      state.zone = 'all';
-      Object.keys(state.quick).forEach((k) => (state.quick[k] = false));
-      clearSearch();
-      renderApp();
-    }
-
     function toggleSave(id) {
-      const idx = state.savedIds.indexOf(id);
-      const spot = RESTAURANTS.find((r) => r.id === id);
-      const viewName = getSpotView(spot).name;
-      const dict = t();
-      if (idx === -1) {
-        state.savedIds.push(id);
-        showToast(dict.toastAdded(viewName));
-      } else {
-        state.savedIds.splice(idx, 1);
-        showToast(dict.toastRemoved(viewName));
-      }
-      localStorage.setItem('LAONSTAY_catchtable_saved', JSON.stringify(state.savedIds));
-      renderApp();
+      saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id];
+      localStorage.setItem('laon_2026_saved', JSON.stringify(saved));
+      render();
     }
-
-    function clearSavedAll() {
-      state.savedIds = [];
-      localStorage.setItem('LAONSTAY_catchtable_saved', JSON.stringify([]));
-      renderApp();
-      renderModalList();
-      showToast(t().toastCleared);
-    }
-
-    function openModal() {
-      renderModalList();
-      document.getElementById('itineraryModal').classList.add('open');
-    }
-
-    function closeModal() {
-      document.getElementById('itineraryModal').classList.remove('open');
-    }
-
-    function copyText(text, msg) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast(msg);
-      } catch (e) {
-        showToast(t().toastCopyFail);
-      }
-      document.body.removeChild(textarea);
-    }
-
-    function copySingleAddress(addr, name) {
-      copyText(addr, t().toastAddrCopied(name));
-    }
-
-    function copyItineraryText() {
-      const dict = t();
-      if (state.savedIds.length === 0) {
-        showToast(dict.toastNeedSave);
-        return;
-      }
-      const items = state.savedIds
-        .map((id) => RESTAURANTS.find((r) => r.id === id))
-        .filter(Boolean)
-        .map(getSpotView);
-
-      const textLines = [
-        dict.shareHeader,
-        dict.shareStart,
-        '────────────────────',
-        ...items.map(
-          (item, i) =>
-            `${i + 1}. ${item.name} (${dict.walkPrefix}${item.walkMin}${dict.walkUnit} · ${dict.zones[item.zoneKey]})\n   - ${dict.shareAddr}: ${item.address}\n   - ${dict.shareHours}: ${item.hours}${item.closedDay ? ' (' + item.closedDay + ')' : ''}`
-        )
-      ];
-
-      copyText(textLines.join('\n'), dict.toastCourseCopied);
-    }
-
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.remove('show');
-      }, 2200);
+      setTimeout(() => el.classList.remove('show'), 1800);
     }
-
-    function getFilteredList() {
-      return RESTAURANTS.filter((item) => {
-        if (state.category !== 'all' && item.catKey !== state.category) return false;
-        if (state.zone !== 'all' && item.zoneKey !== state.zone) return false;
-        if (state.quick.under5 && !item.under5) return false;
-        if (state.quick.noBreak && !item.noBreak) return false;
-        if (state.quick.lateNight && !item.lateNight) return false;
-        if (state.quick.lunchOpen && !item.lunchOpen) return false;
-        if (state.quick.sundayOpen && !item.sundayOpen) return false;
-
-        if (state.search) {
-          const q = state.search.toLowerCase();
-          const view = getSpotView(item);
-          const target = `${item.name} ${view.name} ${item.type} ${view.type} ${item.address} ${view.address} ${item.reason} ${view.reason} ${item.badges.join(' ')} ${view.badges.join(' ')} ${item.zoneName}`.toLowerCase();
-          if (!target.includes(q)) return false;
+    function copyCourse() {
+      const d = t();
+      if (!saved.length) return showToast(d.toastEmpty);
+      const list = saved.map((id, i) => {
+        const raw = SPOTS.find(x => x.id === id);
+        if (!raw) return '';
+        const s = getSpotView(raw);
+        return `${i + 1}. ${s.name} (${s.area} · ${s.travelTime} · ${d.hoursLabel}: ${s.hours} · ${d.closedLabel}: ${s.closed} · ${d.shareReview(s.googleReviews)}) - ${s.addr}`;
+      }).filter(Boolean).join('\n');
+      navigator.clipboard?.writeText(`${d.shareTitle}\n${list}`);
+      showToast(d.toastCopied);
+    }
+    function cardHtml(raw) {
+      const d = t();
+      const s = getSpotView(raw);
+      const isSaved = saved.includes(raw.id);
+      const q = encodeURIComponent(`${raw.name} ${raw.addr}`);
+      const isOver100 = raw.googleReviews >= 100;
+      return `
+        <article class="card ${isSaved ? 'saved' : ''}">
+          <div class="row">
+            <div class="tags">
+              <span class="tag tag-area">${s.area}</span>
+              <span class="tag tag-travel">🚶/🚇 ${s.travelTime}</span>
+              <span class="tag tag-review ${isOver100 ? '' : 'low'}">${d.reviewBadge(raw.googleReviews)}</span>
+              ${s.michelin ? `<span class="tag tag-michelin">${s.michelin}</span>` : ''}
+              ${raw.wait ? `<span class="tag tag-wait">${d.waitBadge}</span>` : ''}
+            </div>
+            <button class="save-btn ${isSaved ? 'active' : ''}" onclick="toggleSave(${raw.id})">${isSaved ? d.savedBtn : d.saveBtn}</button>
+          </div>
+          <div class="name">${s.name}</div>
+          <div class="meta">${s.category} · ${s.addr}</div>
+          <div class="hours-box">
+            <div class="hours-line">🕒 <strong>${d.hoursLabel}:</strong> ${s.hours}</div>
+            <div class="hours-line">🗓 <strong>${d.closedLabel}:</strong> ${s.closed}</div>
+          </div>
+          <div class="desc">${s.note}</div>
+          <div class="actions">
+            <a class="btn" target="_blank" rel="noopener" href="https://app.catchtable.co.kr/ct/search/total?keyword=${encodeURIComponent(raw.name)}">${d.btnCatch}</a>
+            <a class="btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">${d.btnNaver}</a>
+            <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">${d.btnGoogle}</a>
+          </div>
+        </article>`;
+    }
+    function render() {
+      const d = t();
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      let list = SPOTS.filter(raw => {
+        if (region !== 'all' && raw.region !== region) return false;
+        if (onlyMichelin && !raw.michelin) return false;
+        if (onlyReview100 && raw.googleReviews < 100) return false;
+        if (q) {
+          const v = getSpotView(raw);
+          const hay = `${raw.name} ${v.name} ${raw.area} ${v.area} ${raw.travelTime} ${v.travelTime} ${raw.hours} ${v.hours} ${raw.closed} ${v.closed} ${raw.category} ${v.category} ${raw.addr} ${v.addr} ${raw.michelin} ${v.michelin}`.toLowerCase();
+          if (!hay.includes(q)) return false;
         }
         return true;
       });
-    }
-
-    function renderApp() {
-      const dict = t();
-
-      document.querySelectorAll('.cat-tab').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.cat === state.category);
-      });
-
-      document.querySelectorAll('.quick-pill').forEach((btn) => {
-        const key = btn.dataset.filter;
-        btn.classList.toggle('active', !!state.quick[key]);
-      });
-
-      const hasQuick = Object.values(state.quick).some(Boolean);
-      const isFiltered = state.category !== 'all' || state.zone !== 'all' || hasQuick || state.search.length > 0;
-      document.getElementById('resetAllBtn').classList.toggle('visible', isFiltered);
-
-      ['nearExit', 'bujeon', 'jeonpo', 'nightlife'].forEach((zk) => {
-        const active = state.zone === zk;
-        const svgEl = document.getElementById(`svgZone-${zk}`);
-        const btnEl = document.getElementById(`zoneBtn-${zk}`);
-        if (svgEl) svgEl.classList.toggle('zone-selected', active);
-        if (btnEl) btnEl.classList.toggle('active', active);
-      });
-
-      document.getElementById('activeZoneLabel').textContent = dict.zones[state.zone] || dict.zones.all;
-
-      const filtered = getFilteredList();
-      document.getElementById('visibleCount').textContent = filtered.length;
-
-      const container = document.getElementById('cardsContainer');
-      const emptyEl = document.getElementById('emptyState');
-
-      if (filtered.length === 0) {
-        container.innerHTML = '';
-        emptyEl.classList.add('visible');
-      } else {
-        emptyEl.classList.remove('visible');
-        const groups = [];
-        filtered.forEach((spot) => {
-          let grp = groups.find((g) => g.key === spot.catKey);
-          if (!grp) {
-            grp = { key: spot.catKey, title: dict.categories[spot.catKey] || spot.catTitle, items: [] };
-            groups.push(grp);
-          }
-          grp.items.push(spot);
-        });
-
-        container.innerHTML = groups
-          .map(
-            (group) => `
-            <section class="category-group">
-              <h2 class="category-heading">
-                <span>${group.title}</span>
-                <span class="category-badge-count">${group.items.length}</span>
-              </h2>
-              <div class="cards-stack">
-                ${group.items.map((spot) => renderCard(spot)).join('')}
-              </div>
-            </section>
-          `
-          )
-          .join('');
+      if (sortByReviews) {
+        list = [...list].sort((a, b) => b.googleReviews - a.googleReviews);
       }
-
-      updateSavedStatus();
-    }
-
-    function renderCard(spot) {
-      const dict = t();
-      const view = getSpotView(spot);
-      const isSaved = state.savedIds.includes(spot.id);
-      const catchUrl = `https://app.catchtable.co.kr/ct/search/total?keyword=${encodeURIComponent(spot.name)}`;
-      const naverUrl = `https://map.naver.com/p/search/${encodeURIComponent(spot.name + ' ' + spot.copyAddress)}`;
-      const googleUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.name + ' ' + spot.copyAddress)}`;
-
-      const badgesHtml = view.badges
-        .map((b) => {
-          let cls = 'tip-tag';
-          if (b.includes('캐치테이블') || b.includes('예약') || b.includes('CatchTable') || b.includes('Booking') || b.includes('预约') || b.includes('預約') || b.includes('予約')) cls += ' highlight';
-          else if (b.includes('브레이크타임') || b.includes('초근접') || b.includes('Break') || b.includes('Close') || b.includes('午休') || b.includes('中休み')) cls += ' sage';
-          return `<span class="${cls}">#${b}</span>`;
-        })
-        .join('');
-
-      const closedBadge = view.closedDay ? `<span class="closed-day-badge">${view.closedDay}</span>` : '';
-      const zoneShort = dict.zones[spot.zoneKey]?.split(' (')[0] || spot.zoneName;
-      const walkLabel = `${dict.walkPrefix}${spot.walkMin}${dict.walkUnit}`;
-
-      return `
-        <article class="spot-card ${isSaved ? 'bookmarked' : ''}">
-          <div class="card-top">
-            <div>
-              <div class="meta-badges">
-                <span class="walk-badge">🚶 ${zoneShort} · ${walkLabel}</span>
-                <span class="type-badge">${view.type}</span>
-              </div>
-              <h3 class="spot-name">${view.name}</h3>
-              <div class="rating-price-row">
-                <span class="rating-chip">★ ${spot.rating}</span>
-                <span class="price-text">${spot.price}</span>
-              </div>
-            </div>
-            <button
-              class="bookmark-btn ${isSaved ? 'saved' : ''}"
-              onclick="toggleSave(${spot.id})"
-              aria-label="${view.name} ${dict.saveLabel}"
-            >
-              <span class="bookmark-heart">${isSaved ? '♥' : '♡'}</span>
-              <span>${isSaved ? dict.savedLabel : dict.saveLabel}</span>
-            </button>
-          </div>
-
-          <div class="tip-tags">${badgesHtml}</div>
-
-          <div class="reason-box">
-            <div class="reason-label">${dict.reasonLabel}</div>
-            <p class="reason-text">${view.reason}</p>
-          </div>
-
-          <div class="info-list">
-            <div class="info-row">
-              <div class="info-left">
-                <span class="info-icon">📍</span>
-                <span class="address-text">${view.address}</span>
-              </div>
-              <button
-                class="copy-addr-btn"
-                onclick="copySingleAddress('${spot.copyAddress.replace(/'/g, "\\'")}', '${view.name.replace(/'/g, "\\'")}')"
-              >
-                ${dict.copyAddrBtn}
-              </button>
-            </div>
-            <div class="info-row">
-              <div class="info-left">
-                <span class="info-icon">🕒</span>
-                <span>${view.hours}${closedBadge}</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="action-grid">
-            <a href="${catchUrl}" target="_blank" rel="noopener noreferrer" class="action-link btn-catchtable">
-              <span>${dict.catchtableBtn}</span>
-            </a>
-            <a href="${naverUrl}" target="_blank" rel="noopener noreferrer" class="action-link btn-naver">
-              <span>${dict.naverBtn}</span>
-            </a>
-            <a href="${googleUrl}" target="_blank" rel="noopener noreferrer" class="action-link btn-google">
-              <span>${dict.googleBtn}</span>
-            </a>
-          </div>
-        </article>
-      `;
-    }
-
-    function updateSavedStatus() {
-      const dict = t();
-      const count = state.savedIds.length;
-      document.getElementById('headerSavedCount').textContent = count;
-      document.getElementById('bottomSavedCount').textContent = count;
-
-      const previewEl = document.getElementById('bottomSavedPreview');
-      if (count === 0) {
-        previewEl.textContent = dict.floatingPreviewEmpty;
-      } else {
-        const names = state.savedIds
-          .map((id) => {
-            const s = RESTAURANTS.find((r) => r.id === id);
-            return s ? getSpotView(s).name : null;
-          })
-          .filter(Boolean);
-        previewEl.textContent = names.join(' → ');
+      const seomyeon = list.filter(s => s.region === 'seomyeon');
+      const outside = list.filter(s => s.region === 'outside');
+      let html = '';
+      if (seomyeon.length) {
+        html += `<h2 class="section-title">${d.secSeomyeon} <span class="count">${seomyeon.length}</span></h2><div class="grid">${seomyeon.map(cardHtml).join('')}</div>`;
       }
-    }
-
-    function renderModalList() {
-      const dict = t();
-      const listEl = document.getElementById('savedModalList');
-      const items = state.savedIds
-        .map((id) => RESTAURANTS.find((r) => r.id === id))
-        .filter(Boolean)
-        .map(getSpotView);
-
-      if (items.length === 0) {
-        listEl.innerHTML = `
-          <div style="text-align:center; padding: 36px 16px;">
-            <div style="font-size:15px; font-weight:800; color:#1E2D3D;">${dict.emptyModalTitle}</div>
-            <p style="font-size:12.5px; color:#64748B; margin-top:6px;">
-              ${dict.emptyModalDesc}
-            </p>
-          </div>
-        `;
-        return;
+      if (outside.length) {
+        html += `<h2 class="section-title">${d.secOutside} <span class="count">${outside.length}</span></h2><div class="grid">${outside.map(cardHtml).join('')}</div>`;
       }
-
-      listEl.innerHTML = items
-        .map((item, index) => {
-          const zoneShort = dict.zones[item.zoneKey]?.split(' (')[0] || item.zoneName;
-          return `
-            <div class="saved-item-card">
-              <div class="saved-item-left">
-                <span class="order-num">${index + 1}</span>
-                <div class="saved-item-info">
-                  <div class="saved-item-zone">${zoneShort} · ${dict.walkPrefix}${item.walkMin}${dict.walkUnit}</div>
-                  <div class="saved-item-name">${item.name}</div>
-                  <div class="saved-item-addr">${item.address}</div>
-                </div>
-              </div>
-              <div class="saved-item-actions">
-                <button
-                  class="mini-icon-btn"
-                  onclick="copySingleAddress('${item.copyAddress.replace(/'/g, "\\'")}', '${item.name.replace(/'/g, "\\'")}')"
-                >
-                  ${dict.copyAddrBtn}
-                </button>
-                <button
-                  class="mini-icon-btn del"
-                  onclick="toggleSave(${item.id}); renderModalList();"
-                >
-                  ${dict.delBtn}
-                </button>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
+      document.getElementById('app').innerHTML = html || `<p style="text-align:center;padding:32px;color:#64748B;">${d.emptyMsg}</p>`;
+      document.getElementById('savedSummary').textContent = d.savedSummary(saved.length);
     }
+
+    lang = detectInitialLang();
+    applyStaticUI();
+    render();
   </script>
 </body>
 </html>
